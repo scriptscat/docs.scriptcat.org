@@ -1,0 +1,51 @@
+{{- if .Values.httpRoute.enabled -}}
+{{- $fullName := include "scriptcat-docs.fullname" . -}}
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ $fullName }}
+  labels:
+    {{- include "scriptcat-docs.labels" . | nindent 4 }}
+spec:
+  parentRefs:
+    {{- range .Values.httpRoute.sectionNames }}
+    - name: {{ $.Values.httpRoute.gateway.name }}
+      namespace: {{ $.Values.httpRoute.gateway.namespace }}
+      sectionName: {{ . }}
+    {{- end }}
+  hostnames:
+    {{- range .Values.httpRoute.hostnames }}
+    - {{ . | quote }}
+    {{- end }}
+  rules:
+    {{- range .Values.httpRoute.redirects }}
+    # {{ .comment }}
+    - matches:
+        - path:
+            type: {{ .match }}
+            value: {{ .path | quote }}
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            # 显式 https：Cloudflare Flexible 回源是 http，不写的话 Location 会是 http://，多绕一跳
+            scheme: https
+            statusCode: 302
+            path:
+              {{- if eq .match "Exact" }}
+              type: ReplaceFullPath
+              replaceFullPath: {{ .to | quote }}
+              {{- else }}
+              type: ReplacePrefixMatch
+              replacePrefixMatch: {{ .to | quote }}
+              {{- end }}
+    {{- end }}
+    - matches:
+        {{- range .Values.httpRoute.paths }}
+        - path:
+            type: PathPrefix
+            value: {{ . | quote }}
+        {{- end }}
+      backendRefs:
+        - name: {{ $fullName }}
+          port: {{ .Values.service.port }}
+{{- end }}
