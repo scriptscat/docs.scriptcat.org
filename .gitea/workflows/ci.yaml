@@ -8,8 +8,6 @@ on:
       - release/*
 
 env:
-  RUNNER_TOOL_CACHE: /toolcache
-
 # One job, one `docusaurus build`, no artifacts and no build cache. This was
 # briefly four sharded build jobs stitched back together through artifacts, on
 # the theory that 20 sequential locale builds were worth parallelising. Measured
@@ -37,13 +35,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
     - uses: pnpm/action-setup@v4
 
     - name: Use Node.js
       uses: actions/setup-node@v4
       with:
-        node-version: "20.x"
+        node-version: "26"
         cache: 'pnpm'
 
     - name: Install
