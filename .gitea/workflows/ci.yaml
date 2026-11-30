@@ -50,6 +50,13 @@ jobs:
     - name: Typecheck
       run: pnpm run typecheck
 
+    # The docs site's ad data is generated at build time and gitignored, but the
+    # page components import it, so the file has to exist before building.
+    # `--offline` writes an empty one if missing; it never hits the network and
+    # never touches the committed landing-page stats.
+    - name: Ensure build-time data
+      run: node scripts/fetch-build-data.mjs --offline
+
     # `docusaurus build` rather than `pnpm run build`, to skip the latter's
     # prebuild hook: that scrapes the landing page stats off the network, which
     # only the deploy has any reason to do. Every locale is built -- a broken

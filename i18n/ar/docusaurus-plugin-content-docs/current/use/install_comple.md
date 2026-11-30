@@ -5,10 +5,13 @@ sidebar_class_name: hidden
 ---
 
 import GithubStar from '@site/src/components/GithubStar';
+import Spotlight from '@site/src/components/Spotlight';
 
 # 🎉 مرحباً بك في ScriptCat
 
 تهانينا على تثبيت إضافة متصفح ScriptCat بنجاح! ScriptCat هو مدير سكرپتات مستخدم قوي متوافق مع سكرپتات Tampermonkey ويوفر العديد من الميزات القوية الإضافية.
+
+<Spotlight slot="docs-banner" />
 
 <GithubStar variant="bar" scene="install" />
 

@@ -3,6 +3,9 @@ title: Changelog
 ---
 
 import GithubStar from '@site/src/components/GithubStar';
+import Spotlight from '@site/src/components/Spotlight';
+
+<Spotlight slot="docs-banner" />
 
 <GithubStar variant="bar" scene="changelog" />
 

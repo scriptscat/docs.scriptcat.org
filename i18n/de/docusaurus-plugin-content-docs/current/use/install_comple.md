@@ -5,10 +5,13 @@ sidebar_class_name: hidden
 ---
 
 import GithubStar from '@site/src/components/GithubStar';
+import Spotlight from '@site/src/components/Spotlight';
 
 # 🎉 Willkommen bei ScriptCat
 
 Herzlichen Glückwunsch zur erfolgreichen Installation der ScriptCat-Browsererweiterung! ScriptCat ist ein leistungsstarker Userskript-Manager, der mit Tampermonkey-Skripten kompatibel ist und noch viele weitere leistungsstarke Funktionen bietet.
+
+<Spotlight slot="docs-banner" />
 
 <GithubStar variant="bar" scene="install" />
 
