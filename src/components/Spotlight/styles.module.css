@@ -1,0 +1,50 @@
+.spotlight {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: var(--ifm-leading);
+}
+
+/* 与 AdSlot 的披露标签保持一致 */
+.label {
+  font-size: 0.625rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ifm-color-emphasis-500);
+}
+
+/* 固定比例的外框：广告在构建期就写进 HTML，图片迟到也不会推移正文（零 CLS）。
+   非 970×90 的创意按 object-fit: contain 留白，不裁剪、不拉伸。 */
+.frame {
+  display: grid;
+  width: 100%;
+  max-width: 970px;
+  aspect-ratio: 970 / 90;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+/* 浅/深两张图叠在同一个网格单元，只显示其中一张，避免双份占位 */
+.frame > img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 默认浅色。Docusaurus 在 <head> 里就会写好 data-theme，所以不会先闪一下浅色图。
+   属性选择器（而不是单独的类）是为了让这几条规则的优先级高于上面的 .frame > img，
+   否则深色图会在浅色主题下一起画出来、盖住浅色图。 */
+.frame > img[data-tone="dark"] {
+  display: none;
+}
+
+:global([data-theme="dark"]) .frame > img[data-tone="light"] {
+  display: none;
+}
+
+:global([data-theme="dark"]) .frame > img[data-tone="dark"] {
+  display: block;
+}

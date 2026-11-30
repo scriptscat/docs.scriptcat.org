@@ -5,6 +5,9 @@ on:
     branches:
       - main
       - release/*
+  # 广告创意/排期/启停由 scriptlist 后台管理，构建期（prebuild）才烘焙进静态页面：
+  # 后台改完后在这里手动触发一次重发布即可生效，不需要 push 空提交。
+  workflow_dispatch:
 
 env:
   APP_NAME: scriptcat-docs

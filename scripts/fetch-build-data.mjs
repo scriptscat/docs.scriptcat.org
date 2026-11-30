@@ -1,26 +1,47 @@
 #!/usr/bin/env node
-// Scrapes the four landing-page vanity metrics (GitHub stars, community script
-// count, install/user count across the three web stores, and the aggregated
-// contributor list) and writes them to src/data/landing-stats.json so the
-// homepage can import them at build time.
+// Collects the data the site bakes at build time. Two outputs, deliberately
+// different in kind:
 //
-// Robustness contract: this script must NEVER regress a number to 0. It reads
-// the previously committed src/data/landing-stats.json first; if any single
-// metric fails, times out, or returns an implausible value, the previous
-// committed value for that metric is kept. The script always exits 0 unless it
-// literally cannot write the output file.
+//   * src/data/landing-stats.json — the four landing-page vanity metrics
+//     (GitHub stars, community script count, install/user count across the three
+//     web stores, the aggregated contributor list), from the `---- Metric N ----`
+//     sections. Committed, because CI builds from the snapshot.
+//   * src/data/docs-ads.json — the docs site's self-sold banner ads, from the
+//     `---- docs site ads ----` section. The docs site is a static Docusaurus
+//     build with no server, so the creative is chosen once per build, by asking
+//     the scriptlist advertise API once per locale. **Generated, gitignored.**
+//
+// Both are needed before `docusaurus build` can resolve its imports, but CI
+// must stay off the network: `--offline` writes an empty ads file if (and only
+// if) one is missing, without touching the network or the committed metrics.
+// Same for `pnpm start` (see the `prestart` script).
+//
+// Robustness contract: the metrics must NEVER regress to 0. The script reads the
+// previously committed src/data/landing-stats.json first; if any single metric
+// fails, times out, or returns an implausible value, the previous committed
+// value for that metric is kept. The ads follow the same rule against the
+// previous src/data/docs-ads.json. The script exits 0 unless it cannot write.
 //
 // Usage:
-//   node scripts/fetch-landing-stats.mjs
-//   GITHUB_TOKEN=<pat> node scripts/fetch-landing-stats.mjs   # avoids the 60/hr
+//   node scripts/fetch-build-data.mjs            # prebuild: metrics + ads
+//   node scripts/fetch-build-data.mjs --offline  # CI / prestart: empty ads file only
+//   GITHUB_TOKEN=<pat> node scripts/fetch-build-data.mjs   # avoids the 60/hr
 //                                                             # unauthenticated
 //                                                             # GitHub rate limit
+//   DOCS_ADS_API=http://localhost:8080/api/v2 node scripts/fetch-build-data.mjs
+//                                                             # point the ad
+//                                                             # bake at a local API
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const OUT_FILE = join(ROOT, "src", "data", "landing-stats.json");
+// 生成物，不入库：文档站广告随每次构建刷新，提交它只会制造 diff 噪音。
+const ADS_FILE = join(ROOT, "src", "data", "docs-ads.json");
+// `--offline`：只补一个空的广告数据文件（CI / pnpm start 需要 import 能解析），
+// 不联网、不动已提交的首页统计。
+const OFFLINE = process.argv.includes("--offline");
 
 // Repos whose contributor lists get aggregated (deduped) into one number/list.
 // Edit this array to add or remove repos.
@@ -66,7 +87,7 @@ const BROWSER_UA =
 
 const REQUEST_TIMEOUT_MS = 15000;
 
-// Fallback used only when no committed src/data/landing-stats.json exists yet.
+// Fallback used only when no committed src/data/build-data.json exists yet.
 // Real-ish seeds so the first build has a valid file; CI overwrites it.
 const DEFAULT_STATS = {
   updatedAt: null,
@@ -239,7 +260,7 @@ function githubHeaders() {
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
   const headers = {
     Accept: "application/vnd.github+json",
-    "User-Agent": "scriptcat-landing-stats",
+    "User-Agent": "scriptcat-build-data",
   };
   if (token) {
     headers.Authorization = `Bearer ${token}`;
@@ -340,6 +361,151 @@ async function fetchContributors(previous) {
   return { count: prevCount, list: prevList };
 }
 
+// ---- docs site ads ----------------------------------------------------------
+//
+// docs.scriptcat.org bakes its self-sold banner into the static HTML, because the
+// site has no server at request time. One request per locale, keyed by the
+// language the scriptlist admin can target (zh-Hans -> zh-CN, zh-Hant -> zh-TW,
+// everything else passed through; locales outside that set only match ads that
+// target all languages).
+//
+// Same contract as the metrics above: a failed request keeps the previous entry
+// for that locale (a network blip must not blank the ad), while an intentional
+// "no ad" from the backend is written as null. AdSense entries are written as
+// null too: the docs site renders images only.
+
+const CHECK_CONFIG_FILE = join(ROOT, "scripts", "check-config.json");
+const ADS_API = (
+  process.env.DOCS_ADS_API || "https://scriptcat.org/api/v2"
+).replace(/\/+$/, "");
+const ADS_API_ORIGIN = new URL(ADS_API).origin;
+const ADS_SLOT = process.env.DOCS_ADS_SLOT || "docs-banner";
+const AD_LANG = { "zh-Hans": "zh-CN", "zh-Hant": "zh-TW" };
+
+function loadLocales() {
+  const config = JSON.parse(readFileSync(CHECK_CONFIG_FILE, "utf8"));
+  if (!Array.isArray(config.locales) || config.locales.length === 0) {
+    throw new Error(`${CHECK_CONFIG_FILE} has no locales array`);
+  }
+  return config.locales;
+}
+
+// Relative resource URLs (what the admin form stores) become absolute so the
+// static HTML works from docs.scriptcat.org.
+function absoluteAdURL(url) {
+  if (!url) return "";
+  return url.startsWith("/") ? `${ADS_API_ORIGIN}${url}` : url;
+}
+
+// Returns { ok: true, entry } or { ok: false, reason } (failure keeps baseline).
+async function fetchDocsAd(locale) {
+  const adLang = AD_LANG[locale] ?? locale;
+  const url =
+    `${ADS_API}/advertise?slot=${encodeURIComponent(ADS_SLOT)}` +
+    `&lang=${encodeURIComponent(adLang)}`;
+
+  let res;
+  try {
+    res = await fetchWithTimeout(url);
+  } catch (err) {
+    return {
+      ok: false,
+      reason: err.name === "AbortError" ? "timeout" : err.message,
+    };
+  }
+  if (!res.ok) return { ok: false, reason: `HTTP ${res.status}` };
+
+  let json;
+  try {
+    json = await res.json();
+  } catch (err) {
+    return { ok: false, reason: `bad JSON (${err.message})` };
+  }
+  if (json?.code !== 0) return { ok: false, reason: `code ${json?.code}: ${json?.msg}` };
+
+  const ad = json?.data?.ad;
+  if (!ad) return { ok: true, entry: null };
+  if ((ad.ad_type || "image") !== "image") {
+    return { ok: true, entry: null, note: `ad_type=${ad.ad_type}` };
+  }
+
+  const light = absoluteAdURL(ad.image_url_light);
+  const dark = absoluteAdURL(ad.image_url_dark);
+  if (!light && !dark) return { ok: true, entry: null, note: "no image" };
+
+  return {
+    ok: true,
+    entry: {
+      id: ad.id,
+      title: ad.title || "",
+      image_url_light: light,
+      image_url_dark: dark,
+      click_url:
+        `${ADS_API}/advertise/${ad.id}/click` +
+        `?slot=${encodeURIComponent(ADS_SLOT)}&lang=${encodeURIComponent(adLang)}`,
+    },
+  };
+}
+
+async function fetchDocsAds(previous) {
+  const locales = loadLocales();
+  const baseline = previous?.[ADS_SLOT] ?? {};
+  const next = {};
+  let shown = 0;
+  let kept = 0;
+
+  for (const locale of locales) {
+    const result = await fetchDocsAd(locale);
+    if (!result.ok) {
+      const keptEntry = baseline[locale] ?? null;
+      next[locale] = keptEntry;
+      if (keptEntry) kept += 1;
+      console.warn(
+        `[ads:${locale}] failed (${result.reason}); keeping previous${keptEntry ? "" : " (none)"}`
+      );
+      continue;
+    }
+    next[locale] = result.entry;
+    if (result.entry) {
+      shown += 1;
+      console.log(`[ads:${locale}] ad #${result.entry.id} "${result.entry.title}"`);
+    } else {
+      console.log(`[ads:${locale}] no ad${result.note ? ` (${result.note})` : ""}`);
+    }
+  }
+
+  console.log(`[ads] slot=${ADS_SLOT}: ${shown} ad(s), ${kept} kept from previous build`);
+  return { ...previous, [ADS_SLOT]: next };
+}
+
+// 读上一次生成的广告数据；文件不存在（全新 clone / CI）时为空。
+function loadPreviousAds() {
+  if (!existsSync(ADS_FILE)) return {};
+  try {
+    return JSON.parse(readFileSync(ADS_FILE, "utf8")).slots ?? {};
+  } catch (err) {
+    console.warn(
+      `[ads] could not parse existing ${relative(ROOT, ADS_FILE)} (${err.message}); starting empty`
+    );
+    return {};
+  }
+}
+
+function writeJSON(file, data) {
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, JSON.stringify(data, null, 2) + "\n");
+}
+
+// `--offline`：文件已存在（本地跑过真实抓取）就原样保留，免得把真实广告洗掉。
+function ensureAdsFileOffline() {
+  if (existsSync(ADS_FILE)) {
+    console.log(`[ads] offline: keeping ${relative(ROOT, ADS_FILE)}`);
+    return;
+  }
+  writeJSON(ADS_FILE, { updatedAt: new Date().toISOString(), slots: {} });
+  console.log(`[ads] offline: wrote empty ${relative(ROOT, ADS_FILE)}`);
+}
+
 // ---- main -------------------------------------------------------------------
 
 function loadPrevious() {
@@ -358,6 +524,11 @@ function loadPrevious() {
 }
 
 async function main() {
+  if (OFFLINE) {
+    ensureAdsFileOffline();
+    return;
+  }
+
   const previous = loadPrevious();
   const prevUsersByStore = previous.usersByStore ?? {
     chrome: null,
@@ -366,15 +537,23 @@ async function main() {
   };
   const prevContributors = previous.contributors ?? { count: 0, list: [] };
 
-  const [stars, scripts, usersResult, contributors] = await Promise.all([
+  const previousAds = loadPreviousAds();
+
+  const [stars, scripts, usersResult, contributors, ads] = await Promise.all([
     fetchStars(previous.stars ?? DEFAULT_STATS.stars),
     fetchScripts(previous.scripts ?? DEFAULT_STATS.scripts),
     fetchUsers(prevUsersByStore),
     fetchContributors(prevContributors),
+    // Ads must never take the whole run down: fall back to the previous bake.
+    fetchDocsAds(previousAds).catch((err) => {
+      console.warn(`[ads] failed (${err.message}); keeping previous`);
+      return previousAds;
+    }),
   ]);
 
-  const output = {
-    updatedAt: new Date().toISOString(),
+  const updatedAt = new Date().toISOString();
+  const stats = {
+    updatedAt,
     stars,
     scripts,
     users: usersResult.users,
@@ -383,11 +562,13 @@ async function main() {
   };
 
   try {
-    mkdirSync(dirname(OUT_FILE), { recursive: true });
-    writeFileSync(OUT_FILE, JSON.stringify(output, null, 2) + "\n");
-    console.log(`\n[done] wrote ${relative(ROOT, OUT_FILE)}`);
+    writeJSON(OUT_FILE, stats);
+    writeJSON(ADS_FILE, { updatedAt, slots: ads });
+    console.log(
+      `\n[done] wrote ${relative(ROOT, OUT_FILE)} and ${relative(ROOT, ADS_FILE)}`
+    );
   } catch (err) {
-    console.error(`[fatal] could not write ${relative(ROOT, OUT_FILE)}: ${err.message}`);
+    console.error(`[fatal] could not write build data: ${err.message}`);
     process.exit(1);
   }
 }
