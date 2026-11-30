@@ -62,10 +62,20 @@ jobs:
       with:
         driver-opts: image=gitea.icodef.com/codfrm/buildkit:buildx-stable-1
 
+    # The image tag carries the run number, not just the commit: the docs site
+    # bakes ad creatives and landing stats at build time, so a manual re-run of
+    # the same commit produces different content. With a commit-only tag the
+    # tag would be reused, helm would see no change and the pod would keep
+    # serving the previous build.
     - name: Set outputs
       id: vars
       run: |
         echo "sha_short=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+        run_no="${{ github.run_number }}"
+        # run_number is empty on runners that do not expose it: fall back to a timestamp
+        # so the tag stays unique instead of collapsing into "<env>.<sha>.".
+        [ -n "$run_no" ] || run_no=$(date +%s)
+        echo "image_tag=${{ env.ENV }}.$(git rev-parse --short HEAD).$run_no" >> $GITHUB_OUTPUT
 
     - name: Docker build and push
 #      use: docker/build-push-action@v5
@@ -73,7 +83,7 @@ jobs:
       with:
         push: true
         file: deploy/docker/Dockerfile
-        tags: ${{ env.REGISTRY }}/${{ env.REPOSITORY }}:${{ steps.vars.outputs.sha_short }}
+        tags: ${{ env.REGISTRY }}/${{ env.REPOSITORY }}:${{ steps.vars.outputs.image_tag }}
         context: .
         build-args: |
           BASEIMAGE=${{ env.BASEIMAGE }}/nginx:1.25
@@ -99,7 +109,7 @@ jobs:
         helm upgrade --install \
         --namespace $NAMESPACE $APP_NAME . \
         -f values.yaml \
-        --set image.tag=${{ steps.vars.outputs.sha_short }} \
+        --set image.tag=${{ steps.vars.outputs.image_tag }} \
         --set image.repository=$REGISTRY/$REPOSITORY \
         --set resources.requests.cpu=$RESOURCE_CPU \
         --set resources.requests.memory=$RESOURCE_MEMORY
