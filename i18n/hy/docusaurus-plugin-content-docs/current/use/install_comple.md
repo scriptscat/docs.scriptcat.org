@@ -5,10 +5,13 @@ sidebar_class_name: hidden
 ---
 
 import GithubStar from '@site/src/components/GithubStar';
+import Spotlight from '@site/src/components/Spotlight';
 
 # 🎉 Բարի գալուստ ScriptCat
 
 Շնորհավորում ենք ScriptCat զննարկչի ընդլայնումը հաջողությամբ տեղադրելու կապակցությամբ: ScriptCat-ը հզոր օգտագործողի սկրիպտների կառավարիչ է, որը համատեղելի է Tampermonkey սկրիպտների հետ և տրամադրում է շատ ավելի հզոր հնարավորություններ:
+
+<Spotlight slot="docs-banner" />
 
 <GithubStar variant="bar" scene="install" />
 

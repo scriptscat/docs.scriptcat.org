@@ -5,10 +5,13 @@ sidebar_class_name: hidden
 ---
 
 import GithubStar from '@site/src/components/GithubStar';
+import Spotlight from '@site/src/components/Spotlight';
 
 # 🎉 歡迎使用 ScriptCat
 
 恭喜您成功安裝 ScriptCat 瀏覽器擴充功能！ScriptCat 是一個強大的使用者腳本管理器，與 Tampermonkey 腳本相容，並提供更多強大功能。
+
+<Spotlight slot="docs-banner" />
 
 <GithubStar variant="bar" scene="install" />
 

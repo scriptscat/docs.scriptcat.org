@@ -4,11 +4,11 @@ title: Beta 更新日志
 
 import GithubStar from '@site/src/components/GithubStar';
 import BetaTheme from '@site/src/components/BetaTheme';
-import Showcase from '@site/src/components/Showcase';
+import Spotlight from '@site/src/components/Spotlight';
 
 <BetaTheme />
 
-<Showcase />
+<Spotlight slot="docs-banner" />
 
 <GithubStar variant="bar" scene="beta-changelog" />
 

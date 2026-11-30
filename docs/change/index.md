@@ -3,9 +3,9 @@ title: 更新日志
 ---
 
 import GithubStar from '@site/src/components/GithubStar';
-import Showcase from '@site/src/components/Showcase';
+import Spotlight from '@site/src/components/Spotlight';
 
-<Showcase />
+<Spotlight slot="docs-banner" />
 
 <GithubStar variant="bar" scene="changelog" />
 
