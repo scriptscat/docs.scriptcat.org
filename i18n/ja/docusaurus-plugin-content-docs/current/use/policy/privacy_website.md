@@ -16,6 +16,12 @@ This privacy policy helps you understand the following:
 
 Personal information refers to various types of information recorded electronically or in other ways that can identify the identity of a specific natural person or reflect the activities of a specific natural person alone or in combination with other information. Since our products and services do not require such information, we are pleased to inform you that we will not collect any personal information about you.
 
+**Install-complete page:**
+
+- After a new script is installed successfully, the ScriptCat browser extension opens the install-complete page of the documentation site (docs.scriptcat.org) in the current tab; you can turn this off on that page or in ScriptCat Settings → General.
+- The extension only hands the page the installed script's name, version and the domains of the websites it runs on, for display; this information never appears in the page address and is not sent to our servers, but is kept in the current tab's session storage so it still shows after a reload.
+- The page requests random recommendations from the script site (scriptcat.org), which receives the information any network request carries; only if you agree on the page to see related scripts does it send one of those website domains to the script site to fetch related recommendations. Your choice is stored only in your browser's local storage.
+
 ### 2. How do we store and protect your personal information
 
 As a general rule, we only retain your personal information for as long as necessary to fulfill the purposes for which it was collected. We will retain your personal information for as long as strictly necessary to manage our relationship with you (for example, when you open an account and obtain services from our products). We may need to retain your archived personal information beyond the expiration of the above periods for the purpose of complying with legal obligations or to demonstrate that a right or contract satisfies applicable statutes of limitations requirements and will not be able to delete it at your request. When your personal data is no longer necessary for the purposes or archival purposes for which we are subject to legal obligations or statutory limitations, we ensure that they are completely deleted or anonymized.

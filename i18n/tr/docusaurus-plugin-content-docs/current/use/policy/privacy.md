@@ -37,6 +37,13 @@ ScriptCat'in temel işlevleri tamamen yerel cihazınızda çalışır:
 - Senkronizasyon verileri, cihazınız ile seçtiğiniz bulut hizmeti arasında doğrudan iletilir
 - Senkronizasyon hizmetlerinin istikrarını sağlamak için gerekli teknik kimlik bilgilerini geçici olarak saklarız, ancak senkronizasyon içeriğinize erişmeyiz
 
+**Kurulum Tamamlandı Sayfası Hakkında:**
+
+- Yeni bir komut dosyası başarıyla kurulduktan sonra ScriptCat, mevcut sekmede belgelendirme sitesinin (docs.scriptcat.org) kurulum tamamlandı sayfasını açar; bunu o sayfada veya ScriptCat'te Ayarlar → Genel bölümünden kapatabilirsiniz
+- ScriptCat bu sayfaya yalnızca yeni kurulan komut dosyasının adını, sürümünü ve çalıştığı web sitelerinin alan adlarını görüntülenmesi için iletir; bu bilgiler sayfa adresine eklenmez ve sunucularımıza gönderilmez
+- Sayfa, komut dosyası sitesinden (scriptcat.org) rastgele öneriler ister; yalnızca sayfada ilgili komut dosyalarını görmeyi kabul ederseniz, ilgili önerileri almak için bu web sitesi alan adlarından birini komut dosyası sitesine gönderir ve tercihiniz yalnızca tarayıcınızda saklanır
+- Bu sayfanın verileri nasıl işlediğini öğrenmek için [Belgelendirme Sitesi Gizlilik Politikası](./privacy_website.md) sayfasına bakın
+
 ### 3. Veri Güvenliği Güvencesi
 
 Kişisel bilgi toplamadığımız için kişisel bilgi saklama sorunu yoktur. Söz veriyoruz:
@@ -66,6 +73,6 @@ Bu gizlilik politikası hakkında herhangi bir sorunuz veya öneriniz varsa, lü
 
 ---
 
-Son güncelleme: Temmuz 2025
+Son güncelleme: Aralık 2026
 
 ScriptCat'e güvendiğiniz için teşekkürler! Gizlilik-öncelikli ilkesine bağlı kalmaya devam edecek ve size güvenli ve güvenilir hizmetler sunacağız.

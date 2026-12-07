@@ -16,6 +16,12 @@ Bu gizlilik politikası aşağıdakileri anlamanıza yardımcı olur:
 
 Kişisel bilgiler, belirli bir gerçek kişinin kimliğini tanımlayabilen veya tek başına ya da diğer bilgilerle birleşerek belirli bir gerçek kişinin faaliyetlerini yansıtabilen, elektronik veya başka yollarla kaydedilen çeşitli bilgi türlerini ifade eder. Ürünlerimiz ve hizmetlerimiz bu tür bilgileri gerektirmediğinden, sizi bilgilendirmekten memnuniyet duyarız: hakkınızda hiçbir kişisel bilgi toplamayacağız.
 
+**Kurulum tamamlandı sayfası:**
+
+- Yeni bir komut dosyası başarıyla kurulduktan sonra ScriptCat tarayıcı eklentisi, mevcut sekmede belgelendirme sitesinin (docs.scriptcat.org) kurulum tamamlandı sayfasını açar; bunu o sayfada veya ScriptCat'te Ayarlar → Genel bölümünden kapatabilirsiniz.
+- Eklenti, sayfaya yalnızca yeni kurulan komut dosyasının adını, sürümünü ve çalıştığı web sitelerinin alan adlarını görüntülenmesi için iletir; bu bilgiler sayfa adresinde hiçbir zaman yer almaz ve sunucularımıza gönderilmez, ancak sayfa yenilendikten sonra da görüntülenebilmesi için mevcut sekmenin oturum depolamasında (session storage) tutulur.
+- Sayfa, komut dosyası sitesinden (scriptcat.org) rastgele öneriler ister; bu site her ağ isteğinin taşıdığı bilgileri alır. Yalnızca sayfada ilgili komut dosyalarını görmeyi kabul ederseniz, sayfa ilgili önerileri almak için bu web sitesi alan adlarından birini komut dosyası sitesine gönderir. Tercihiniz yalnızca tarayıcınızın yerel depolamasında (local storage) saklanır.
+
 ### 2. Kişisel bilgilerinizi nasıl saklıyor ve koruyoruz
 
 Genel bir kural olarak, kişisel bilgilerinizi yalnızca toplanma amacını yerine getirmek için gereken süre boyunca saklarız. Kişisel bilgilerinizi, sizinle olan ilişkimizi yönetmek için kesinlikle gerekli olduğu sürece saklarız (örneğin, bir hesap açtığınızda ve ürünlerimizden hizmet aldığınızda). Yasal yükümlülüklere uymak veya bir hakkın ya da sözleşmenin geçerli zamanaşımı süresi gerekliliklerini karşıladığını göstermek amacıyla, arşivlenmiş kişisel bilgilerinizi yukarıdaki sürelerin ötesinde saklamamız gerekebilir ve talebiniz üzerine bunları silemeyebiliriz. Kişisel verileriniz, yasal yükümlülüklere veya yasal sınırlamalara tabi olduğumuz amaçlar veya arşivleme amaçları için artık gerekli olmadığında, bunların tamamen silinmesini veya anonimleştirilmesini sağlarız.

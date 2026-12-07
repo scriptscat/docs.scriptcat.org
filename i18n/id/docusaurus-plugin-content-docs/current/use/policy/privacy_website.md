@@ -16,6 +16,12 @@ Kebijakan privasi ini membantu Anda memahami hal-hal berikut:
 
 Informasi pribadi mengacu pada berbagai jenis informasi yang dicatat secara elektronik atau dengan cara lain yang dapat mengidentifikasi identitas orang perseorangan tertentu atau mencerminkan aktivitas orang perseorangan tertentu, baik sendiri maupun dikombinasikan dengan informasi lain. Karena produk dan layanan kami tidak memerlukan informasi tersebut, kami dengan senang hati menginformasikan kepada Anda bahwa kami tidak akan mengumpulkan informasi pribadi apa pun tentang Anda.
 
+**Halaman instalasi selesai:**
+
+- Setelah skrip baru berhasil diinstal, ekstensi ScriptCat membuka halaman instalasi selesai dari situs dokumentasi (docs.scriptcat.org) di tab saat ini; Anda dapat menonaktifkannya di halaman tersebut atau di ScriptCat melalui Settings → General.
+- Ekstensi hanya menyerahkan nama dan versi skrip yang baru diinstal serta domain situs web tempat skrip tersebut berjalan kepada halaman untuk ditampilkan; informasi ini tidak pernah muncul di alamat halaman dan tidak dikirim ke server kami, tetapi disimpan di penyimpanan sesi (session storage) tab saat ini agar tetap tampil setelah halaman dimuat ulang.
+- Halaman meminta rekomendasi acak dari situs skrip (scriptcat.org), yang menerima informasi yang dibawa oleh setiap permintaan jaringan; hanya jika Anda menyetujui di halaman tersebut untuk melihat skrip terkait, halaman akan mengirim salah satu domain situs web tersebut ke situs skrip untuk mengambil rekomendasi terkait. Pilihan Anda hanya disimpan di penyimpanan lokal (local storage) browser Anda.
+
 ### 2. Bagaimana kami menyimpan dan melindungi informasi pribadi Anda
 
 Sebagai aturan umum, kami hanya menyimpan informasi pribadi Anda selama diperlukan untuk memenuhi tujuan pengumpulannya. Kami akan menyimpan informasi pribadi Anda selama yang sangat diperlukan untuk mengelola hubungan kami dengan Anda (misalnya, ketika Anda membuka akun dan memperoleh layanan dari produk kami). Kami mungkin perlu menyimpan informasi pribadi arsip Anda di luar periode di atas untuk tujuan mematuhi kewajiban hukum atau untuk menunjukkan bahwa hak atau kontrak memenuhi persyaratan undang-undang pembatasan yang berlaku dan tidak akan dapat menghapusnya atas permintaan Anda. Ketika data pribadi Anda tidak lagi diperlukan untuk tujuan atau tujuan arsip yang kami tunduk pada kewajiban hukum atau batasan undang-undang, kami memastikan bahwa data tersebut dihapus sepenuhnya atau dianonimkan.

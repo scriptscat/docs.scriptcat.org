@@ -812,5 +812,137 @@
   "ad.label": {
     "message": "Advertisement",
     "description": "Label shown above an advertisement slot"
+  },
+  "installComplete.title": {
+    "message": "ইনস্টল সম্পন্ন",
+    "description": "Page title of the install-complete page opened by the extension after a new script is installed"
+  },
+  "installComplete.description": {
+    "message": "স্ক্রিপ্টটি ScriptCat-এ ইনস্টল করা হয়েছে",
+    "description": "Meta description of the install-complete page"
+  },
+  "installComplete.setting.noApi": {
+    "message": "ইনস্টল শেষ হওয়ার পর ScriptCat এই পেজটি খুলেছে। আবার দেখতে না চাইলে ScriptCat-এর \"Settings → General\"-এ গিয়ে \"Show recommendations after install\" বন্ধ করুন।",
+    "description": "Hint shown when the page cannot talk to the extension; quotes the extension setting name"
+  },
+  "installComplete.setting.label": {
+    "message": "ইনস্টলের পর এই পেজটি দেখান",
+    "description": "Label of the toggle that controls whether the extension opens this page"
+  },
+  "installComplete.setting.offTitle": {
+    "message": "বন্ধ করা হয়েছে: এরপর ইনস্টল শেষে আপনি সরাসরি মূল পেজে ফিরে যাবেন",
+    "description": "Title of the toggle bar after the user turns the page off"
+  },
+  "installComplete.setting.onDesc": {
+    "message": "সফলভাবে ইনস্টল হওয়ার পর ScriptCat এই পেজটি খোলে। প্রয়োজন না হলে এখান থেকেই বন্ধ করুন — এটি এক্সটেনশনের সেটিংয়ের সঙ্গে সিঙ্ক থাকে।",
+    "description": "Description under the toggle while the page is enabled"
+  },
+  "installComplete.setting.offDesc": {
+    "message": "যেকোনো সময় এখান থেকে আবার চালু করতে পারেন, অথবা ScriptCat-এর \"Settings → General\"-এ পরিবর্তন করতে পারেন।",
+    "description": "Description under the toggle after the page is disabled"
+  },
+  "installComplete.setting.shown": {
+    "message": "দেখানো হচ্ছে",
+    "description": "State label next to the toggle when enabled"
+  },
+  "installComplete.setting.hidden": {
+    "message": "লুকানো",
+    "description": "State label next to the toggle when disabled"
+  },
+  "installComplete.result.success": {
+    "message": "ইনস্টল হয়েছে",
+    "description": "Small success label above the script name"
+  },
+  "installComplete.result.genericTitle": {
+    "message": "স্ক্রিপ্টটি ScriptCat-এ ইনস্টল হয়েছে",
+    "description": "Heading when the installed script's details are unavailable"
+  },
+  "installComplete.result.refreshHint": {
+    "message": "কার্যকর করতে খোলা পেজগুলো রিলোড করুন।",
+    "description": "Hint that already-open pages need a reload"
+  },
+  "installComplete.result.back": {
+    "message": "ফিরে যান",
+    "description": "Button that returns to the previous page"
+  },
+  "installComplete.result.close": {
+    "message": "পেজ বন্ধ করুন",
+    "description": "Button that closes the tab"
+  },
+  "installComplete.result.backHint": {
+    "message": "ব্রাউজারের ব্যাক বোতামও ব্যবহার করতে পারেন",
+    "description": "Hint next to the Go back button"
+  },
+  "installComplete.result.closeHint": {
+    "message": "এই পেজটি নতুন ট্যাবে খোলা হয়েছে, তাই ফিরে যাওয়ার মতো আগের কোনো পেজ নেই",
+    "description": "Hint next to the Close page button"
+  },
+  "installComplete.sites.all": {
+    "message": "{sites} চলবে",
+    "description": "{sites} is the bold text 'all websites'"
+  },
+  "installComplete.sites.allSites": {
+    "message": "সব ওয়েবসাইটে",
+    "description": "Inserted into 'Runs on {sites}'"
+  },
+  "installComplete.sites.unknown": {
+    "message": "স্ক্রিপ্টের নিয়মের সঙ্গে মেলে এমন ওয়েবসাইটগুলোতে চলবে",
+    "description": "Shown when no website can be listed"
+  },
+  "installComplete.sites.list": {
+    "message": "{sites}-এ চলবে",
+    "description": "{sites} is a list of up to three domain names"
+  },
+  "installComplete.sites.listMore": {
+    "message": "{sites} সহ মোট {count}টি সাইটে চলবে",
+    "description": "{sites} is the first three domain names, {count} the total number of sites"
+  },
+  "installComplete.card.install": {
+    "message": "ইনস্টল",
+    "description": "Call to action on a recommended script card; opens the script page on scriptcat.org"
+  },
+  "installComplete.list.failed": {
+    "message": "এই মুহূর্তে সুপারিশ লোড করা যাচ্ছে না। অনুগ্রহ করে পরে আবার চেষ্টা করুন।",
+    "description": "Shown when the script list request fails"
+  },
+  "installComplete.consent.question": {
+    "message": "{domain}-এর সঙ্গে সম্পর্কিত স্ক্রিপ্ট সুপারিশ করব?",
+    "description": "Asks for consent before sending the domain to the script site; {domain} is a domain name"
+  },
+  "installComplete.consent.note": {
+    "message": "সাইটের ডোমেইন স্ক্রিপ্ট সাইটে পাঠানো হবে",
+    "description": "Explains what accepting the recommendation sends"
+  },
+  "installComplete.consent.no": {
+    "message": "না, ধন্যবাদ",
+    "description": "Declines related recommendations"
+  },
+  "installComplete.consent.yes": {
+    "message": "দেখান",
+    "description": "Accepts related recommendations"
+  },
+  "installComplete.related.title": {
+    "message": "{domain}-এর জন্য স্ক্রিপ্ট",
+    "description": "Section title; {domain} is a domain name"
+  },
+  "installComplete.related.sub": {
+    "message": "আপনার সদ্য ইনস্টল করা স্ক্রিপ্টের ভিত্তিতে",
+    "description": "Section subtitle"
+  },
+  "installComplete.related.viewAll": {
+    "message": "সব দেখুন",
+    "description": "Link to the full list on scriptcat.org"
+  },
+  "installComplete.random.title": {
+    "message": "ঘুরে দেখুন",
+    "description": "Section title for random recommendations"
+  },
+  "installComplete.random.sub": {
+    "message": "ScriptCat স্ক্রিপ্ট সাইট থেকে এলোমেলো বাছাই",
+    "description": "Section subtitle"
+  },
+  "installComplete.random.shuffle": {
+    "message": "বদলান",
+    "description": "Button that loads another random batch"
   }
 }

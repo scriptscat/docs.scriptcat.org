@@ -803,5 +803,137 @@
   "ad.label": {
     "message": "Advertisement",
     "description": "Label shown above an advertisement slot"
+  },
+  "installComplete.title": {
+    "message": "安裝完成",
+    "description": "Page title of the install-complete page opened by the extension after a new script is installed"
+  },
+  "installComplete.description": {
+    "message": "腳本已安裝到 ScriptCat",
+    "description": "Meta description of the install-complete page"
+  },
+  "installComplete.setting.noApi": {
+    "message": "此頁面由 ScriptCat 在安裝完成後開啟。若不想再看到它，可在 ScriptCat 設定 → 通用 中關閉「安裝完成後顯示推薦頁」。",
+    "description": "Hint shown when the page cannot talk to the extension; quotes the extension setting name"
+  },
+  "installComplete.setting.label": {
+    "message": "安裝完成後顯示此頁面",
+    "description": "Label of the toggle that controls whether the extension opens this page"
+  },
+  "installComplete.setting.offTitle": {
+    "message": "已關閉：日後安裝完成會直接返回原網頁",
+    "description": "Title of the toggle bar after the user turns the page off"
+  },
+  "installComplete.setting.onDesc": {
+    "message": "此頁面由 ScriptCat 在安裝成功後開啟。不需要的話可以直接在這裡關閉，會與擴充套件設定同步。",
+    "description": "Description under the toggle while the page is enabled"
+  },
+  "installComplete.setting.offDesc": {
+    "message": "隨時可以在這裡重新開啟，或在 ScriptCat 設定 → 通用 中修改。",
+    "description": "Description under the toggle after the page is disabled"
+  },
+  "installComplete.setting.shown": {
+    "message": "顯示",
+    "description": "State label next to the toggle when enabled"
+  },
+  "installComplete.setting.hidden": {
+    "message": "不顯示",
+    "description": "State label next to the toggle when disabled"
+  },
+  "installComplete.result.success": {
+    "message": "安裝成功",
+    "description": "Small success label above the script name"
+  },
+  "installComplete.result.genericTitle": {
+    "message": "腳本已安裝到 ScriptCat",
+    "description": "Heading when the installed script's details are unavailable"
+  },
+  "installComplete.result.refreshHint": {
+    "message": "重新整理已開啟的網頁後生效。",
+    "description": "Hint that already-open pages need a reload"
+  },
+  "installComplete.result.back": {
+    "message": "返回上一頁",
+    "description": "Button that returns to the previous page"
+  },
+  "installComplete.result.close": {
+    "message": "關閉頁面",
+    "description": "Button that closes the tab"
+  },
+  "installComplete.result.backHint": {
+    "message": "也可以直接按瀏覽器的上一頁按鈕",
+    "description": "Hint next to the Go back button"
+  },
+  "installComplete.result.closeHint": {
+    "message": "此頁面是新開啟的分頁，沒有可返回的上一頁",
+    "description": "Hint next to the Close page button"
+  },
+  "installComplete.sites.all": {
+    "message": "將在{sites}上執行",
+    "description": "{sites} is the bold text 'all websites'"
+  },
+  "installComplete.sites.allSites": {
+    "message": "所有網站",
+    "description": "Inserted into 'Runs on {sites}'"
+  },
+  "installComplete.sites.unknown": {
+    "message": "將在腳本規則比對到的網站上執行",
+    "description": "Shown when no website can be listed"
+  },
+  "installComplete.sites.list": {
+    "message": "將在 {sites} 上執行",
+    "description": "{sites} is a list of up to three domain names"
+  },
+  "installComplete.sites.listMore": {
+    "message": "將在 {sites} 等 {count} 個網站上執行",
+    "description": "{sites} is the first three domain names, {count} the total number of sites"
+  },
+  "installComplete.card.install": {
+    "message": "前往安裝",
+    "description": "Call to action on a recommended script card; opens the script page on scriptcat.org"
+  },
+  "installComplete.list.failed": {
+    "message": "推薦暫時無法載入，請稍後再試",
+    "description": "Shown when the script list request fails"
+  },
+  "installComplete.consent.question": {
+    "message": "要推薦 {domain} 的相關腳本嗎？",
+    "description": "Asks for consent before sending the domain to the script site; {domain} is a domain name"
+  },
+  "installComplete.consent.note": {
+    "message": "會將該網站的網域傳送給腳本站",
+    "description": "Explains what accepting the recommendation sends"
+  },
+  "installComplete.consent.no": {
+    "message": "不用了",
+    "description": "Declines related recommendations"
+  },
+  "installComplete.consent.yes": {
+    "message": "推薦給我",
+    "description": "Accepts related recommendations"
+  },
+  "installComplete.related.title": {
+    "message": "{domain} 的相關腳本",
+    "description": "Section title; {domain} is a domain name"
+  },
+  "installComplete.related.sub": {
+    "message": "根據剛安裝的腳本推薦",
+    "description": "Section subtitle"
+  },
+  "installComplete.related.viewAll": {
+    "message": "查看全部",
+    "description": "Link to the full list on scriptcat.org"
+  },
+  "installComplete.random.title": {
+    "message": "隨便看看",
+    "description": "Section title for random recommendations"
+  },
+  "installComplete.random.sub": {
+    "message": "來自 ScriptCat 腳本站的隨機推薦",
+    "description": "Section subtitle"
+  },
+  "installComplete.random.shuffle": {
+    "message": "換一批",
+    "description": "Button that loads another random batch"
   }
 }

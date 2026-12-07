@@ -37,6 +37,13 @@ ScriptCat's core functions run entirely on your local device:
 - Sync data is transmitted directly between your device and the cloud service you choose
 - To ensure the stability of sync services, we temporarily store necessary technical credentials, but we do not access your sync content
 
+**About the Install-Complete Page:**
+
+- After a new script is installed successfully, ScriptCat opens the install-complete page of the documentation site (docs.scriptcat.org) in the current tab; you can turn this off on that page or in ScriptCat Settings → General
+- ScriptCat only hands the page the installed script's name, version and the domains of the websites it runs on, for display; this information is not put into the page address and is not sent to our servers
+- The page requests random recommendations from the script site (scriptcat.org); only if you agree on the page to see related scripts does it send one of those website domains to the script site to fetch related recommendations, and your choice is stored only in your browser
+- For how that page handles data, see the [Documentation Site Privacy Policy](./privacy_website.md)
+
 ### 3. Data Security Assurance
 
 Since we do not collect any personal information, there is no issue of personal information storage. We promise:
@@ -66,6 +73,6 @@ If you have any questions or suggestions about this privacy policy, please conta
 
 ---
 
-Last updated: July 2025
+Last updated: December 2026
 
 Thank you for trusting ScriptCat! We will continue to adhere to the principle of privacy-first and provide you with secure and reliable services.

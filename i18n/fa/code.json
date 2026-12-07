@@ -812,5 +812,137 @@
   "ad.label": {
     "message": "Advertisement",
     "description": "Label shown above an advertisement slot"
+  },
+  "installComplete.title": {
+    "message": "نصب کامل شد",
+    "description": "Page title of the install-complete page opened by the extension after a new script is installed"
+  },
+  "installComplete.description": {
+    "message": "اسکریپت در ScriptCat نصب شد",
+    "description": "Meta description of the install-complete page"
+  },
+  "installComplete.setting.noApi": {
+    "message": "ScriptCat این صفحه را پس از پایان نصب باز کرده است. اگر نمی‌خواهید دوباره آن را ببینید، گزینهٔ «Show recommendations after install» را در ScriptCat از «Settings → General» خاموش کنید.",
+    "description": "Hint shown when the page cannot talk to the extension; quotes the extension setting name"
+  },
+  "installComplete.setting.label": {
+    "message": "نمایش این صفحه پس از نصب",
+    "description": "Label of the toggle that controls whether the extension opens this page"
+  },
+  "installComplete.setting.offTitle": {
+    "message": "خاموش شد: از این پس پس از نصب مستقیماً به صفحهٔ اصلی بازمی‌گردید",
+    "description": "Title of the toggle bar after the user turns the page off"
+  },
+  "installComplete.setting.onDesc": {
+    "message": "ScriptCat پس از نصب موفق این صفحه را باز می‌کند. اگر به آن نیاز ندارید، همین‌جا خاموشش کنید؛ این گزینه با تنظیمات افزونه همگام است.",
+    "description": "Description under the toggle while the page is enabled"
+  },
+  "installComplete.setting.offDesc": {
+    "message": "هر زمان بخواهید می‌توانید از همین‌جا دوباره روشنش کنید، یا آن را در ScriptCat از «Settings → General» تغییر دهید.",
+    "description": "Description under the toggle after the page is disabled"
+  },
+  "installComplete.setting.shown": {
+    "message": "نمایش",
+    "description": "State label next to the toggle when enabled"
+  },
+  "installComplete.setting.hidden": {
+    "message": "پنهان",
+    "description": "State label next to the toggle when disabled"
+  },
+  "installComplete.result.success": {
+    "message": "نصب شد",
+    "description": "Small success label above the script name"
+  },
+  "installComplete.result.genericTitle": {
+    "message": "اسکریپت در ScriptCat نصب شد",
+    "description": "Heading when the installed script's details are unavailable"
+  },
+  "installComplete.result.refreshHint": {
+    "message": "برای اعمال تغییر، صفحه‌های باز را دوباره بارگیری کنید.",
+    "description": "Hint that already-open pages need a reload"
+  },
+  "installComplete.result.back": {
+    "message": "بازگشت",
+    "description": "Button that returns to the previous page"
+  },
+  "installComplete.result.close": {
+    "message": "بستن صفحه",
+    "description": "Button that closes the tab"
+  },
+  "installComplete.result.backHint": {
+    "message": "می‌توانید از دکمهٔ «بازگشت» مرورگر هم استفاده کنید",
+    "description": "Hint next to the Go back button"
+  },
+  "installComplete.result.closeHint": {
+    "message": "این صفحه در زبانهٔ جدیدی باز شده است، بنابراین صفحهٔ قبلی برای بازگشت وجود ندارد",
+    "description": "Hint next to the Close page button"
+  },
+  "installComplete.sites.all": {
+    "message": "روی {sites} اجرا می‌شود",
+    "description": "{sites} is the bold text 'all websites'"
+  },
+  "installComplete.sites.allSites": {
+    "message": "همهٔ وب‌سایت‌ها",
+    "description": "Inserted into 'Runs on {sites}'"
+  },
+  "installComplete.sites.unknown": {
+    "message": "روی وب‌سایت‌هایی اجرا می‌شود که با قواعد اسکریپت مطابقت دارند",
+    "description": "Shown when no website can be listed"
+  },
+  "installComplete.sites.list": {
+    "message": "روی {sites} اجرا می‌شود",
+    "description": "{sites} is a list of up to three domain names"
+  },
+  "installComplete.sites.listMore": {
+    "message": "روی {sites} و سایت‌های دیگر اجرا می‌شود (در مجموع {count} سایت)",
+    "description": "{sites} is the first three domain names, {count} the total number of sites"
+  },
+  "installComplete.card.install": {
+    "message": "نصب",
+    "description": "Call to action on a recommended script card; opens the script page on scriptcat.org"
+  },
+  "installComplete.list.failed": {
+    "message": "در حال حاضر بارگیری پیشنهادها ممکن نیست. لطفاً بعداً دوباره تلاش کنید.",
+    "description": "Shown when the script list request fails"
+  },
+  "installComplete.consent.question": {
+    "message": "اسکریپت‌های مرتبط با {domain} پیشنهاد شود؟",
+    "description": "Asks for consent before sending the domain to the script site; {domain} is a domain name"
+  },
+  "installComplete.consent.note": {
+    "message": "دامنهٔ این سایت به سایت اسکریپت ارسال می‌شود",
+    "description": "Explains what accepting the recommendation sends"
+  },
+  "installComplete.consent.no": {
+    "message": "نه، ممنون",
+    "description": "Declines related recommendations"
+  },
+  "installComplete.consent.yes": {
+    "message": "نشانم بده",
+    "description": "Accepts related recommendations"
+  },
+  "installComplete.related.title": {
+    "message": "اسکریپت‌ها برای {domain}",
+    "description": "Section title; {domain} is a domain name"
+  },
+  "installComplete.related.sub": {
+    "message": "بر اساس اسکریپتی که همین حالا نصب کردید",
+    "description": "Section subtitle"
+  },
+  "installComplete.related.viewAll": {
+    "message": "مشاهدهٔ همه",
+    "description": "Link to the full list on scriptcat.org"
+  },
+  "installComplete.random.title": {
+    "message": "کاوش",
+    "description": "Section title for random recommendations"
+  },
+  "installComplete.random.sub": {
+    "message": "پیشنهادهای تصادفی از سایت اسکریپت ScriptCat",
+    "description": "Section subtitle"
+  },
+  "installComplete.random.shuffle": {
+    "message": "تعویض",
+    "description": "Button that loads another random batch"
   }
 }

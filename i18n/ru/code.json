@@ -812,5 +812,137 @@
   "ad.label": {
     "message": "Реклама",
     "description": "Label shown above an advertisement slot"
+  },
+  "installComplete.title": {
+    "message": "Установка завершена",
+    "description": "Page title of the install-complete page opened by the extension after a new script is installed"
+  },
+  "installComplete.description": {
+    "message": "Скрипт установлен в ScriptCat",
+    "description": "Meta description of the install-complete page"
+  },
+  "installComplete.setting.noApi": {
+    "message": "ScriptCat открыл эту страницу после завершения установки. Если не хотите видеть её снова, отключите «Показывать рекомендации после установки» в ScriptCat: Настройки → Общие.",
+    "description": "Hint shown when the page cannot talk to the extension; quotes the extension setting name"
+  },
+  "installComplete.setting.label": {
+    "message": "Показывать эту страницу после установки",
+    "description": "Label of the toggle that controls whether the extension opens this page"
+  },
+  "installComplete.setting.offTitle": {
+    "message": "Отключено: после следующих установок вы сразу будете возвращаться на исходную страницу",
+    "description": "Title of the toggle bar after the user turns the page off"
+  },
+  "installComplete.setting.onDesc": {
+    "message": "ScriptCat открывает эту страницу после успешной установки. Если она не нужна, отключите её прямо здесь — настройка синхронизируется с расширением.",
+    "description": "Description under the toggle while the page is enabled"
+  },
+  "installComplete.setting.offDesc": {
+    "message": "Вы можете снова включить её здесь в любой момент или изменить в ScriptCat: Настройки → Общие.",
+    "description": "Description under the toggle after the page is disabled"
+  },
+  "installComplete.setting.shown": {
+    "message": "Показывается",
+    "description": "State label next to the toggle when enabled"
+  },
+  "installComplete.setting.hidden": {
+    "message": "Не показывается",
+    "description": "State label next to the toggle when disabled"
+  },
+  "installComplete.result.success": {
+    "message": "Установлено",
+    "description": "Small success label above the script name"
+  },
+  "installComplete.result.genericTitle": {
+    "message": "Скрипт установлен в ScriptCat",
+    "description": "Heading when the installed script's details are unavailable"
+  },
+  "installComplete.result.refreshHint": {
+    "message": "Перезагрузите уже открытые страницы, чтобы изменения вступили в силу.",
+    "description": "Hint that already-open pages need a reload"
+  },
+  "installComplete.result.back": {
+    "message": "Назад",
+    "description": "Button that returns to the previous page"
+  },
+  "installComplete.result.close": {
+    "message": "Закрыть страницу",
+    "description": "Button that closes the tab"
+  },
+  "installComplete.result.backHint": {
+    "message": "Также можно нажать кнопку «Назад» в браузере",
+    "description": "Hint next to the Go back button"
+  },
+  "installComplete.result.closeHint": {
+    "message": "Эта страница открыта в новой вкладке, поэтому предыдущей страницы нет",
+    "description": "Hint next to the Close page button"
+  },
+  "installComplete.sites.all": {
+    "message": "Работает на {sites}",
+    "description": "{sites} is the bold text 'all websites'"
+  },
+  "installComplete.sites.allSites": {
+    "message": "всех сайтах",
+    "description": "Inserted into 'Runs on {sites}'"
+  },
+  "installComplete.sites.unknown": {
+    "message": "Работает на сайтах, подходящих под правила скрипта",
+    "description": "Shown when no website can be listed"
+  },
+  "installComplete.sites.list": {
+    "message": "Работает на {sites}",
+    "description": "{sites} is a list of up to three domain names"
+  },
+  "installComplete.sites.listMore": {
+    "message": "Работает на {sites} и других сайтах (всего {count})",
+    "description": "{sites} is the first three domain names, {count} the total number of sites"
+  },
+  "installComplete.card.install": {
+    "message": "Установить",
+    "description": "Call to action on a recommended script card; opens the script page on scriptcat.org"
+  },
+  "installComplete.list.failed": {
+    "message": "Сейчас не удалось загрузить рекомендации. Попробуйте позже.",
+    "description": "Shown when the script list request fails"
+  },
+  "installComplete.consent.question": {
+    "message": "Рекомендовать скрипты для {domain}?",
+    "description": "Asks for consent before sending the domain to the script site; {domain} is a domain name"
+  },
+  "installComplete.consent.note": {
+    "message": "Домен сайта будет отправлен на сайт скриптов",
+    "description": "Explains what accepting the recommendation sends"
+  },
+  "installComplete.consent.no": {
+    "message": "Нет, спасибо",
+    "description": "Declines related recommendations"
+  },
+  "installComplete.consent.yes": {
+    "message": "Показать",
+    "description": "Accepts related recommendations"
+  },
+  "installComplete.related.title": {
+    "message": "Скрипты для {domain}",
+    "description": "Section title; {domain} is a domain name"
+  },
+  "installComplete.related.sub": {
+    "message": "На основе только что установленного скрипта",
+    "description": "Section subtitle"
+  },
+  "installComplete.related.viewAll": {
+    "message": "Смотреть все",
+    "description": "Link to the full list on scriptcat.org"
+  },
+  "installComplete.random.title": {
+    "message": "Обзор",
+    "description": "Section title for random recommendations"
+  },
+  "installComplete.random.sub": {
+    "message": "Случайная подборка с сайта скриптов ScriptCat",
+    "description": "Section subtitle"
+  },
+  "installComplete.random.shuffle": {
+    "message": "Перемешать",
+    "description": "Button that loads another random batch"
   }
 }

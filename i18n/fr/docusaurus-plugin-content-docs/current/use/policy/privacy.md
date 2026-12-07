@@ -38,6 +38,13 @@ Les fonctionnalités principales de ScriptCat s'exécutent entièrement sur votr
 - Les données synchronisées transitent directement entre votre appareil et le service cloud que vous avez choisi
 - Pour garantir la stabilité du service de synchronisation, nous stockons temporairement les identifiants techniques nécessaires, mais n'accédons jamais au contenu synchronisé
 
+**À propos de la page de fin d'installation :**
+
+- Après l'installation réussie d'un nouveau script, ScriptCat ouvre dans l'onglet actuel la page de fin d'installation du site de documentation (docs.scriptcat.org) ; vous pouvez désactiver ce comportement sur cette page ou dans ScriptCat, sous Settings → General
+- ScriptCat transmet uniquement à cette page, pour affichage, le nom et la version du script installé ainsi que les domaines des sites sur lesquels il s'exécute ; ces informations ne figurent pas dans l'adresse de la page et ne sont pas envoyées à nos serveurs
+- La page demande des recommandations aléatoires au site de scripts (scriptcat.org) ; ce n'est que si vous acceptez, sur la page, de voir des scripts associés qu'elle envoie l'un de ces domaines au site de scripts pour obtenir des recommandations associées, et votre choix est enregistré uniquement dans votre navigateur
+- Pour savoir comment cette page traite les données, consultez la [Politique de confidentialité du site de documentation](./privacy_website.md)
+
 ### 3. Garanties de sécurité des données
 
 Comme nous ne collectons aucune information personnelle, la question du stockage de telles informations ne se pose pas. Nous nous engageons à ce que :
@@ -67,6 +74,6 @@ Si vous avez des questions ou suggestions concernant cette politique de confiden
 
 ---
 
-Dernière mise à jour : juillet 2025
+Dernière mise à jour : décembre 2026
 
 Merci pour votre confiance en ScriptCat ! Nous continuerons à défendre le principe du respect de la vie privée par défaut, afin de vous offrir un service sûr et fiable.

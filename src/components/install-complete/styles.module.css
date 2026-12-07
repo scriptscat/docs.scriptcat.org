@@ -1,0 +1,4 @@
+/* mirror direction arrows in RTL (RTLCSS flips layout, not icon glyphs) */
+:global([dir="rtl"]) .dirIcon {
+  /* rtl:ignore */ transform: scaleX(-1);
+}

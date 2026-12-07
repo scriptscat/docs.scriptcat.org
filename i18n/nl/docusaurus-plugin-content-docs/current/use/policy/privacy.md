@@ -37,6 +37,13 @@ De kernfuncties van ScriptCat draaien volledig op je lokale apparaat:
 - Synchronisatiegegevens worden rechtstreeks verzonden tussen jouw apparaat en de door jou gekozen cloudservice
 - Om de stabiliteit van synchronisatiediensten te garanderen, slaan we tijdelijk noodzakelijke technische inloggegevens op, maar we krijgen geen toegang tot je synchronisatie-inhoud
 
+**Over de pagina ‘Installatie voltooid’:**
+
+- Nadat een nieuw script met succes is geïnstalleerd, opent ScriptCat in het huidige tabblad de pagina ‘Installatie voltooid’ van de documentatiesite (docs.scriptcat.org); je kunt dit uitschakelen op die pagina of in ScriptCat via Settings → General
+- ScriptCat geeft de pagina alleen de naam en versie van het zojuist geïnstalleerde script en de domeinen van de websites waarop het draait, om te tonen; deze informatie wordt niet in het paginaadres opgenomen en niet naar onze servers verzonden
+- De pagina vraagt willekeurige aanbevelingen op bij de scriptsite (scriptcat.org); alleen als je op de pagina toestemming geeft om gerelateerde scripts te zien, stuurt de pagina een van die websitedomeinen naar de scriptsite om gerelateerde aanbevelingen op te halen, en je keuze wordt alleen in je browser opgeslagen
+- Zie het [Privacybeleid van de documentatiesite](./privacy_website.md) voor hoe die pagina met gegevens omgaat
+
 ### 3. Waarborging van gegevensbeveiliging
 
 Aangezien we geen persoonlijke informatie verzamelen, is er geen kwestie van opslag van persoonlijke informatie. We beloven:
@@ -66,6 +73,6 @@ Als je vragen of suggesties hebt over dit privacybeleid, neem dan contact met on
 
 ---
 
-Laatst bijgewerkt: juli 2025
+Laatst bijgewerkt: december 2026
 
 Bedankt voor je vertrouwen in ScriptCat! We zullen het principe van privacy-first blijven volgen en je veilige en betrouwbare diensten blijven bieden.

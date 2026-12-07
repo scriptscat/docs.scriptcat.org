@@ -37,6 +37,13 @@ Fungsi inti ScriptCat berjalan sepenuhnya di perangkat lokal Anda:
 - Data sinkronisasi dikirim langsung antara perangkat Anda dan layanan cloud yang Anda pilih
 - Untuk memastikan stabilitas layanan sinkronisasi, kami menyimpan kredensial teknis yang diperlukan untuk sementara, tetapi kami tidak mengakses konten sinkronisasi Anda
 
+**Tentang Halaman Instalasi Selesai:**
+
+- Setelah skrip baru berhasil diinstal, ScriptCat membuka halaman instalasi selesai dari situs dokumentasi (docs.scriptcat.org) di tab saat ini; Anda dapat menonaktifkannya di halaman tersebut atau di ScriptCat melalui Settings → General
+- ScriptCat hanya menyerahkan nama dan versi skrip yang baru diinstal serta domain situs web tempat skrip tersebut berjalan kepada halaman itu untuk ditampilkan; informasi ini tidak dimasukkan ke alamat halaman dan tidak dikirim ke server kami
+- Halaman tersebut meminta rekomendasi acak dari situs skrip (scriptcat.org); hanya jika Anda menyetujui di halaman tersebut untuk melihat skrip terkait, halaman akan mengirim salah satu domain situs web tersebut ke situs skrip untuk mengambil rekomendasi terkait, dan pilihan Anda hanya disimpan di browser Anda
+- Untuk cara halaman tersebut menangani data, lihat [Kebijakan Privasi Situs Dokumentasi](./privacy_website.md)
+
 ### 3. Jaminan Keamanan Data
 
 Karena kami tidak mengumpulkan informasi pribadi apa pun, tidak ada masalah penyimpanan informasi pribadi. Kami berjanji:
@@ -66,6 +73,6 @@ Jika Anda memiliki pertanyaan atau saran tentang kebijakan privasi ini, silakan 
 
 ---
 
-Terakhir diperbarui: Juli 2025
+Terakhir diperbarui: Desember 2026
 
 Terima kasih telah mempercayai ScriptCat! Kami akan terus menganut prinsip privasi-pertama dan memberikan Anda layanan yang aman dan andal.

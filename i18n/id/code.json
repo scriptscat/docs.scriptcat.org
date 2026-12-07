@@ -812,5 +812,137 @@
   "ad.label": {
     "message": "Advertisement",
     "description": "Label shown above an advertisement slot"
+  },
+  "installComplete.title": {
+    "message": "Pemasangan selesai",
+    "description": "Page title of the install-complete page opened by the extension after a new script is installed"
+  },
+  "installComplete.description": {
+    "message": "Skrip telah dipasang di ScriptCat",
+    "description": "Meta description of the install-complete page"
+  },
+  "installComplete.setting.noApi": {
+    "message": "ScriptCat membuka halaman ini setelah pemasangan selesai. Jika tidak ingin melihatnya lagi, nonaktifkan \"Show recommendations after install\" di ScriptCat pada \"Settings → General\".",
+    "description": "Hint shown when the page cannot talk to the extension; quotes the extension setting name"
+  },
+  "installComplete.setting.label": {
+    "message": "Tampilkan halaman ini setelah memasang",
+    "description": "Label of the toggle that controls whether the extension opens this page"
+  },
+  "installComplete.setting.offTitle": {
+    "message": "Dinonaktifkan: pemasangan berikutnya akan langsung membawa Anda kembali ke halaman semula",
+    "description": "Title of the toggle bar after the user turns the page off"
+  },
+  "installComplete.setting.onDesc": {
+    "message": "ScriptCat membuka halaman ini setelah pemasangan berhasil. Jika tidak diperlukan, nonaktifkan di sini — pengaturan ini tersinkron dengan pengaturan ekstensi.",
+    "description": "Description under the toggle while the page is enabled"
+  },
+  "installComplete.setting.offDesc": {
+    "message": "Anda dapat mengaktifkannya kembali di sini kapan saja, atau mengubahnya di ScriptCat pada \"Settings → General\".",
+    "description": "Description under the toggle after the page is disabled"
+  },
+  "installComplete.setting.shown": {
+    "message": "Ditampilkan",
+    "description": "State label next to the toggle when enabled"
+  },
+  "installComplete.setting.hidden": {
+    "message": "Disembunyikan",
+    "description": "State label next to the toggle when disabled"
+  },
+  "installComplete.result.success": {
+    "message": "Terpasang",
+    "description": "Small success label above the script name"
+  },
+  "installComplete.result.genericTitle": {
+    "message": "Skrip terpasang di ScriptCat",
+    "description": "Heading when the installed script's details are unavailable"
+  },
+  "installComplete.result.refreshHint": {
+    "message": "Muat ulang halaman yang sudah terbuka agar berlaku.",
+    "description": "Hint that already-open pages need a reload"
+  },
+  "installComplete.result.back": {
+    "message": "Kembali",
+    "description": "Button that returns to the previous page"
+  },
+  "installComplete.result.close": {
+    "message": "Tutup halaman",
+    "description": "Button that closes the tab"
+  },
+  "installComplete.result.backHint": {
+    "message": "Anda juga dapat menggunakan tombol Kembali di browser",
+    "description": "Hint next to the Go back button"
+  },
+  "installComplete.result.closeHint": {
+    "message": "Halaman ini dibuka di tab baru, jadi tidak ada halaman sebelumnya untuk kembali",
+    "description": "Hint next to the Close page button"
+  },
+  "installComplete.sites.all": {
+    "message": "Berjalan di {sites}",
+    "description": "{sites} is the bold text 'all websites'"
+  },
+  "installComplete.sites.allSites": {
+    "message": "semua situs web",
+    "description": "Inserted into 'Runs on {sites}'"
+  },
+  "installComplete.sites.unknown": {
+    "message": "Berjalan di situs web yang cocok dengan aturan skrip",
+    "description": "Shown when no website can be listed"
+  },
+  "installComplete.sites.list": {
+    "message": "Berjalan di {sites}",
+    "description": "{sites} is a list of up to three domain names"
+  },
+  "installComplete.sites.listMore": {
+    "message": "Berjalan di {sites} dan situs lainnya (total {count})",
+    "description": "{sites} is the first three domain names, {count} the total number of sites"
+  },
+  "installComplete.card.install": {
+    "message": "Pasang",
+    "description": "Call to action on a recommended script card; opens the script page on scriptcat.org"
+  },
+  "installComplete.list.failed": {
+    "message": "Rekomendasi tidak dapat dimuat saat ini. Silakan coba lagi nanti.",
+    "description": "Shown when the script list request fails"
+  },
+  "installComplete.consent.question": {
+    "message": "Rekomendasikan skrip terkait {domain}?",
+    "description": "Asks for consent before sending the domain to the script site; {domain} is a domain name"
+  },
+  "installComplete.consent.note": {
+    "message": "Domain situs akan dikirim ke situs skrip",
+    "description": "Explains what accepting the recommendation sends"
+  },
+  "installComplete.consent.no": {
+    "message": "Tidak, terima kasih",
+    "description": "Declines related recommendations"
+  },
+  "installComplete.consent.yes": {
+    "message": "Tampilkan",
+    "description": "Accepts related recommendations"
+  },
+  "installComplete.related.title": {
+    "message": "Skrip untuk {domain}",
+    "description": "Section title; {domain} is a domain name"
+  },
+  "installComplete.related.sub": {
+    "message": "Berdasarkan skrip yang baru saja Anda pasang",
+    "description": "Section subtitle"
+  },
+  "installComplete.related.viewAll": {
+    "message": "Lihat semua",
+    "description": "Link to the full list on scriptcat.org"
+  },
+  "installComplete.random.title": {
+    "message": "Jelajahi",
+    "description": "Section title for random recommendations"
+  },
+  "installComplete.random.sub": {
+    "message": "Pilihan acak dari situs skrip ScriptCat",
+    "description": "Section subtitle"
+  },
+  "installComplete.random.shuffle": {
+    "message": "Acak",
+    "description": "Button that loads another random batch"
   }
 }

@@ -19,6 +19,12 @@ Cette politique de confidentialité vous aide à comprendre les points suivants 
 
 Les informations personnelles désignent toute information enregistrée par voie électronique ou autre, permettant, seule ou combinée à d'autres informations, d'identifier une personne physique déterminée ou de refléter ses activités. Comme nos produits et services n'ont pas besoin de ce type d'informations, nous sommes heureux de vous informer que nous ne collectons aucune information personnelle vous concernant.
 
+**Page de fin d'installation :**
+
+- Après l'installation réussie d'un nouveau script, l'extension ScriptCat ouvre dans l'onglet actuel la page de fin d'installation du site de documentation (docs.scriptcat.org) ; vous pouvez la désactiver sur cette page ou dans ScriptCat, sous Settings → General.
+- L'extension transmet uniquement à la page, pour affichage, le nom et la version du script installé ainsi que les domaines des sites sur lesquels il s'exécute ; ces informations n'apparaissent jamais dans l'adresse de la page et ne sont pas envoyées à nos serveurs, mais sont conservées dans le stockage de session de l'onglet actuel afin de rester affichées après un rechargement.
+- La page demande des recommandations aléatoires au site de scripts (scriptcat.org), qui reçoit les informations que transporte toute requête réseau ; ce n'est que si vous acceptez, sur la page, de voir des scripts associés qu'elle envoie l'un de ces domaines au site de scripts pour obtenir des recommandations associées. Votre choix est enregistré uniquement dans le stockage local de votre navigateur.
+
 ### 2. Comment nous stockons et protégeons vos informations personnelles
 
 En règle générale, nous ne conservons vos informations personnelles que le temps nécessaire à la réalisation de l'objectif pour lequel elles ont été collectées. Nous conservons vos informations personnelles pendant la durée strictement nécessaire à la gestion de notre relation avec vous (par exemple, lorsque vous créez un compte pour obtenir un service auprès de nos produits). À des fins de conformité à des obligations légales, ou pour prouver un droit ou satisfaire aux délais de prescription applicables à un contrat, nous pouvons être amenés à conserver vos informations personnelles archivées au-delà de ces délais, sans pouvoir alors les supprimer à votre demande. Lorsque vos informations personnelles ne sont plus nécessaires aux fins de nos obligations légales ou des délais de prescription correspondants, nous veillons à les supprimer complètement ou à les anonymiser.
