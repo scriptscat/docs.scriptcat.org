@@ -564,6 +564,8 @@ export default function InstallComplete(): JSX.Element {
     >
       <Head>
         <meta name="robots" content="noindex, nofollow" />
+        {/* 扩展跳转前会取回本页确认这个标记：本站对不存在的地址也返回 200，只看状态码分不出页面是否已上线 */}
+        <meta name="scriptcat-install-complete" content="1" />
       </Head>
       <UiRoot>
         <InstallCompleteContent />
