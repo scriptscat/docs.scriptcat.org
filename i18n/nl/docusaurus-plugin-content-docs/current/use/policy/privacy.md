@@ -39,9 +39,9 @@ De kernfuncties van ScriptCat draaien volledig op je lokale apparaat:
 
 **Over de pagina ‘Installatie voltooid’:**
 
-- Nadat een nieuw script met succes is geïnstalleerd, opent ScriptCat in het huidige tabblad de pagina ‘Installatie voltooid’ van de documentatiesite (docs.scriptcat.org); je kunt dit uitschakelen op die pagina of in ScriptCat via Settings → General
-- ScriptCat geeft de pagina alleen de naam en versie van het zojuist geïnstalleerde script en de domeinen van de websites waarop het draait, om te tonen; deze informatie wordt niet in het paginaadres opgenomen en niet naar onze servers verzonden
-- De pagina vraagt willekeurige aanbevelingen op bij de scriptsite (scriptcat.org); alleen als je op de pagina toestemming geeft om gerelateerde scripts te zien, stuurt de pagina een van die websitedomeinen naar de scriptsite om gerelateerde aanbevelingen op te halen, en je keuze wordt alleen in je browser opgeslagen
+- Nadat een nieuw script is geïnstalleerd, kan ScriptCat een pagina op onze website openen (zoals de documentatiesite, docs.scriptcat.org) met het installatieresultaat, aanbevelingen en vergelijkbare inhoud; je kunt dit uitschakelen op die pagina of in de instellingen van ScriptCat
+- Om het installatieresultaat te tonen, geeft ScriptCat de pagina basisinformatie over het zojuist geïnstalleerde script (zoals de naam, de versie en de websites waarop het draait); deze informatie wordt niet in het paginaadres opgenomen en zonder je toestemming niet naar onze servers verzonden
+- De pagina haalt aanbevelingen en andere inhoud op bij onze diensten; voordat de pagina informatie die met jou te maken heeft (zoals de websites waarop een script draait) gebruikt om die inhoud te personaliseren, vraagt ze eerst je toestemming
 - Zie het [Privacybeleid van de documentatiesite](./privacy_website.md) voor hoe die pagina met gegevens omgaat
 
 ### 3. Waarborging van gegevensbeveiliging

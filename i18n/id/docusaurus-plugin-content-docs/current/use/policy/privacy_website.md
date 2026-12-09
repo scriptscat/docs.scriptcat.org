@@ -18,9 +18,9 @@ Informasi pribadi mengacu pada berbagai jenis informasi yang dicatat secara elek
 
 **Halaman instalasi selesai:**
 
-- Setelah skrip baru berhasil diinstal, ekstensi ScriptCat membuka halaman instalasi selesai dari situs dokumentasi (docs.scriptcat.org) di tab saat ini; Anda dapat menonaktifkannya di halaman tersebut atau di ScriptCat melalui Settings → General.
-- Ekstensi hanya menyerahkan nama dan versi skrip yang baru diinstal serta domain situs web tempat skrip tersebut berjalan kepada halaman untuk ditampilkan; informasi ini tidak pernah muncul di alamat halaman dan tidak dikirim ke server kami, tetapi disimpan di penyimpanan sesi (session storage) tab saat ini agar tetap tampil setelah halaman dimuat ulang.
-- Halaman meminta rekomendasi acak dari situs skrip (scriptcat.org), yang menerima informasi yang dibawa oleh setiap permintaan jaringan; hanya jika Anda menyetujui di halaman tersebut untuk melihat skrip terkait, halaman akan mengirim salah satu domain situs web tersebut ke situs skrip untuk mengambil rekomendasi terkait. Pilihan Anda hanya disimpan di penyimpanan lokal (local storage) browser Anda.
+- Setelah skrip baru diinstal, ekstensi ScriptCat dapat membuka halaman di situs web kami (misalnya halaman instalasi selesai dari situs dokumentasi, docs.scriptcat.org) yang menampilkan hasil instalasi, rekomendasi, dan konten serupa; Anda dapat menonaktifkannya di halaman tersebut atau di pengaturan ScriptCat.
+- Untuk menampilkan hasil instalasi, ekstensi memberikan informasi dasar tentang skrip yang baru diinstal (misalnya nama, versi, dan situs web tempat skrip tersebut berjalan) kepada halaman; informasi ini tidak pernah muncul di alamat halaman dan tidak dikirim ke server kami tanpa persetujuan Anda, tetapi disimpan di penyimpanan sesi (session storage) tab saat ini agar tetap tampil setelah halaman dimuat ulang.
+- Halaman mengambil rekomendasi dan konten lainnya dari layanan kami (misalnya scriptcat.org), yang menerima informasi yang dibawa oleh setiap permintaan jaringan; sebelum menggunakan informasi yang berkaitan dengan Anda (misalnya situs web tempat suatu skrip berjalan) untuk mempersonalisasi konten tersebut, halaman akan meminta persetujuan Anda. Pilihan yang Anda buat di halaman hanya disimpan di penyimpanan lokal (local storage) browser Anda.
 
 ### 2. Bagaimana kami menyimpan dan melindungi informasi pribadi Anda
 

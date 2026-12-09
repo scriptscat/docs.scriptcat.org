@@ -18,9 +18,9 @@ Persoonlijke informatie verwijst naar verschillende soorten informatie die elekt
 
 **Pagina ‘Installatie voltooid’:**
 
-- Nadat een nieuw script met succes is geïnstalleerd, opent de ScriptCat-browserextensie in het huidige tabblad de pagina ‘Installatie voltooid’ van de documentatiesite (docs.scriptcat.org); je kunt dit uitschakelen op die pagina of in ScriptCat via Settings → General.
-- De extensie geeft de pagina alleen de naam en versie van het zojuist geïnstalleerde script en de domeinen van de websites waarop het draait, om te tonen; deze informatie verschijnt nooit in het paginaadres en wordt niet naar onze servers verzonden, maar wordt in de sessieopslag (session storage) van het huidige tabblad bewaard zodat ze na herladen nog zichtbaar is.
-- De pagina vraagt willekeurige aanbevelingen op bij de scriptsite (scriptcat.org), die daarbij de informatie ontvangt die elk netwerkverzoek meestuurt; alleen als je op de pagina toestemming geeft om gerelateerde scripts te zien, stuurt de pagina een van die websitedomeinen naar de scriptsite om gerelateerde aanbevelingen op te halen. Je keuze wordt alleen in de lokale opslag (local storage) van je browser bewaard.
+- Nadat een nieuw script is geïnstalleerd, kan de ScriptCat-browserextensie een pagina op onze website openen (zoals de pagina ‘Installatie voltooid’ van de documentatiesite, docs.scriptcat.org) met het installatieresultaat, aanbevelingen en vergelijkbare inhoud; je kunt dit uitschakelen op die pagina of in de instellingen van ScriptCat.
+- Om het installatieresultaat te tonen, geeft de extensie de pagina basisinformatie over het zojuist geïnstalleerde script (zoals de naam, de versie en de websites waarop het draait); deze informatie verschijnt nooit in het paginaadres en wordt zonder je toestemming niet naar onze servers verzonden, maar wordt in de sessieopslag (session storage) van het huidige tabblad bewaard zodat ze na herladen nog zichtbaar is.
+- De pagina haalt aanbevelingen en andere inhoud op bij onze diensten (zoals scriptcat.org), die daarbij de informatie ontvangen die elk netwerkverzoek meestuurt; voordat de pagina informatie die met jou te maken heeft (zoals de websites waarop een script draait) gebruikt om die inhoud te personaliseren, vraagt ze eerst je toestemming. De keuzes die je op de pagina maakt, worden alleen in de lokale opslag (local storage) van je browser bewaard.
 
 ### 2. Hoe wij jouw persoonlijke informatie opslaan en beschermen
 

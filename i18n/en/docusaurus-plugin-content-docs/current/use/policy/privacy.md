@@ -39,9 +39,9 @@ ScriptCat's core functions run entirely on your local device:
 
 **About the Install-Complete Page:**
 
-- After a new script is installed successfully, ScriptCat opens the install-complete page of the documentation site (docs.scriptcat.org) in the current tab; you can turn this off on that page or in ScriptCat Settings → General
-- ScriptCat only hands the page the installed script's name, version and the domains of the websites it runs on, for display; this information is not put into the page address and is not sent to our servers
-- The page requests random recommendations from the script site (scriptcat.org); only if you agree on the page to see related scripts does it send one of those website domains to the script site to fetch related recommendations, and your choice is stored only in your browser
+- After a new script is installed, ScriptCat may open a page on our website (such as the documentation site, docs.scriptcat.org) showing the installation result, recommendations and similar content; you can turn this off on that page or in ScriptCat's settings
+- To show the installation result, ScriptCat provides the page with basic information about the script you just installed (such as its name, version and the websites it runs on); this information is not put into the page address and is not sent to our servers without your consent
+- The page fetches recommendations and other content from our services; before using information related to you (such as the websites a script runs on) to personalize that content, the page asks for your consent
 - For how that page handles data, see the [Documentation Site Privacy Policy](./privacy_website.md)
 
 ### 3. Data Security Assurance

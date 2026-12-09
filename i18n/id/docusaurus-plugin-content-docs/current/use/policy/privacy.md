@@ -39,9 +39,9 @@ Fungsi inti ScriptCat berjalan sepenuhnya di perangkat lokal Anda:
 
 **Tentang Halaman Instalasi Selesai:**
 
-- Setelah skrip baru berhasil diinstal, ScriptCat membuka halaman instalasi selesai dari situs dokumentasi (docs.scriptcat.org) di tab saat ini; Anda dapat menonaktifkannya di halaman tersebut atau di ScriptCat melalui Settings → General
-- ScriptCat hanya menyerahkan nama dan versi skrip yang baru diinstal serta domain situs web tempat skrip tersebut berjalan kepada halaman itu untuk ditampilkan; informasi ini tidak dimasukkan ke alamat halaman dan tidak dikirim ke server kami
-- Halaman tersebut meminta rekomendasi acak dari situs skrip (scriptcat.org); hanya jika Anda menyetujui di halaman tersebut untuk melihat skrip terkait, halaman akan mengirim salah satu domain situs web tersebut ke situs skrip untuk mengambil rekomendasi terkait, dan pilihan Anda hanya disimpan di browser Anda
+- Setelah skrip baru diinstal, ScriptCat dapat membuka halaman di situs web kami (misalnya situs dokumentasi, docs.scriptcat.org) yang menampilkan hasil instalasi, rekomendasi, dan konten serupa; Anda dapat menonaktifkannya di halaman tersebut atau di pengaturan ScriptCat
+- Untuk menampilkan hasil instalasi, ScriptCat memberikan informasi dasar tentang skrip yang baru diinstal (misalnya nama, versi, dan situs web tempat skrip tersebut berjalan) kepada halaman itu; informasi ini tidak dimasukkan ke alamat halaman dan tidak dikirim ke server kami tanpa persetujuan Anda
+- Halaman tersebut mengambil rekomendasi dan konten lainnya dari layanan kami; sebelum menggunakan informasi yang berkaitan dengan Anda (misalnya situs web tempat suatu skrip berjalan) untuk mempersonalisasi konten tersebut, halaman akan meminta persetujuan Anda
 - Untuk cara halaman tersebut menangani data, lihat [Kebijakan Privasi Situs Dokumentasi](./privacy_website.md)
 
 ### 3. Jaminan Keamanan Data

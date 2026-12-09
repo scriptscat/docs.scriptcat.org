@@ -18,9 +18,9 @@ Kişisel bilgiler, belirli bir gerçek kişinin kimliğini tanımlayabilen veya 
 
 **Kurulum tamamlandı sayfası:**
 
-- Yeni bir komut dosyası başarıyla kurulduktan sonra ScriptCat tarayıcı eklentisi, mevcut sekmede belgelendirme sitesinin (docs.scriptcat.org) kurulum tamamlandı sayfasını açar; bunu o sayfada veya ScriptCat'te Ayarlar → Genel bölümünden kapatabilirsiniz.
-- Eklenti, sayfaya yalnızca yeni kurulan komut dosyasının adını, sürümünü ve çalıştığı web sitelerinin alan adlarını görüntülenmesi için iletir; bu bilgiler sayfa adresinde hiçbir zaman yer almaz ve sunucularımıza gönderilmez, ancak sayfa yenilendikten sonra da görüntülenebilmesi için mevcut sekmenin oturum depolamasında (session storage) tutulur.
-- Sayfa, komut dosyası sitesinden (scriptcat.org) rastgele öneriler ister; bu site her ağ isteğinin taşıdığı bilgileri alır. Yalnızca sayfada ilgili komut dosyalarını görmeyi kabul ederseniz, sayfa ilgili önerileri almak için bu web sitesi alan adlarından birini komut dosyası sitesine gönderir. Tercihiniz yalnızca tarayıcınızın yerel depolamasında (local storage) saklanır.
+- Yeni bir komut dosyası kurulduktan sonra ScriptCat tarayıcı eklentisi, web sitemizde kurulum sonucunu, önerileri ve benzeri içerikleri gösteren bir sayfa (örneğin docs.scriptcat.org belgelendirme sitesindeki kurulum tamamlandı sayfası) açabilir; bunu o sayfada veya ScriptCat ayarlarından kapatabilirsiniz.
+- Kurulum sonucunu göstermek için eklenti, yeni kurulan komut dosyasıyla ilgili temel bilgileri (örneğin adı, sürümü ve çalıştığı web siteleri) sayfaya iletir; bu bilgiler sayfa adresinde hiçbir zaman yer almaz ve izniniz olmadan sunucularımıza gönderilmez, ancak sayfa yenilendikten sonra da görüntülenebilmesi için mevcut sekmenin oturum depolamasında (session storage) tutulur.
+- Sayfa, önerileri ve diğer içerikleri hizmetlerimizden (örneğin scriptcat.org) alır; bu hizmetler her ağ isteğinin taşıdığı bilgileri alır. Sizinle ilgili bilgileri (örneğin bir komut dosyasının çalıştığı web siteleri) bu içerikleri kişiselleştirmek için kullanmadan önce sayfa sizden izin ister. Sayfada yaptığınız seçimler yalnızca tarayıcınızın yerel depolamasında (local storage) saklanır.
 
 ### 2. Kişisel bilgilerinizi nasıl saklıyor ve koruyoruz
 

@@ -18,9 +18,9 @@ Personal information refers to various types of information recorded electronica
 
 **Install-complete page:**
 
-- After a new script is installed successfully, the ScriptCat browser extension opens the install-complete page of the documentation site (docs.scriptcat.org) in the current tab; you can turn this off on that page or in ScriptCat Settings → General.
-- The extension only hands the page the installed script's name, version and the domains of the websites it runs on, for display; this information never appears in the page address and is not sent to our servers, but is kept in the current tab's session storage so it still shows after a reload.
-- The page requests random recommendations from the script site (scriptcat.org), which receives the information any network request carries; only if you agree on the page to see related scripts does it send one of those website domains to the script site to fetch related recommendations. Your choice is stored only in your browser's local storage.
+- After a new script is installed, the ScriptCat browser extension may open a page on our website (such as the install-complete page of the documentation site, docs.scriptcat.org) showing the installation result, recommendations and similar content; you can turn this off on that page or in ScriptCat's settings.
+- To show the installation result, the extension provides the page with basic information about the script you just installed (such as its name, version and the websites it runs on); this information never appears in the page address and is not sent to our servers without your consent, but is kept in the current tab's session storage so it still shows after a reload.
+- The page fetches recommendations and other content from our services (such as scriptcat.org), which receive the information any network request carries; before using information related to you (such as the websites a script runs on) to personalize that content, the page asks for your consent. The choices you make on the page are stored only in your browser's local storage.
 
 ### 2. How do we store and protect your personal information
 

@@ -39,9 +39,9 @@ ScriptCat'in temel işlevleri tamamen yerel cihazınızda çalışır:
 
 **Kurulum Tamamlandı Sayfası Hakkında:**
 
-- Yeni bir komut dosyası başarıyla kurulduktan sonra ScriptCat, mevcut sekmede belgelendirme sitesinin (docs.scriptcat.org) kurulum tamamlandı sayfasını açar; bunu o sayfada veya ScriptCat'te Ayarlar → Genel bölümünden kapatabilirsiniz
-- ScriptCat bu sayfaya yalnızca yeni kurulan komut dosyasının adını, sürümünü ve çalıştığı web sitelerinin alan adlarını görüntülenmesi için iletir; bu bilgiler sayfa adresine eklenmez ve sunucularımıza gönderilmez
-- Sayfa, komut dosyası sitesinden (scriptcat.org) rastgele öneriler ister; yalnızca sayfada ilgili komut dosyalarını görmeyi kabul ederseniz, ilgili önerileri almak için bu web sitesi alan adlarından birini komut dosyası sitesine gönderir ve tercihiniz yalnızca tarayıcınızda saklanır
+- Yeni bir komut dosyası kurulduktan sonra ScriptCat, web sitemizde (örneğin belgelendirme sitesi docs.scriptcat.org) kurulum sonucunu, önerileri ve benzeri içerikleri gösteren bir sayfa açabilir; bunu o sayfada veya ScriptCat ayarlarından kapatabilirsiniz
+- Kurulum sonucunu göstermek için ScriptCat, yeni kurulan komut dosyasıyla ilgili temel bilgileri (örneğin adı, sürümü ve çalıştığı web siteleri) bu sayfaya iletir; bu bilgiler sayfa adresine eklenmez ve izniniz olmadan sunucularımıza gönderilmez
+- Sayfa, önerileri ve diğer içerikleri hizmetlerimizden alır; sizinle ilgili bilgileri (örneğin bir komut dosyasının çalıştığı web siteleri) bu içerikleri kişiselleştirmek için kullanmadan önce sayfa sizden izin ister
 - Bu sayfanın verileri nasıl işlediğini öğrenmek için [Belgelendirme Sitesi Gizlilik Politikası](./privacy_website.md) sayfasına bakın
 
 ### 3. Veri Güvenliği Güvencesi

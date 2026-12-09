@@ -21,9 +21,9 @@ Les informations personnelles désignent toute information enregistrée par voie
 
 **Page de fin d'installation :**
 
-- Après l'installation réussie d'un nouveau script, l'extension ScriptCat ouvre dans l'onglet actuel la page de fin d'installation du site de documentation (docs.scriptcat.org) ; vous pouvez la désactiver sur cette page ou dans ScriptCat, sous Settings → General.
-- L'extension transmet uniquement à la page, pour affichage, le nom et la version du script installé ainsi que les domaines des sites sur lesquels il s'exécute ; ces informations n'apparaissent jamais dans l'adresse de la page et ne sont pas envoyées à nos serveurs, mais sont conservées dans le stockage de session de l'onglet actuel afin de rester affichées après un rechargement.
-- La page demande des recommandations aléatoires au site de scripts (scriptcat.org), qui reçoit les informations que transporte toute requête réseau ; ce n'est que si vous acceptez, sur la page, de voir des scripts associés qu'elle envoie l'un de ces domaines au site de scripts pour obtenir des recommandations associées. Votre choix est enregistré uniquement dans le stockage local de votre navigateur.
+- Après l'installation d'un nouveau script, l'extension ScriptCat peut ouvrir une page de notre site (par exemple la page de fin d'installation du site de documentation, docs.scriptcat.org) affichant le résultat de l'installation, des recommandations et d'autres contenus similaires ; vous pouvez la désactiver sur cette page ou dans les paramètres de ScriptCat.
+- Pour afficher le résultat de l'installation, l'extension transmet à la page des informations de base sur le script que vous venez d'installer (par exemple son nom, sa version et les sites sur lesquels il s'exécute) ; ces informations n'apparaissent jamais dans l'adresse de la page et ne sont pas envoyées à nos serveurs sans votre consentement, mais sont conservées dans le stockage de session de l'onglet actuel afin de rester affichées après un rechargement.
+- La page obtient des recommandations et d'autres contenus auprès de nos services (par exemple scriptcat.org), qui reçoivent les informations que transporte toute requête réseau ; avant d'utiliser des informations vous concernant (par exemple les sites sur lesquels un script s'exécute) pour personnaliser ces contenus, la page vous demande votre consentement. Les choix que vous faites sur la page sont enregistrés uniquement dans le stockage local de votre navigateur.
 
 ### 2. Comment nous stockons et protégeons vos informations personnelles
 
