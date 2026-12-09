@@ -822,7 +822,7 @@
     "description": "Meta description of the install-complete page"
   },
   "installComplete.setting.noApi": {
-    "message": "ScriptCat heeft deze pagina geopend nadat de installatie was voltooid. Wilt u deze niet meer zien, schakel dan \"Show recommendations after install\" uit in ScriptCat onder \"Settings → General\".",
+    "message": "ScriptCat heeft deze pagina geopend nadat de installatie was voltooid. Wilt u deze niet meer zien, schakel dan \"Show install-complete page\" uit in ScriptCat onder \"Settings → General\".",
     "description": "Hint shown when the page cannot talk to the extension; quotes the extension setting name"
   },
   "installComplete.setting.label": {

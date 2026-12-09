@@ -822,7 +822,7 @@
     "description": "Meta description of the install-complete page"
   },
   "installComplete.setting.noApi": {
-    "message": "ScriptCat membuka halaman ini setelah pemasangan selesai. Jika tidak ingin melihatnya lagi, nonaktifkan \"Show recommendations after install\" di ScriptCat pada \"Settings → General\".",
+    "message": "ScriptCat membuka halaman ini setelah pemasangan selesai. Jika tidak ingin melihatnya lagi, nonaktifkan \"Show install-complete page\" di ScriptCat pada \"Settings → General\".",
     "description": "Hint shown when the page cannot talk to the extension; quotes the extension setting name"
   },
   "installComplete.setting.label": {

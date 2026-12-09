@@ -822,7 +822,7 @@
     "description": "Meta description of the install-complete page"
   },
   "installComplete.setting.noApi": {
-    "message": "ইনস্টল শেষ হওয়ার পর ScriptCat এই পেজটি খুলেছে। আবার দেখতে না চাইলে ScriptCat-এর \"Settings → General\"-এ গিয়ে \"Show recommendations after install\" বন্ধ করুন।",
+    "message": "ইনস্টল শেষ হওয়ার পর ScriptCat এই পেজটি খুলেছে। আবার দেখতে না চাইলে ScriptCat-এর \"Settings → General\"-এ গিয়ে \"Show install-complete page\" বন্ধ করুন।",
     "description": "Hint shown when the page cannot talk to the extension; quotes the extension setting name"
   },
   "installComplete.setting.label": {

@@ -813,7 +813,7 @@
     "description": "Meta description of the install-complete page"
   },
   "installComplete.setting.noApi": {
-    "message": "ScriptCat ha aperto questa pagina al termine dell'installazione. Se non vuoi più vederla, disattiva «Mostra consigli dopo l'installazione» in ScriptCat, in Impostazioni → Generali.",
+    "message": "ScriptCat ha aperto questa pagina al termine dell'installazione. Se non vuoi più vederla, disattiva «Mostra la pagina di installazione completata» in ScriptCat, in Impostazioni → Generali.",
     "description": "Hint shown when the page cannot talk to the extension; quotes the extension setting name"
   },
   "installComplete.setting.label": {

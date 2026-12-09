@@ -822,7 +822,7 @@
     "description": "Meta description of the install-complete page"
   },
   "installComplete.setting.noApi": {
-    "message": "ScriptCat открыл эту страницу после завершения установки. Если не хотите видеть её снова, отключите «Показывать рекомендации после установки» в ScriptCat: Настройки → Общие.",
+    "message": "ScriptCat открыл эту страницу после завершения установки. Если не хотите видеть её снова, отключите «Показывать страницу завершения установки» в ScriptCat: Настройки → Общие.",
     "description": "Hint shown when the page cannot talk to the extension; quotes the extension setting name"
   },
   "installComplete.setting.label": {

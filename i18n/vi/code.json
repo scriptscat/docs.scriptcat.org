@@ -813,7 +813,7 @@
     "description": "Meta description of the install-complete page"
   },
   "installComplete.setting.noApi": {
-    "message": "ScriptCat đã mở trang này sau khi cài đặt xong. Nếu không muốn thấy lại, hãy tắt \"Hiển thị trang đề xuất sau khi cài đặt\" trong ScriptCat tại Cài đặt → Chung.",
+    "message": "ScriptCat đã mở trang này sau khi cài đặt xong. Nếu không muốn thấy lại, hãy tắt \"Hiển thị trang cài đặt hoàn tất\" trong ScriptCat tại Cài đặt → Chung.",
     "description": "Hint shown when the page cannot talk to the extension; quotes the extension setting name"
   },
   "installComplete.setting.label": {
