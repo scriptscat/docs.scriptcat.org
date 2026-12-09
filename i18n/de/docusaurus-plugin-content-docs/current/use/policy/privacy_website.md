@@ -10,14 +10,14 @@ Wir verwenden Google Analytics, um anonymisierte Besucherstatistiken zu erfassen
 
 ## Cookies
 
-Diese Website verwendet keine Tracking-Cookies. Einzige Cookies sind technisch notwendige Cookies für den Betrieb der Website (z.B. Theme-Einstellung). Einige Seiten speichern außerdem Ihre dort getroffene Auswahl und die Angaben, die ihnen die ScriptCat-Erweiterung übergibt (z. B. Name, Version und die Websites, auf denen ein Skript läuft), ausschließlich lokal in Ihrem Browser; diese Angaben erscheinen nie in der Seitenadresse.
+Diese Website verwendet keine Tracking-Cookies. Einzige Cookies sind technisch notwendige Cookies für den Betrieb der Website (z.B. Theme-Einstellung). Einige Seiten speichern ihren Zustand außerdem ausschließlich lokal in Ihrem Browser und nehmen ihn nie in die Seitenadresse auf.
 
 ## Externe Dienste
 
 - **Google Fonts**: Schriftarten werden von Google Fonts geladen. Dabei kann Ihre IP-Adresse an Google übermittelt werden.
 - **Algolia**: Die Suchfunktion wird von Algolia bereitgestellt.
 - **GitHub**: Externe Links zu GitHub können Daten an GitHub übermitteln.
-- **ScriptCat-Dienste (z. B. scriptcat.org)**: Liefern Empfehlungen und ähnliche Inhalte. Dabei werden die Informationen übermittelt, die jede Netzwerkanfrage enthält; Informationen zur Personalisierung (z. B. die Websites, auf denen ein Skript läuft) nur nach Ihrer Zustimmung auf der Seite.
+- **ScriptCat-Dienste (z. B. scriptcat.org)**: Liefern Inhalte wie Empfehlungen. Informationen zur Personalisierung werden nur mit Ihrer Zustimmung übermittelt.
 
 ## Kontakt
 

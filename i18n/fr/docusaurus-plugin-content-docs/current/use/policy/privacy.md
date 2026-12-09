@@ -30,7 +30,7 @@ Les fonctionnalités principales de ScriptCat s'exécutent entièrement sur votr
 
 - Les scripts utilisateur et leur configuration sont principalement stockés dans votre navigateur local
 - L'exécution des scripts et le traitement des données se font entièrement en local
-- Après l'installation d'un script, ScriptCat peut ouvrir une page de notre site affichant le résultat de l'installation et des recommandations (vous pouvez la désactiver sur cette page ou dans les paramètres de ScriptCat) ; le nom, la version, les sites sur lesquels le script s'exécute et d'autres informations de ce type sont transmis à cette page au sein de votre navigateur, ne figurent jamais dans l'adresse de la page et ne sont pas envoyés à nos serveurs sans votre consentement — voir la [Politique de confidentialité du site de documentation](./privacy_website.md)
+- Après l'installation d'un script, ScriptCat peut ouvrir une page de notre site affichant le résultat, des recommandations et d'autres contenus (désactivable) ; les informations sur le script qu'elle utilise ne figurent jamais dans l'adresse de la page et ne sont pas envoyées à nos serveurs sans votre consentement
 - Nous n'avons pas accès au contenu de vos scripts, à vos données de navigation ou à toute autre information personnelle
 
 **À propos de la synchronisation cloud :**

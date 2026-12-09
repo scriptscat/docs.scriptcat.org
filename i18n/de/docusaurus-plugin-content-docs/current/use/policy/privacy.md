@@ -6,7 +6,7 @@ Wir legen großen Wert auf den Schutz Ihrer Daten. Diese Datenschutzerklärung e
 
 ## Datenerfassung
 
-ScriptCat erfasst keine persönlichen Daten der Benutzer. Alle Daten werden lokal in Ihrem Browser gespeichert und nicht an externe Server übertragen, es sei denn, Sie aktivieren explizit eine Cloud-Synchronisationsfunktion. Nach der Installation eines Skripts kann ScriptCat eine Seite auf unserer Website mit dem Installationsergebnis und Empfehlungen öffnen (abschaltbar auf dieser Seite oder in den Einstellungen von ScriptCat); Name, Version, die Websites, auf denen das Skript läuft, und ähnliche Angaben werden der Seite innerhalb Ihres Browsers übergeben, nie in die Seitenadresse aufgenommen und ohne Ihre Zustimmung nicht an unsere Server gesendet – siehe die [Datenschutzerklärung der Dokumentationswebsite](./privacy_website.md).
+ScriptCat erfasst keine persönlichen Daten der Benutzer. Alle Daten werden lokal in Ihrem Browser gespeichert und nicht an externe Server übertragen, es sei denn, Sie aktivieren explizit eine Cloud-Synchronisationsfunktion. Nach der Installation eines Skripts kann ScriptCat eine Seite auf unserer Website mit dem Ergebnis, Empfehlungen und ähnlichen Inhalten öffnen (abschaltbar); die dabei verwendeten Skriptangaben werden nie in die Seitenadresse aufgenommen und ohne Ihre Zustimmung nicht an unsere Server gesendet.
 
 ## Cloud-Synchronisation
 

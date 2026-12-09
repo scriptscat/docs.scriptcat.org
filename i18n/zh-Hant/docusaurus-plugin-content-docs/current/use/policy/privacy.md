@@ -29,7 +29,7 @@ ScriptCat's core functions run entirely on your local device:
 
 - User scripts and their configurations are primarily stored in your local browser
 - All script execution and data processing are completed locally
-- After you install a script, ScriptCat may open a page on our website showing the installation result and recommendations (you can turn this off on that page or in ScriptCat's settings); the script's name, version, the websites it runs on and similar details are handed to that page inside your browser, are never put into the page address, and are not sent to our servers without your consent — see the [Documentation Site Privacy Policy](./privacy_website.md)
+- After you install a script, ScriptCat may open a page on our website showing the result, recommendations and similar content (you can turn this off); the script information it uses is never put into the page address and is not sent to our servers without your consent
 - We cannot access your script content, browsing data, or other personal information
 
 **About Cloud Sync Function:**

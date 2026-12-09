@@ -21,13 +21,13 @@ Browsing this site requires no registration or sign-in. We do not ask you for yo
 | Google Analytics | Traffic and page-view statistics | Cookies; IP anonymization enabled; page URL, referrer, and general browser/device information |
 | Google AdSense | Displaying ads on some pages | Cookies or similar device identifiers, used for ad serving, frequency capping and performance measurement |
 | Algolia DocSearch | Site search | The terms you type are sent to Algolia to return results |
-| ScriptCat servers | Fetching public statistics such as the GitHub star count, and content such as script recommendations | The information any network request carries, such as your IP address and browser type; personalized recommendations also use information you agree on the page to provide (such as the websites a script runs on) |
+| ScriptCat servers | Fetching public statistics such as the GitHub star count, and content such as recommendations | The information any network request carries, such as your IP address and browser type; with your consent, possibly also information used to personalize content |
 
 These services are operated independently by their respective providers, and their data processing is governed by their own privacy policies.
 
 ## 3. Local storage in your browser
 
-To remember your preferences (such as your light/dark theme choice, which language version you have already been redirected to, and whether you accept personalized recommendations), to keep the information the ScriptCat extension provides to a page so it still shows after a reload, and to cache a little public data so we do not request it repeatedly, this site stores some information locally in your browser. It stays on your device, is never put into the page address, is not uploaded to our servers beyond what you agree on a page to provide, and is removed when you clear your browser data.
+To remember your preferences (such as your light/dark theme choice, and which language version you have already been redirected to), to keep temporary page state, and to cache a little public data so we do not request it repeatedly, this site stores some information locally in your browser. It stays on your device, is never put into the page address, is not uploaded to our servers without your consent, and is removed when you clear your browser data.
 
 ## 4. Cookies and advertising
 

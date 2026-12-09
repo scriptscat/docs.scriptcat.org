@@ -14,7 +14,7 @@ This privacy policy helps you understand the following:
 
 ### 1. How we collect and use your personal information
 
-Personal information refers to various types of information recorded electronically or in other ways that can identify the identity of a specific natural person or reflect the activities of a specific natural person alone or in combination with other information. Since our products and services do not require such information, we are pleased to inform you that we will not collect any personal information about you. Some pages also keep the choices you make on them, and the information the ScriptCat extension hands them (such as a script's name, version and the websites it runs on), only in your browser; this information never appears in the page address. Recommendations and similar content are fetched from our services (such as scriptcat.org), which receive the information any network request carries and, only after you agree on the page, information used to personalize that content (such as the websites a script runs on).
+Personal information refers to various types of information recorded electronically or in other ways that can identify the identity of a specific natural person or reflect the activities of a specific natural person alone or in combination with other information. Since our products and services do not require such information, we are pleased to inform you that we will not collect any personal information about you. Some pages keep their state only in your browser and never put it in the page address. Content such as recommendations is fetched from our services (such as scriptcat.org); information used to personalize it is sent only with your consent.
 
 ### 2. How do we store and protect your personal information
 
