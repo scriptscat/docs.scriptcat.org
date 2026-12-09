@@ -8,7 +8,7 @@ This documentation site (docs.scriptcat.org, "the site") is developed and operat
 - Browser extension: [ScriptCat Privacy Policy](./privacy.md)
 - Script site: see the privacy policy published on [scriptcat.org](https://scriptcat.org/)
 
-Last updated: 2026-08-25
+Last updated: 2026-12-07
 
 ## 1. What we do not collect
 
@@ -21,13 +21,13 @@ Browsing this site requires no registration or sign-in. We do not ask you for yo
 | Google Analytics | Traffic and page-view statistics | Cookies; IP anonymization enabled; page URL, referrer, and general browser/device information |
 | Google AdSense | Displaying ads on some pages | Cookies or similar device identifiers, used for ad serving, frequency capping and performance measurement |
 | Algolia DocSearch | Site search | The terms you type are sent to Algolia to return results |
-| ScriptCat servers | Fetching public statistics such as the GitHub star count | The information any network request carries, such as your IP address and browser type |
+| ScriptCat servers | Fetching public statistics such as the GitHub star count, and content such as recommendations | The information any network request carries, such as your IP address and browser type; with your consent, possibly also information used to personalize content |
 
 These services are operated independently by their respective providers, and their data processing is governed by their own privacy policies.
 
 ## 3. Local storage in your browser
 
-To remember your preferences (such as your light/dark theme choice, and which language version you have already been redirected to) and to cache a little public data so we do not request it repeatedly, this site stores some information locally in your browser. It stays on your device, is never uploaded to our servers, and is removed when you clear your browser data.
+To remember your preferences (such as your light/dark theme choice, and which language version you have already been redirected to), to keep temporary page state, and to cache a little public data so we do not request it repeatedly, this site stores some information locally in your browser. It stays on your device, is never put into the page address, is not uploaded to our servers without your consent, and is removed when you clear your browser data.
 
 ## 4. Cookies and advertising
 

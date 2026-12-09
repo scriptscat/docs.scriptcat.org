@@ -17,7 +17,7 @@ Cette politique de confidentialité vous aide à comprendre les points suivants 
 
 ### 1. Comment nous collectons et utilisons vos informations personnelles
 
-Les informations personnelles désignent toute information enregistrée par voie électronique ou autre, permettant, seule ou combinée à d'autres informations, d'identifier une personne physique déterminée ou de refléter ses activités. Comme nos produits et services n'ont pas besoin de ce type d'informations, nous sommes heureux de vous informer que nous ne collectons aucune information personnelle vous concernant.
+Les informations personnelles désignent toute information enregistrée par voie électronique ou autre, permettant, seule ou combinée à d'autres informations, d'identifier une personne physique déterminée ou de refléter ses activités. Comme nos produits et services n'ont pas besoin de ce type d'informations, nous sommes heureux de vous informer que nous ne collectons aucune information personnelle vous concernant. Certaines pages conservent leur état uniquement dans votre navigateur et ne le placent jamais dans l'adresse de la page. Les contenus tels que les recommandations proviennent de nos services (par exemple scriptcat.org) ; les informations servant à les personnaliser ne sont envoyées qu'avec votre consentement.
 
 ### 2. Comment nous stockons et protégeons vos informations personnelles
 

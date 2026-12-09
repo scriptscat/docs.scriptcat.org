@@ -29,6 +29,7 @@ De kernfuncties van ScriptCat draaien volledig op je lokale apparaat:
 
 - Gebruikersscripts en hun configuraties worden voornamelijk opgeslagen in je lokale browser
 - Alle scriptuitvoering en gegevensverwerking worden lokaal voltooid
+- Nadat je een script hebt geïnstalleerd, kan ScriptCat een pagina op onze website openen met het resultaat, aanbevelingen en vergelijkbare inhoud; de scriptgegevens die die pagina gebruikt, komen nooit in het paginaadres terecht en worden zonder je toestemming niet naar onze servers verzonden
 - Wij kunnen geen toegang krijgen tot je scriptinhoud, browsegegevens of andere persoonlijke informatie
 
 **Over de cloud-synchronisatiefunctie:**
@@ -66,6 +67,6 @@ Als je vragen of suggesties hebt over dit privacybeleid, neem dan contact met on
 
 ---
 
-Laatst bijgewerkt: juli 2025
+Laatst bijgewerkt: december 2026
 
 Bedankt voor je vertrouwen in ScriptCat! We zullen het principe van privacy-first blijven volgen en je veilige en betrouwbare diensten blijven bieden.

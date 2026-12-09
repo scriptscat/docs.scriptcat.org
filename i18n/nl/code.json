@@ -812,5 +812,137 @@
   "ad.label": {
     "message": "Advertisement",
     "description": "Label shown above an advertisement slot"
+  },
+  "installComplete.title": {
+    "message": "Installatie voltooid",
+    "description": "Page title of the install-complete page opened by the extension after a new script is installed"
+  },
+  "installComplete.description": {
+    "message": "Het script is in ScriptCat geïnstalleerd",
+    "description": "Meta description of the install-complete page"
+  },
+  "installComplete.setting.noApi": {
+    "message": "ScriptCat heeft deze pagina geopend nadat de installatie was voltooid. Wilt u deze niet meer zien, schakel dan \"Show recommendations after install\" uit in ScriptCat onder \"Settings → General\".",
+    "description": "Hint shown when the page cannot talk to the extension; quotes the extension setting name"
+  },
+  "installComplete.setting.label": {
+    "message": "Deze pagina na installatie tonen",
+    "description": "Label of the toggle that controls whether the extension opens this page"
+  },
+  "installComplete.setting.offTitle": {
+    "message": "Uitgeschakeld: na volgende installaties gaat u direct terug naar de oorspronkelijke pagina",
+    "description": "Title of the toggle bar after the user turns the page off"
+  },
+  "installComplete.setting.onDesc": {
+    "message": "ScriptCat opent deze pagina na een geslaagde installatie. Hebt u deze niet nodig, schakel ze dan hier uit; dit wordt gesynchroniseerd met de extensie-instelling.",
+    "description": "Description under the toggle while the page is enabled"
+  },
+  "installComplete.setting.offDesc": {
+    "message": "U kunt deze hier altijd weer inschakelen, of dit wijzigen in ScriptCat onder \"Settings → General\".",
+    "description": "Description under the toggle after the page is disabled"
+  },
+  "installComplete.setting.shown": {
+    "message": "Getoond",
+    "description": "State label next to the toggle when enabled"
+  },
+  "installComplete.setting.hidden": {
+    "message": "Verborgen",
+    "description": "State label next to the toggle when disabled"
+  },
+  "installComplete.result.success": {
+    "message": "Geïnstalleerd",
+    "description": "Small success label above the script name"
+  },
+  "installComplete.result.genericTitle": {
+    "message": "Script geïnstalleerd in ScriptCat",
+    "description": "Heading when the installed script's details are unavailable"
+  },
+  "installComplete.result.refreshHint": {
+    "message": "Herlaad al geopende pagina's om het te activeren.",
+    "description": "Hint that already-open pages need a reload"
+  },
+  "installComplete.result.back": {
+    "message": "Terug",
+    "description": "Button that returns to the previous page"
+  },
+  "installComplete.result.close": {
+    "message": "Pagina sluiten",
+    "description": "Button that closes the tab"
+  },
+  "installComplete.result.backHint": {
+    "message": "U kunt ook de terugknop van de browser gebruiken",
+    "description": "Hint next to the Go back button"
+  },
+  "installComplete.result.closeHint": {
+    "message": "Deze pagina is in een nieuw tabblad geopend, dus er is geen vorige pagina om naar terug te gaan",
+    "description": "Hint next to the Close page button"
+  },
+  "installComplete.sites.all": {
+    "message": "Draait op {sites}",
+    "description": "{sites} is the bold text 'all websites'"
+  },
+  "installComplete.sites.allSites": {
+    "message": "alle websites",
+    "description": "Inserted into 'Runs on {sites}'"
+  },
+  "installComplete.sites.unknown": {
+    "message": "Draait op de websites die overeenkomen met de regels van het script",
+    "description": "Shown when no website can be listed"
+  },
+  "installComplete.sites.list": {
+    "message": "Draait op {sites}",
+    "description": "{sites} is a list of up to three domain names"
+  },
+  "installComplete.sites.listMore": {
+    "message": "Draait op {sites} en andere sites ({count} in totaal)",
+    "description": "{sites} is the first three domain names, {count} the total number of sites"
+  },
+  "installComplete.card.install": {
+    "message": "Installeren",
+    "description": "Call to action on a recommended script card; opens the script page on scriptcat.org"
+  },
+  "installComplete.list.failed": {
+    "message": "Aanbevelingen kunnen nu niet worden geladen. Probeer het later opnieuw.",
+    "description": "Shown when the script list request fails"
+  },
+  "installComplete.consent.question": {
+    "message": "Scripts voor {domain} aanbevelen?",
+    "description": "Asks for consent before sending the domain to the script site; {domain} is a domain name"
+  },
+  "installComplete.consent.note": {
+    "message": "Het domein van de site wordt naar de scriptsite verzonden",
+    "description": "Explains what accepting the recommendation sends"
+  },
+  "installComplete.consent.no": {
+    "message": "Nee, bedankt",
+    "description": "Declines related recommendations"
+  },
+  "installComplete.consent.yes": {
+    "message": "Laat zien",
+    "description": "Accepts related recommendations"
+  },
+  "installComplete.related.title": {
+    "message": "Scripts voor {domain}",
+    "description": "Section title; {domain} is a domain name"
+  },
+  "installComplete.related.sub": {
+    "message": "Op basis van het script dat u net hebt geïnstalleerd",
+    "description": "Section subtitle"
+  },
+  "installComplete.related.viewAll": {
+    "message": "Alles bekijken",
+    "description": "Link to the full list on scriptcat.org"
+  },
+  "installComplete.random.title": {
+    "message": "Ontdekken",
+    "description": "Section title for random recommendations"
+  },
+  "installComplete.random.sub": {
+    "message": "Willekeurige selectie van de ScriptCat-scriptsite",
+    "description": "Section subtitle"
+  },
+  "installComplete.random.shuffle": {
+    "message": "Schudden",
+    "description": "Button that loads another random batch"
   }
 }

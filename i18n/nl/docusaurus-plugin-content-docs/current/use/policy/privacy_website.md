@@ -14,7 +14,7 @@ Dit privacybeleid helpt je het volgende te begrijpen:
 
 ### 1. Hoe wij jouw persoonlijke informatie verzamelen en gebruiken
 
-Persoonlijke informatie verwijst naar verschillende soorten informatie die elektronisch of op andere wijze worden vastgelegd en die de identiteit van een specifieke natuurlijke persoon kunnen identificeren of de activiteiten van een specifieke natuurlijke persoon weerspiegelen, alleen of in combinatie met andere informatie. Aangezien onze producten en diensten dergelijke informatie niet vereisen, delen we u graag mee dat we geen persoonlijke informatie over jou zullen verzamelen.
+Persoonlijke informatie verwijst naar verschillende soorten informatie die elektronisch of op andere wijze worden vastgelegd en die de identiteit van een specifieke natuurlijke persoon kunnen identificeren of de activiteiten van een specifieke natuurlijke persoon weerspiegelen, alleen of in combinatie met andere informatie. Aangezien onze producten en diensten dergelijke informatie niet vereisen, delen we u graag mee dat we geen persoonlijke informatie over jou zullen verzamelen. Sommige pagina's bewaren hun status alleen in je browser en zetten die nooit in het paginaadres. Inhoud zoals aanbevelingen komt van onze diensten (zoals scriptcat.org); informatie om die te personaliseren wordt alleen met je toestemming verzonden.
 
 ### 2. Hoe wij jouw persoonlijke informatie opslaan en beschermen
 

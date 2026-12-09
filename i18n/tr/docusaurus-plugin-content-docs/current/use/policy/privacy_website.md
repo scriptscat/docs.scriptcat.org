@@ -14,7 +14,7 @@ Bu gizlilik politikası aşağıdakileri anlamanıza yardımcı olur:
 
 ### 1. Kişisel bilgilerinizi nasıl topluyor ve kullanıyoruz
 
-Kişisel bilgiler, belirli bir gerçek kişinin kimliğini tanımlayabilen veya tek başına ya da diğer bilgilerle birleşerek belirli bir gerçek kişinin faaliyetlerini yansıtabilen, elektronik veya başka yollarla kaydedilen çeşitli bilgi türlerini ifade eder. Ürünlerimiz ve hizmetlerimiz bu tür bilgileri gerektirmediğinden, sizi bilgilendirmekten memnuniyet duyarız: hakkınızda hiçbir kişisel bilgi toplamayacağız.
+Kişisel bilgiler, belirli bir gerçek kişinin kimliğini tanımlayabilen veya tek başına ya da diğer bilgilerle birleşerek belirli bir gerçek kişinin faaliyetlerini yansıtabilen, elektronik veya başka yollarla kaydedilen çeşitli bilgi türlerini ifade eder. Ürünlerimiz ve hizmetlerimiz bu tür bilgileri gerektirmediğinden, sizi bilgilendirmekten memnuniyet duyarız: hakkınızda hiçbir kişisel bilgi toplamayacağız. Bazı sayfalar durumlarını yalnızca tarayıcınızda tutar ve hiçbir zaman sayfa adresine eklemez. Öneriler gibi içerikler hizmetlerimizden (örneğin scriptcat.org) alınır; bunları kişiselleştirmeye yarayan bilgiler yalnızca izninizle gönderilir.
 
 ### 2. Kişisel bilgilerinizi nasıl saklıyor ve koruyoruz
 

@@ -812,5 +812,137 @@
   "ad.label": {
     "message": "Advertisement",
     "description": "Label shown above an advertisement slot"
+  },
+  "installComplete.title": {
+    "message": "Տեղադրումն ավարտված է",
+    "description": "Page title of the install-complete page opened by the extension after a new script is installed"
+  },
+  "installComplete.description": {
+    "message": "Սկրիպտը տեղադրվել է ScriptCat-ում",
+    "description": "Meta description of the install-complete page"
+  },
+  "installComplete.setting.noApi": {
+    "message": "ScriptCat-ը բացել է այս էջը տեղադրման ավարտից հետո։ Եթե չեք ցանկանում այն կրկին տեսնել, անջատեք «Show recommendations after install»-ը ScriptCat-ի «Settings → General» բաժնում։",
+    "description": "Hint shown when the page cannot talk to the extension; quotes the extension setting name"
+  },
+  "installComplete.setting.label": {
+    "message": "Ցուցադրել այս էջը տեղադրումից հետո",
+    "description": "Label of the toggle that controls whether the extension opens this page"
+  },
+  "installComplete.setting.offTitle": {
+    "message": "Անջատված է. հետագա տեղադրումներից հետո անմիջապես կվերադառնաք սկզբնական էջ",
+    "description": "Title of the toggle bar after the user turns the page off"
+  },
+  "installComplete.setting.onDesc": {
+    "message": "ScriptCat-ը բացում է այս էջը հաջող տեղադրումից հետո։ Եթե այն ձեզ պետք չէ, անջատեք հենց այստեղ․ կարգավորումը համաժամեցվում է հավելման կարգավորումների հետ։",
+    "description": "Description under the toggle while the page is enabled"
+  },
+  "installComplete.setting.offDesc": {
+    "message": "Կարող եք ցանկացած պահի այն կրկին միացնել այստեղ կամ փոխել ScriptCat-ի «Settings → General» բաժնում։",
+    "description": "Description under the toggle after the page is disabled"
+  },
+  "installComplete.setting.shown": {
+    "message": "Ցուցադրվում է",
+    "description": "State label next to the toggle when enabled"
+  },
+  "installComplete.setting.hidden": {
+    "message": "Թաքցված է",
+    "description": "State label next to the toggle when disabled"
+  },
+  "installComplete.result.success": {
+    "message": "Տեղադրված է",
+    "description": "Small success label above the script name"
+  },
+  "installComplete.result.genericTitle": {
+    "message": "Սկրիպտը տեղադրվել է ScriptCat-ում",
+    "description": "Heading when the installed script's details are unavailable"
+  },
+  "installComplete.result.refreshHint": {
+    "message": "Թարմացրեք արդեն բաց էջերը, որպեսզի այն գործի։",
+    "description": "Hint that already-open pages need a reload"
+  },
+  "installComplete.result.back": {
+    "message": "Վերադառնալ",
+    "description": "Button that returns to the previous page"
+  },
+  "installComplete.result.close": {
+    "message": "Փակել էջը",
+    "description": "Button that closes the tab"
+  },
+  "installComplete.result.backHint": {
+    "message": "Կարող եք նաև օգտագործել բրաուզերի «Հետ» կոճակը",
+    "description": "Hint next to the Go back button"
+  },
+  "installComplete.result.closeHint": {
+    "message": "Այս էջը բացվել է նոր ներդիրում, ուստի վերադառնալու նախորդ էջ չկա",
+    "description": "Hint next to the Close page button"
+  },
+  "installComplete.sites.all": {
+    "message": "Աշխատում է {sites}",
+    "description": "{sites} is the bold text 'all websites'"
+  },
+  "installComplete.sites.allSites": {
+    "message": "բոլոր կայքերում",
+    "description": "Inserted into 'Runs on {sites}'"
+  },
+  "installComplete.sites.unknown": {
+    "message": "Աշխատում է սկրիպտի կանոններին համապատասխանող կայքերում",
+    "description": "Shown when no website can be listed"
+  },
+  "installComplete.sites.list": {
+    "message": "Աշխատում է հետևյալ կայքերում՝ {sites}",
+    "description": "{sites} is a list of up to three domain names"
+  },
+  "installComplete.sites.listMore": {
+    "message": "Աշխատում է {sites} և այլ կայքերում (ընդամենը {count})",
+    "description": "{sites} is the first three domain names, {count} the total number of sites"
+  },
+  "installComplete.card.install": {
+    "message": "Տեղադրել",
+    "description": "Call to action on a recommended script card; opens the script page on scriptcat.org"
+  },
+  "installComplete.list.failed": {
+    "message": "Առաջարկներն այս պահին հնարավոր չէ բեռնել։ Խնդրում ենք փորձել ավելի ուշ։",
+    "description": "Shown when the script list request fails"
+  },
+  "installComplete.consent.question": {
+    "message": "Առաջարկե՞լ {domain}-ի հետ կապված սկրիպտներ",
+    "description": "Asks for consent before sending the domain to the script site; {domain} is a domain name"
+  },
+  "installComplete.consent.note": {
+    "message": "Կայքի դոմենը կուղարկվի սկրիպտների կայքին",
+    "description": "Explains what accepting the recommendation sends"
+  },
+  "installComplete.consent.no": {
+    "message": "Ոչ, շնորհակալություն",
+    "description": "Declines related recommendations"
+  },
+  "installComplete.consent.yes": {
+    "message": "Ցույց տալ",
+    "description": "Accepts related recommendations"
+  },
+  "installComplete.related.title": {
+    "message": "Սկրիպտներ {domain}-ի համար",
+    "description": "Section title; {domain} is a domain name"
+  },
+  "installComplete.related.sub": {
+    "message": "Հենց նոր տեղադրված սկրիպտի հիման վրա",
+    "description": "Section subtitle"
+  },
+  "installComplete.related.viewAll": {
+    "message": "Տեսնել բոլորը",
+    "description": "Link to the full list on scriptcat.org"
+  },
+  "installComplete.random.title": {
+    "message": "Բացահայտեք",
+    "description": "Section title for random recommendations"
+  },
+  "installComplete.random.sub": {
+    "message": "Պատահական ընտրանի ScriptCat-ի սկրիպտների կայքից",
+    "description": "Section subtitle"
+  },
+  "installComplete.random.shuffle": {
+    "message": "Խառնել",
+    "description": "Button that loads another random batch"
   }
 }

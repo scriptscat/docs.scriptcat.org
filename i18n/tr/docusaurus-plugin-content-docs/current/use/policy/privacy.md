@@ -29,6 +29,7 @@ ScriptCat'in temel işlevleri tamamen yerel cihazınızda çalışır:
 
 - Kullanıcı komut dosyaları ve yapılandırmaları öncelikle yerel tarayıcınızda saklanır
 - Tüm komut dosyası yürütme ve veri işleme yerel olarak tamamlanır
+- Bir komut dosyası kurduktan sonra ScriptCat, web sitemizde kurulum sonucunu, önerileri ve benzeri içerikleri gösteren bir sayfa açabilir; sayfanın kullandığı komut dosyası bilgileri sayfa adresine eklenmez ve izniniz olmadan sunucularımıza gönderilmez
 - Komut dosyası içeriğinize, gezinme verilerinize veya diğer kişisel bilgilerinize erişemeyiz
 
 **Bulut Senkronizasyonu İşlevi Hakkında:**
@@ -66,6 +67,6 @@ Bu gizlilik politikası hakkında herhangi bir sorunuz veya öneriniz varsa, lü
 
 ---
 
-Son güncelleme: Temmuz 2025
+Son güncelleme: Aralık 2026
 
 ScriptCat'e güvendiğiniz için teşekkürler! Gizlilik-öncelikli ilkesine bağlı kalmaya devam edecek ve size güvenli ve güvenilir hizmetler sunacağız.

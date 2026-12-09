@@ -812,5 +812,137 @@
   "ad.label": {
     "message": "Advertisement",
     "description": "Label shown above an advertisement slot"
+  },
+  "installComplete.title": {
+    "message": "설치 완료",
+    "description": "Page title of the install-complete page opened by the extension after a new script is installed"
+  },
+  "installComplete.description": {
+    "message": "스크립트가 ScriptCat에 설치되었습니다",
+    "description": "Meta description of the install-complete page"
+  },
+  "installComplete.setting.noApi": {
+    "message": "이 페이지는 설치가 끝난 뒤 ScriptCat이 연 페이지입니다. 다시 보고 싶지 않다면 ScriptCat 설정 → 일반에서 '설치 완료 후 추천 페이지 표시'를 끄세요.",
+    "description": "Hint shown when the page cannot talk to the extension; quotes the extension setting name"
+  },
+  "installComplete.setting.label": {
+    "message": "설치 후 이 페이지 표시",
+    "description": "Label of the toggle that controls whether the extension opens this page"
+  },
+  "installComplete.setting.offTitle": {
+    "message": "꺼짐: 앞으로는 설치가 끝나면 원래 페이지로 바로 돌아갑니다",
+    "description": "Title of the toggle bar after the user turns the page off"
+  },
+  "installComplete.setting.onDesc": {
+    "message": "설치에 성공하면 ScriptCat이 이 페이지를 엽니다. 필요하지 않다면 여기서 바로 끌 수 있으며, 확장 프로그램 설정과 동기화됩니다.",
+    "description": "Description under the toggle while the page is enabled"
+  },
+  "installComplete.setting.offDesc": {
+    "message": "언제든지 여기서 다시 켜거나 ScriptCat 설정 → 일반에서 변경할 수 있습니다.",
+    "description": "Description under the toggle after the page is disabled"
+  },
+  "installComplete.setting.shown": {
+    "message": "표시",
+    "description": "State label next to the toggle when enabled"
+  },
+  "installComplete.setting.hidden": {
+    "message": "숨김",
+    "description": "State label next to the toggle when disabled"
+  },
+  "installComplete.result.success": {
+    "message": "설치 성공",
+    "description": "Small success label above the script name"
+  },
+  "installComplete.result.genericTitle": {
+    "message": "스크립트가 ScriptCat에 설치되었습니다",
+    "description": "Heading when the installed script's details are unavailable"
+  },
+  "installComplete.result.refreshHint": {
+    "message": "이미 열려 있는 페이지는 새로고침하면 적용됩니다.",
+    "description": "Hint that already-open pages need a reload"
+  },
+  "installComplete.result.back": {
+    "message": "이전 페이지로",
+    "description": "Button that returns to the previous page"
+  },
+  "installComplete.result.close": {
+    "message": "페이지 닫기",
+    "description": "Button that closes the tab"
+  },
+  "installComplete.result.backHint": {
+    "message": "브라우저의 뒤로 가기 버튼을 사용해도 됩니다",
+    "description": "Hint next to the Go back button"
+  },
+  "installComplete.result.closeHint": {
+    "message": "이 페이지는 새 탭에서 열려 돌아갈 이전 페이지가 없습니다",
+    "description": "Hint next to the Close page button"
+  },
+  "installComplete.sites.all": {
+    "message": "{sites}에서 실행됩니다",
+    "description": "{sites} is the bold text 'all websites'"
+  },
+  "installComplete.sites.allSites": {
+    "message": "모든 웹사이트",
+    "description": "Inserted into 'Runs on {sites}'"
+  },
+  "installComplete.sites.unknown": {
+    "message": "스크립트 규칙과 일치하는 웹사이트에서 실행됩니다",
+    "description": "Shown when no website can be listed"
+  },
+  "installComplete.sites.list": {
+    "message": "{sites}에서 실행됩니다",
+    "description": "{sites} is a list of up to three domain names"
+  },
+  "installComplete.sites.listMore": {
+    "message": "{sites} 등 {count}개 웹사이트에서 실행됩니다",
+    "description": "{sites} is the first three domain names, {count} the total number of sites"
+  },
+  "installComplete.card.install": {
+    "message": "설치하기",
+    "description": "Call to action on a recommended script card; opens the script page on scriptcat.org"
+  },
+  "installComplete.list.failed": {
+    "message": "지금은 추천을 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.",
+    "description": "Shown when the script list request fails"
+  },
+  "installComplete.consent.question": {
+    "message": "{domain} 관련 스크립트를 추천해 드릴까요?",
+    "description": "Asks for consent before sending the domain to the script site; {domain} is a domain name"
+  },
+  "installComplete.consent.note": {
+    "message": "이 사이트의 도메인이 스크립트 사이트로 전송됩니다",
+    "description": "Explains what accepting the recommendation sends"
+  },
+  "installComplete.consent.no": {
+    "message": "괜찮습니다",
+    "description": "Declines related recommendations"
+  },
+  "installComplete.consent.yes": {
+    "message": "추천받기",
+    "description": "Accepts related recommendations"
+  },
+  "installComplete.related.title": {
+    "message": "{domain} 관련 스크립트",
+    "description": "Section title; {domain} is a domain name"
+  },
+  "installComplete.related.sub": {
+    "message": "방금 설치한 스크립트를 바탕으로 추천",
+    "description": "Section subtitle"
+  },
+  "installComplete.related.viewAll": {
+    "message": "모두 보기",
+    "description": "Link to the full list on scriptcat.org"
+  },
+  "installComplete.random.title": {
+    "message": "둘러보기",
+    "description": "Section title for random recommendations"
+  },
+  "installComplete.random.sub": {
+    "message": "ScriptCat 스크립트 사이트의 무작위 추천",
+    "description": "Section subtitle"
+  },
+  "installComplete.random.shuffle": {
+    "message": "다른 추천",
+    "description": "Button that loads another random batch"
   }
 }

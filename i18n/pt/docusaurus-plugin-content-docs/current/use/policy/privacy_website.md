@@ -14,7 +14,7 @@ This privacy policy helps you understand the following:
 
 ### 1. How we collect and use your personal information
 
-Personal information refers to various types of information recorded electronically or in other ways that can identify the identity of a specific natural person or reflect the activities of a specific natural person alone or in combination with other information. Since our products and services do not require such information, we are pleased to inform you that we will not collect any personal information about you.
+Personal information refers to various types of information recorded electronically or in other ways that can identify the identity of a specific natural person or reflect the activities of a specific natural person alone or in combination with other information. Since our products and services do not require such information, we are pleased to inform you that we will not collect any personal information about you. Some pages keep their state only in your browser and never put it in the page address. Content such as recommendations is fetched from our services (such as scriptcat.org); information used to personalize it is sent only with your consent.
 
 ### 2. How do we store and protect your personal information
 

@@ -50,6 +50,7 @@
 /ar/docs/use/use/index.html
 /ar/docs/use/vscode/index.html
 /ar/index.html
+/ar/install-complete/index.html
 /ar/opensearch.xml
 /ar/search/index.html
 /ar/uninstall/index.html
@@ -104,6 +105,7 @@
 /bn/docs/use/use/index.html
 /bn/docs/use/vscode/index.html
 /bn/index.html
+/bn/install-complete/index.html
 /bn/opensearch.xml
 /bn/search/index.html
 /bn/uninstall/index.html
@@ -158,6 +160,7 @@
 /de/docs/use/use/index.html
 /de/docs/use/vscode/index.html
 /de/index.html
+/de/install-complete/index.html
 /de/opensearch.xml
 /de/search/index.html
 /de/uninstall/index.html
@@ -261,6 +264,7 @@
 /en/docs/use/use/index.html
 /en/docs/use/vscode/index.html
 /en/index.html
+/en/install-complete/index.html
 /en/opensearch.xml
 /en/search/index.html
 /en/uninstall/index.html
@@ -315,6 +319,7 @@
 /es/docs/use/use/index.html
 /es/docs/use/vscode/index.html
 /es/index.html
+/es/install-complete/index.html
 /es/opensearch.xml
 /es/search/index.html
 /es/uninstall/index.html
@@ -369,6 +374,7 @@
 /fa/docs/use/use/index.html
 /fa/docs/use/vscode/index.html
 /fa/index.html
+/fa/install-complete/index.html
 /fa/opensearch.xml
 /fa/search/index.html
 /fa/uninstall/index.html
@@ -423,6 +429,7 @@
 /fr/docs/use/use/index.html
 /fr/docs/use/vscode/index.html
 /fr/index.html
+/fr/install-complete/index.html
 /fr/opensearch.xml
 /fr/search/index.html
 /fr/uninstall/index.html
@@ -477,6 +484,7 @@
 /hy/docs/use/use/index.html
 /hy/docs/use/vscode/index.html
 /hy/index.html
+/hy/install-complete/index.html
 /hy/opensearch.xml
 /hy/search/index.html
 /hy/uninstall/index.html
@@ -531,10 +539,12 @@
 /id/docs/use/use/index.html
 /id/docs/use/vscode/index.html
 /id/index.html
+/id/install-complete/index.html
 /id/opensearch.xml
 /id/search/index.html
 /id/uninstall/index.html
 /index.html
+/install-complete/index.html
 /it/404.html
 /it/docs/about/index.html
 /it/docs/change/beta-changelog/index.html
@@ -586,6 +596,7 @@
 /it/docs/use/use/index.html
 /it/docs/use/vscode/index.html
 /it/index.html
+/it/install-complete/index.html
 /it/opensearch.xml
 /it/search/index.html
 /it/uninstall/index.html
@@ -640,6 +651,7 @@
 /ja/docs/use/use/index.html
 /ja/docs/use/vscode/index.html
 /ja/index.html
+/ja/install-complete/index.html
 /ja/opensearch.xml
 /ja/search/index.html
 /ja/uninstall/index.html
@@ -694,6 +706,7 @@
 /ko/docs/use/use/index.html
 /ko/docs/use/vscode/index.html
 /ko/index.html
+/ko/install-complete/index.html
 /ko/opensearch.xml
 /ko/search/index.html
 /ko/uninstall/index.html
@@ -748,6 +761,7 @@
 /nl/docs/use/use/index.html
 /nl/docs/use/vscode/index.html
 /nl/index.html
+/nl/install-complete/index.html
 /nl/opensearch.xml
 /nl/search/index.html
 /nl/uninstall/index.html
@@ -803,6 +817,7 @@
 /pt/docs/use/use/index.html
 /pt/docs/use/vscode/index.html
 /pt/index.html
+/pt/install-complete/index.html
 /pt/opensearch.xml
 /pt/search/index.html
 /pt/uninstall/index.html
@@ -857,6 +872,7 @@
 /ru/docs/use/use/index.html
 /ru/docs/use/vscode/index.html
 /ru/index.html
+/ru/install-complete/index.html
 /ru/opensearch.xml
 /ru/search/index.html
 /ru/uninstall/index.html
@@ -912,6 +928,7 @@
 /tr/docs/use/use/index.html
 /tr/docs/use/vscode/index.html
 /tr/index.html
+/tr/install-complete/index.html
 /tr/opensearch.xml
 /tr/search/index.html
 /tr/uninstall/index.html
@@ -966,6 +983,7 @@
 /uk/docs/use/use/index.html
 /uk/docs/use/vscode/index.html
 /uk/index.html
+/uk/install-complete/index.html
 /uk/opensearch.xml
 /uk/search/index.html
 /uk/uninstall/index.html
@@ -1021,6 +1039,7 @@
 /vi/docs/use/use/index.html
 /vi/docs/use/vscode/index.html
 /vi/index.html
+/vi/install-complete/index.html
 /vi/opensearch.xml
 /vi/search/index.html
 /vi/uninstall/index.html
@@ -1075,6 +1094,7 @@
 /zh-Hant/docs/use/use/index.html
 /zh-Hant/docs/use/vscode/index.html
 /zh-Hant/index.html
+/zh-Hant/install-complete/index.html
 /zh-Hant/opensearch.xml
 /zh-Hant/search/index.html
 /zh-Hant/uninstall/index.html

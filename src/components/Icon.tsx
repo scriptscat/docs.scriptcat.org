@@ -11,6 +11,7 @@
 import type { IconifyIcon } from "@iconify/react";
 import { Icon as OfflineIcon, addIcon } from "@iconify/react/offline";
 
+import lucideArrowLeft from "@iconify-icons/lucide/arrow-left";
 import lucideArrowRight from "@iconify-icons/lucide/arrow-right";
 import lucideArrowUpRight from "@iconify-icons/lucide/arrow-up-right";
 import lucideBadgeCheck from "@iconify-icons/lucide/badge-check";
@@ -88,6 +89,7 @@ import mingcuteDiscordLine from "@iconify-icons/mingcute/discord-line";
 import octiconStar16 from "@iconify-icons/octicon/star-16";
 
 const REGISTRY: Array<[string, IconifyIcon]> = [
+  ["lucide:arrow-left", lucideArrowLeft],
   ["lucide:arrow-right", lucideArrowRight],
   ["lucide:arrow-up-right", lucideArrowUpRight],
   ["lucide:badge-check", lucideBadgeCheck],
