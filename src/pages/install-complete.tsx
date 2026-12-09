@@ -331,7 +331,7 @@ function SettingBar({
         <Icon icon="lucide:info" className="text-base flex-none" />
         <span className="flex-1">
           <Translate id="installComplete.setting.noApi">
-            此页面由 ScriptCat 在安装完成后打开。不想再看到它，可在 ScriptCat 设置 → 通用 中关闭「安装完成后显示推荐页」。
+            此页面由 ScriptCat 在安装完成后打开。不想再看到它，可在 ScriptCat 设置 → 通用 中关闭「显示安装完成页」。
           </Translate>
         </span>
       </div>

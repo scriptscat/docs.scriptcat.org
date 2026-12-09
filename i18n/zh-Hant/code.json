@@ -813,7 +813,7 @@
     "description": "Meta description of the install-complete page"
   },
   "installComplete.setting.noApi": {
-    "message": "此頁面由 ScriptCat 在安裝完成後開啟。若不想再看到它，可在 ScriptCat 設定 → 通用 中關閉「安裝完成後顯示推薦頁」。",
+    "message": "此頁面由 ScriptCat 在安裝完成後開啟。若不想再看到它，可在 ScriptCat 設定 → 通用 中關閉「顯示安裝完成頁」。",
     "description": "Hint shown when the page cannot talk to the extension; quotes the extension setting name"
   },
   "installComplete.setting.label": {

@@ -813,7 +813,7 @@
     "description": "Meta description of the install-complete page"
   },
   "installComplete.setting.noApi": {
-    "message": "このページはインストール完了後に ScriptCat が開いたものです。今後表示しない場合は、ScriptCat の 設定 → 一般 で「インストール完了後におすすめページを表示」をオフにしてください。",
+    "message": "このページはインストール完了後に ScriptCat が開いたものです。今後表示しない場合は、ScriptCat の 設定 → 一般 で「インストール完了ページを表示」をオフにしてください。",
     "description": "Hint shown when the page cannot talk to the extension; quotes the extension setting name"
   },
   "installComplete.setting.label": {

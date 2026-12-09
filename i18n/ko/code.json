@@ -822,7 +822,7 @@
     "description": "Meta description of the install-complete page"
   },
   "installComplete.setting.noApi": {
-    "message": "이 페이지는 설치가 끝난 뒤 ScriptCat이 연 페이지입니다. 다시 보고 싶지 않다면 ScriptCat 설정 → 일반에서 '설치 완료 후 추천 페이지 표시'를 끄세요.",
+    "message": "이 페이지는 설치가 끝난 뒤 ScriptCat이 연 페이지입니다. 다시 보고 싶지 않다면 ScriptCat 설정 → 일반에서 '설치 완료 페이지 표시'를 끄세요.",
     "description": "Hint shown when the page cannot talk to the extension; quotes the extension setting name"
   },
   "installComplete.setting.label": {

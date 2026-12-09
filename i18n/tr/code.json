@@ -822,7 +822,7 @@
     "description": "Meta description of the install-complete page"
   },
   "installComplete.setting.noApi": {
-    "message": "Bu sayfa, kurulum tamamlandıktan sonra ScriptCat tarafından açıldı. Tekrar görmek istemiyorsanız ScriptCat'te Ayarlar → Genel bölümünden \"Kurulumdan sonra öneriler sayfasını göster\" seçeneğini kapatın.",
+    "message": "Bu sayfa, kurulum tamamlandıktan sonra ScriptCat tarafından açıldı. Tekrar görmek istemiyorsanız ScriptCat'te Ayarlar → Genel bölümünden \"Kurulum tamamlandı sayfasını göster\" seçeneğini kapatın.",
     "description": "Hint shown when the page cannot talk to the extension; quotes the extension setting name"
   },
   "installComplete.setting.label": {
