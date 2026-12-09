@@ -29,7 +29,7 @@ Fungsi inti ScriptCat berjalan sepenuhnya di perangkat lokal Anda:
 
 - Skrip pengguna dan konfigurasinya terutama disimpan di browser lokal Anda
 - Semua eksekusi skrip dan pemrosesan data selesai secara lokal
-- Setelah Anda menginstal skrip, ScriptCat dapat membuka halaman di situs web kami yang menampilkan hasil instalasi, rekomendasi, dan konten serupa (dapat dinonaktifkan); informasi skrip yang digunakan halaman tersebut tidak dimasukkan ke alamat halaman dan tidak dikirim ke server kami tanpa persetujuan Anda
+- Setelah Anda menginstal skrip, ScriptCat dapat membuka halaman di situs web kami yang menampilkan hasil instalasi, rekomendasi, dan konten serupa; informasi skrip yang digunakan halaman tersebut tidak dimasukkan ke alamat halaman dan tidak dikirim ke server kami tanpa persetujuan Anda
 - Kami tidak dapat mengakses konten skrip, data penjelajahan, atau informasi pribadi lainnya
 
 **Tentang Fungsi Sinkronisasi Cloud:**
