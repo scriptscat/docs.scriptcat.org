@@ -29,6 +29,7 @@ ScriptCat'in temel işlevleri tamamen yerel cihazınızda çalışır:
 
 - Kullanıcı komut dosyaları ve yapılandırmaları öncelikle yerel tarayıcınızda saklanır
 - Tüm komut dosyası yürütme ve veri işleme yerel olarak tamamlanır
+- Bir komut dosyası kurduktan sonra ScriptCat, web sitemizde kurulum sonucunu ve önerileri gösteren bir sayfa açabilir (bunu o sayfada veya ScriptCat ayarlarından kapatabilirsiniz); komut dosyasının adı, sürümü, çalıştığı web siteleri gibi bilgiler bu sayfaya tarayıcınızın içinde iletilir, sayfa adresine eklenmez ve izniniz olmadan sunucularımıza gönderilmez — ayrıntılar için [Belgelendirme Sitesi Gizlilik Politikası](./privacy_website.md) sayfasına bakın
 - Komut dosyası içeriğinize, gezinme verilerinize veya diğer kişisel bilgilerinize erişemeyiz
 
 **Bulut Senkronizasyonu İşlevi Hakkında:**
@@ -36,13 +37,6 @@ ScriptCat'in temel işlevleri tamamen yerel cihazınızda çalışır:
 - Bulut senkronizasyonu, aktif olarak etkinleştirmenizi gerektiren isteğe bağlı bir özelliktir
 - Senkronizasyon verileri, cihazınız ile seçtiğiniz bulut hizmeti arasında doğrudan iletilir
 - Senkronizasyon hizmetlerinin istikrarını sağlamak için gerekli teknik kimlik bilgilerini geçici olarak saklarız, ancak senkronizasyon içeriğinize erişmeyiz
-
-**Kurulum Tamamlandı Sayfası Hakkında:**
-
-- Yeni bir komut dosyası kurulduktan sonra ScriptCat, web sitemizde (örneğin belgelendirme sitesi docs.scriptcat.org) kurulum sonucunu, önerileri ve benzeri içerikleri gösteren bir sayfa açabilir; bunu o sayfada veya ScriptCat ayarlarından kapatabilirsiniz
-- Kurulum sonucunu göstermek için ScriptCat, yeni kurulan komut dosyasıyla ilgili temel bilgileri (örneğin adı, sürümü ve çalıştığı web siteleri) bu sayfaya iletir; bu bilgiler sayfa adresine eklenmez ve izniniz olmadan sunucularımıza gönderilmez
-- Sayfa, önerileri ve diğer içerikleri hizmetlerimizden alır; sizinle ilgili bilgileri (örneğin bir komut dosyasının çalıştığı web siteleri) bu içerikleri kişiselleştirmek için kullanmadan önce sayfa sizden izin ister
-- Bu sayfanın verileri nasıl işlediğini öğrenmek için [Belgelendirme Sitesi Gizlilik Politikası](./privacy_website.md) sayfasına bakın
 
 ### 3. Veri Güvenliği Güvencesi
 

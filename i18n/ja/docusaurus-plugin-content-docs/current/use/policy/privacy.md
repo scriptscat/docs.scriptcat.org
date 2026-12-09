@@ -29,6 +29,7 @@ ScriptCat's core functions run entirely on your local device:
 
 - User scripts and their configurations are primarily stored in your local browser
 - All script execution and data processing are completed locally
+- After you install a script, ScriptCat may open a page on our website showing the installation result and recommendations (you can turn this off on that page or in ScriptCat's settings); the script's name, version, the websites it runs on and similar details are handed to that page inside your browser, are never put into the page address, and are not sent to our servers without your consent — see the [Documentation Site Privacy Policy](./privacy_website.md)
 - We cannot access your script content, browsing data, or other personal information
 
 **About Cloud Sync Function:**
@@ -36,13 +37,6 @@ ScriptCat's core functions run entirely on your local device:
 - Cloud sync is an optional feature that requires your active enablement
 - Sync data is transmitted directly between your device and the cloud service you choose
 - To ensure the stability of sync services, we temporarily store necessary technical credentials, but we do not access your sync content
-
-**About the Install-Complete Page:**
-
-- After a new script is installed, ScriptCat may open a page on our website (such as the documentation site, docs.scriptcat.org) showing the installation result, recommendations and similar content; you can turn this off on that page or in ScriptCat's settings
-- To show the installation result, ScriptCat provides the page with basic information about the script you just installed (such as its name, version and the websites it runs on); this information is not put into the page address and is not sent to our servers without your consent
-- The page fetches recommendations and other content from our services; before using information related to you (such as the websites a script runs on) to personalize that content, the page asks for your consent
-- For how that page handles data, see the [Documentation Site Privacy Policy](./privacy_website.md)
 
 ### 3. Data Security Assurance
 

@@ -29,6 +29,7 @@ Fungsi inti ScriptCat berjalan sepenuhnya di perangkat lokal Anda:
 
 - Skrip pengguna dan konfigurasinya terutama disimpan di browser lokal Anda
 - Semua eksekusi skrip dan pemrosesan data selesai secara lokal
+- Setelah Anda menginstal skrip, ScriptCat dapat membuka halaman di situs web kami yang menampilkan hasil instalasi dan rekomendasi (Anda dapat menonaktifkannya di halaman tersebut atau di pengaturan ScriptCat); nama, versi, situs web tempat skrip berjalan, dan informasi serupa diberikan kepada halaman itu di dalam browser Anda, tidak dimasukkan ke alamat halaman, dan tidak dikirim ke server kami tanpa persetujuan Anda — lihat [Kebijakan Privasi Situs Dokumentasi](./privacy_website.md)
 - Kami tidak dapat mengakses konten skrip, data penjelajahan, atau informasi pribadi lainnya
 
 **Tentang Fungsi Sinkronisasi Cloud:**
@@ -36,13 +37,6 @@ Fungsi inti ScriptCat berjalan sepenuhnya di perangkat lokal Anda:
 - Sinkronisasi cloud adalah fitur opsional yang memerlukan pengaktifan aktif Anda
 - Data sinkronisasi dikirim langsung antara perangkat Anda dan layanan cloud yang Anda pilih
 - Untuk memastikan stabilitas layanan sinkronisasi, kami menyimpan kredensial teknis yang diperlukan untuk sementara, tetapi kami tidak mengakses konten sinkronisasi Anda
-
-**Tentang Halaman Instalasi Selesai:**
-
-- Setelah skrip baru diinstal, ScriptCat dapat membuka halaman di situs web kami (misalnya situs dokumentasi, docs.scriptcat.org) yang menampilkan hasil instalasi, rekomendasi, dan konten serupa; Anda dapat menonaktifkannya di halaman tersebut atau di pengaturan ScriptCat
-- Untuk menampilkan hasil instalasi, ScriptCat memberikan informasi dasar tentang skrip yang baru diinstal (misalnya nama, versi, dan situs web tempat skrip tersebut berjalan) kepada halaman itu; informasi ini tidak dimasukkan ke alamat halaman dan tidak dikirim ke server kami tanpa persetujuan Anda
-- Halaman tersebut mengambil rekomendasi dan konten lainnya dari layanan kami; sebelum menggunakan informasi yang berkaitan dengan Anda (misalnya situs web tempat suatu skrip berjalan) untuk mempersonalisasi konten tersebut, halaman akan meminta persetujuan Anda
-- Untuk cara halaman tersebut menangani data, lihat [Kebijakan Privasi Situs Dokumentasi](./privacy_website.md)
 
 ### 3. Jaminan Keamanan Data
 

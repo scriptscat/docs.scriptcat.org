@@ -14,13 +14,7 @@ Bu gizlilik politikası aşağıdakileri anlamanıza yardımcı olur:
 
 ### 1. Kişisel bilgilerinizi nasıl topluyor ve kullanıyoruz
 
-Kişisel bilgiler, belirli bir gerçek kişinin kimliğini tanımlayabilen veya tek başına ya da diğer bilgilerle birleşerek belirli bir gerçek kişinin faaliyetlerini yansıtabilen, elektronik veya başka yollarla kaydedilen çeşitli bilgi türlerini ifade eder. Ürünlerimiz ve hizmetlerimiz bu tür bilgileri gerektirmediğinden, sizi bilgilendirmekten memnuniyet duyarız: hakkınızda hiçbir kişisel bilgi toplamayacağız.
-
-**Kurulum tamamlandı sayfası:**
-
-- Yeni bir komut dosyası kurulduktan sonra ScriptCat tarayıcı eklentisi, web sitemizde kurulum sonucunu, önerileri ve benzeri içerikleri gösteren bir sayfa (örneğin docs.scriptcat.org belgelendirme sitesindeki kurulum tamamlandı sayfası) açabilir; bunu o sayfada veya ScriptCat ayarlarından kapatabilirsiniz.
-- Kurulum sonucunu göstermek için eklenti, yeni kurulan komut dosyasıyla ilgili temel bilgileri (örneğin adı, sürümü ve çalıştığı web siteleri) sayfaya iletir; bu bilgiler sayfa adresinde hiçbir zaman yer almaz ve izniniz olmadan sunucularımıza gönderilmez, ancak sayfa yenilendikten sonra da görüntülenebilmesi için mevcut sekmenin oturum depolamasında (session storage) tutulur.
-- Sayfa, önerileri ve diğer içerikleri hizmetlerimizden (örneğin scriptcat.org) alır; bu hizmetler her ağ isteğinin taşıdığı bilgileri alır. Sizinle ilgili bilgileri (örneğin bir komut dosyasının çalıştığı web siteleri) bu içerikleri kişiselleştirmek için kullanmadan önce sayfa sizden izin ister. Sayfada yaptığınız seçimler yalnızca tarayıcınızın yerel depolamasında (local storage) saklanır.
+Kişisel bilgiler, belirli bir gerçek kişinin kimliğini tanımlayabilen veya tek başına ya da diğer bilgilerle birleşerek belirli bir gerçek kişinin faaliyetlerini yansıtabilen, elektronik veya başka yollarla kaydedilen çeşitli bilgi türlerini ifade eder. Ürünlerimiz ve hizmetlerimiz bu tür bilgileri gerektirmediğinden, sizi bilgilendirmekten memnuniyet duyarız: hakkınızda hiçbir kişisel bilgi toplamayacağız. Bazı sayfalar, üzerlerinde yaptığınız seçimleri ve ScriptCat eklentisinin onlara ilettiği bilgileri (örneğin bir komut dosyasının adı, sürümü ve çalıştığı web siteleri) yalnızca tarayıcınızda saklar; bu bilgiler sayfa adresinde hiçbir zaman yer almaz. Öneriler ve benzeri içerikler hizmetlerimizden (örneğin scriptcat.org) alınır; bu hizmetler her ağ isteğinin taşıdığı bilgileri, içerikleri kişiselleştirmeye yarayan bilgileri (örneğin bir komut dosyasının çalıştığı web siteleri) ise yalnızca sayfada izin verdikten sonra alır.
 
 ### 2. Kişisel bilgilerinizi nasıl saklıyor ve koruyoruz
 

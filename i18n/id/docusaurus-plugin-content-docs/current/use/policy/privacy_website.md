@@ -14,13 +14,7 @@ Kebijakan privasi ini membantu Anda memahami hal-hal berikut:
 
 ### 1. Bagaimana kami mengumpulkan dan menggunakan informasi pribadi Anda
 
-Informasi pribadi mengacu pada berbagai jenis informasi yang dicatat secara elektronik atau dengan cara lain yang dapat mengidentifikasi identitas orang perseorangan tertentu atau mencerminkan aktivitas orang perseorangan tertentu, baik sendiri maupun dikombinasikan dengan informasi lain. Karena produk dan layanan kami tidak memerlukan informasi tersebut, kami dengan senang hati menginformasikan kepada Anda bahwa kami tidak akan mengumpulkan informasi pribadi apa pun tentang Anda.
-
-**Halaman instalasi selesai:**
-
-- Setelah skrip baru diinstal, ekstensi ScriptCat dapat membuka halaman di situs web kami (misalnya halaman instalasi selesai dari situs dokumentasi, docs.scriptcat.org) yang menampilkan hasil instalasi, rekomendasi, dan konten serupa; Anda dapat menonaktifkannya di halaman tersebut atau di pengaturan ScriptCat.
-- Untuk menampilkan hasil instalasi, ekstensi memberikan informasi dasar tentang skrip yang baru diinstal (misalnya nama, versi, dan situs web tempat skrip tersebut berjalan) kepada halaman; informasi ini tidak pernah muncul di alamat halaman dan tidak dikirim ke server kami tanpa persetujuan Anda, tetapi disimpan di penyimpanan sesi (session storage) tab saat ini agar tetap tampil setelah halaman dimuat ulang.
-- Halaman mengambil rekomendasi dan konten lainnya dari layanan kami (misalnya scriptcat.org), yang menerima informasi yang dibawa oleh setiap permintaan jaringan; sebelum menggunakan informasi yang berkaitan dengan Anda (misalnya situs web tempat suatu skrip berjalan) untuk mempersonalisasi konten tersebut, halaman akan meminta persetujuan Anda. Pilihan yang Anda buat di halaman hanya disimpan di penyimpanan lokal (local storage) browser Anda.
+Informasi pribadi mengacu pada berbagai jenis informasi yang dicatat secara elektronik atau dengan cara lain yang dapat mengidentifikasi identitas orang perseorangan tertentu atau mencerminkan aktivitas orang perseorangan tertentu, baik sendiri maupun dikombinasikan dengan informasi lain. Karena produk dan layanan kami tidak memerlukan informasi tersebut, kami dengan senang hati menginformasikan kepada Anda bahwa kami tidak akan mengumpulkan informasi pribadi apa pun tentang Anda. Beberapa halaman juga menyimpan pilihan yang Anda buat di dalamnya serta informasi yang diberikan ekstensi ScriptCat (misalnya nama, versi, dan situs web tempat suatu skrip berjalan) hanya di browser Anda; informasi ini tidak pernah muncul di alamat halaman. Rekomendasi dan konten serupa diambil dari layanan kami (misalnya scriptcat.org), yang menerima informasi yang dibawa oleh setiap permintaan jaringan, dan baru menerima informasi untuk mempersonalisasi konten tersebut (misalnya situs web tempat suatu skrip berjalan) setelah Anda menyetujuinya di halaman.
 
 ### 2. Bagaimana kami menyimpan dan melindungi informasi pribadi Anda
 

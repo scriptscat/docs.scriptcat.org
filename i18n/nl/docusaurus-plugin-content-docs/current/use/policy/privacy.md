@@ -29,6 +29,7 @@ De kernfuncties van ScriptCat draaien volledig op je lokale apparaat:
 
 - Gebruikersscripts en hun configuraties worden voornamelijk opgeslagen in je lokale browser
 - Alle scriptuitvoering en gegevensverwerking worden lokaal voltooid
+- Nadat je een script hebt geïnstalleerd, kan ScriptCat een pagina op onze website openen met het installatieresultaat en aanbevelingen (je kunt dit uitschakelen op die pagina of in de instellingen van ScriptCat); de naam, de versie, de websites waarop het script draait en vergelijkbare gegevens worden binnen je browser aan die pagina doorgegeven, komen nooit in het paginaadres terecht en worden zonder je toestemming niet naar onze servers verzonden — zie het [Privacybeleid van de documentatiesite](./privacy_website.md)
 - Wij kunnen geen toegang krijgen tot je scriptinhoud, browsegegevens of andere persoonlijke informatie
 
 **Over de cloud-synchronisatiefunctie:**
@@ -36,13 +37,6 @@ De kernfuncties van ScriptCat draaien volledig op je lokale apparaat:
 - Cloud-synchronisatie is een optionele functie die je actief moet inschakelen
 - Synchronisatiegegevens worden rechtstreeks verzonden tussen jouw apparaat en de door jou gekozen cloudservice
 - Om de stabiliteit van synchronisatiediensten te garanderen, slaan we tijdelijk noodzakelijke technische inloggegevens op, maar we krijgen geen toegang tot je synchronisatie-inhoud
-
-**Over de pagina ‘Installatie voltooid’:**
-
-- Nadat een nieuw script is geïnstalleerd, kan ScriptCat een pagina op onze website openen (zoals de documentatiesite, docs.scriptcat.org) met het installatieresultaat, aanbevelingen en vergelijkbare inhoud; je kunt dit uitschakelen op die pagina of in de instellingen van ScriptCat
-- Om het installatieresultaat te tonen, geeft ScriptCat de pagina basisinformatie over het zojuist geïnstalleerde script (zoals de naam, de versie en de websites waarop het draait); deze informatie wordt niet in het paginaadres opgenomen en zonder je toestemming niet naar onze servers verzonden
-- De pagina haalt aanbevelingen en andere inhoud op bij onze diensten; voordat de pagina informatie die met jou te maken heeft (zoals de websites waarop een script draait) gebruikt om die inhoud te personaliseren, vraagt ze eerst je toestemming
-- Zie het [Privacybeleid van de documentatiesite](./privacy_website.md) voor hoe die pagina met gegevens omgaat
 
 ### 3. Waarborging van gegevensbeveiliging
 
