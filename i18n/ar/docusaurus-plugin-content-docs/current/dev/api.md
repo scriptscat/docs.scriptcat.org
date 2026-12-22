@@ -22,7 +22,7 @@ console.log(GM_info.version);
 console.log(GM_info.scriptMetaStr);
 ```
 
-* `sandboxMode` حالياً له القيمة `raw` فقط. `runAt` غير مدعوم. `userAgentData` مدعوم، لكنه قد لا يطابق Tampermonkey تماماً.
+* قيمة `sandboxMode` هي `"dom"` للسكربتات التي تستخدم [`@inject-into content`](meta.md#inject-into)، و`"raw"` لبقية السكربتات (في الإصدار v1.5.2 وما قبله تكون دائماً `"raw"`). `runAt` غير مدعوم. `userAgentData` مدعوم، لكنه قد لا يطابق Tampermonkey تماماً.
 * `userLanguage` (v1.5+) هي لغة واجهة ScriptCat الحالية، مثل `"zh-CN"` و `"en-US"` و `"ja-JP"`، بحيث يمكن للسكرپت اختيار لغة العرض الخاصة به. تُحدَّد القيمة عند بدء تشغيل السكرپت؛ قد يحصل سكرپت `@early-start` على سلسلة فارغة عند قراءتها بشكل متزامن، لذا اقرأها بعد `CAT_scriptLoaded()`.
 
 ### GM_log \*

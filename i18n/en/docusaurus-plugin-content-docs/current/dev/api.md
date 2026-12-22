@@ -22,7 +22,7 @@ console.log(GM_info.version);
 console.log(GM_info.scriptMetaStr);
 ```
 
-* `sandboxMode` currently only has the value `raw`. `runAt` is not supported. `userAgentData` is supported, but may not exactly match Tampermonkey.
+* `sandboxMode` is `"dom"` for scripts using [`@inject-into content`](meta.md#inject-into) and `"raw"` for all others (always `"raw"` in v1.5.2 and earlier). `runAt` is not supported. `userAgentData` is supported, but may not exactly match Tampermonkey.
 * `userLanguage` (v1.5+) is ScriptCat's current interface language, e.g. `"zh-CN"`, `"en-US"`, `"ja-JP"`, so a script can choose its own display language. The value is fixed when the script starts; an `@early-start` script may see an empty string when reading it synchronously, so read it after `CAT_scriptLoaded()`.
 
 ### GM_log \*

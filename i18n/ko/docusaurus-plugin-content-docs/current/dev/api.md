@@ -22,7 +22,7 @@ console.log(GM_info.version);
 console.log(GM_info.scriptMetaStr);
 ```
 
-* `sandboxMode`는 현재 `raw` 값만 있습니다. `runAt`은 지원되지 않습니다. `userAgentData`는 지원되지만 Tampermonkey와 정확히 일치하지 않을 수 있습니다.
+* `sandboxMode`는 [`@inject-into content`](meta.md#inject-into)를 사용하는 스크립트에서는 `"dom"`, 그 외 스크립트에서는 `"raw"`입니다(v1.5.2 이하 버전에서는 항상 `"raw"`). `runAt`은 지원되지 않습니다. `userAgentData`는 지원되지만 Tampermonkey와 정확히 일치하지 않을 수 있습니다.
 * `userLanguage`(v1.5+)는 ScriptCat의 현재 인터페이스 언어입니다(예: `"zh-CN"`, `"en-US"`, `"ja-JP"`). 스크립트는 이를 기준으로 자체 표시 언어를 정할 수 있습니다. 값은 스크립트가 시작될 때 결정됩니다. `@early-start` 스크립트가 동기적으로 읽으면 빈 문자열일 수 있으므로 `CAT_scriptLoaded()` 이후에 읽으세요.
 
 ### GM_log \*

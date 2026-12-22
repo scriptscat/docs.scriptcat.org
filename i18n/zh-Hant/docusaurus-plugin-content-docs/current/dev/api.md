@@ -22,7 +22,7 @@ console.log(GM_info.version);
 console.log(GM_info.scriptMetaStr);
 ```
 
-* `sandboxMode` 目前僅有 `raw` 值。`runAt` 不受支援。
+* 使用 [`@inject-into content`](meta.md#inject-into) 的腳本，`sandboxMode` 為 `"dom"`，其他腳本為 `"raw"`（v1.5.2 及更早版本一律為 `"raw"`）。`runAt` 不受支援。
 * `userLanguage`（v1.5+）為腳本貓目前的介面語言，如 `"zh-CN"`、`"en-US"`、`"ja-JP"`，腳本可據此決定自身的顯示語言。該值在腳本啟動時確定；`@early-start` 腳本同步讀取時可能為空字串，請在 `CAT_scriptLoaded()` 之後讀取。
 
 ### GM_log \*

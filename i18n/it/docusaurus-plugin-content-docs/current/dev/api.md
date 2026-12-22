@@ -22,7 +22,7 @@ console.log(GM_info.version);
 console.log(GM_info.scriptMetaStr);
 ```
 
-* `sandboxMode` attualmente ha solo il valore `raw`. `runAt` non è supportato.
+* `sandboxMode` è `"dom"` per gli script che usano [`@inject-into content`](meta.md#inject-into) e `"raw"` per tutti gli altri (sempre `"raw"` nella v1.5.2 e precedenti). `runAt` non è supportato.
 * `userLanguage` (v1.5+) è la lingua corrente dell'interfaccia di ScriptCat, ad esempio `"zh-CN"`, `"en-US"`, `"ja-JP"`, così uno script può scegliere la propria lingua di visualizzazione. Il valore viene fissato all'avvio dello script; uno script `@early-start` può ottenere una stringa vuota leggendolo in modo sincrono, quindi lo legga dopo `CAT_scriptLoaded()`.
 
 ### GM_log \*
