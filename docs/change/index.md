@@ -1,5 +1,6 @@
 ---
 title: 更新日志
+hide_title: true
 ---
 
 import GithubStar from '@site/src/components/GithubStar';

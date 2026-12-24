@@ -2,6 +2,7 @@ import { createRequire } from "node:module";
 import { readFileSync, realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { changelogRemark } from "../remark.mjs";
 
 export const ROOT = new URL("../../..", import.meta.url).pathname;
 
@@ -30,3 +31,10 @@ export const text = (nodes) =>
     .flat()
     .map((n) => n.value ?? text(n.children))
     .join("");
+
+// 只运行更新日志插件本身，返回转换后的语法树
+export const compile = (markdown, path) => {
+  const tree = toTree(markdown);
+  changelogRemark.call(processor, { locale: "zh-Hans" })(tree, { path });
+  return tree;
+};

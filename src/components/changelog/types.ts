@@ -1,0 +1,34 @@
+export type Category =
+  | "feature" | "gmapi" | "editor" | "fix" | "perf" | "ui"
+  | "security" | "i18n" | "refactor" | "changed" | "removed" | "other";
+
+export interface SectionMeta {
+  key: string;
+  category: Category | null;
+  title: string | null;
+  count: number;
+}
+
+export interface ReleaseMeta {
+  version: string;
+  date: string | null;
+  dateLabel: string | null;
+  count: number;
+  summary: string;
+  authors: string[];
+  sections: SectionMeta[];
+}
+
+/** 由 plugins/changelog/remark.mjs 在构建时生成。 */
+export interface ChangelogMeta {
+  channel: "stable" | "beta";
+  /** 仅 Beta 页：最新正式版比最新 Beta 更新时，它的版本号。 */
+  stable: string | null;
+  releases: ReleaseMeta[];
+}
+
+export interface Ref {
+  kind: "issue" | "pull" | "commit";
+  label: string;
+  url: string;
+}

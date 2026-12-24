@@ -1,5 +1,6 @@
 ---
 title: Beta Changelog
+hide_title: true
 ---
 
 import GithubStar from '@site/src/components/GithubStar';

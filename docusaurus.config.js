@@ -2,6 +2,7 @@
 // Note: type annotations allow type checking and IDEs autocompletion
 
 import { themes as prismThemes } from "prism-react-renderer";
+import changelogPlugin, { changelogRemark } from "./plugins/changelog/index.mjs";
 
 // The locale list lives in check-config.json so that this file and the check
 // scripts all read the same source. Adding a locale still means adding a localeConfigs
@@ -102,6 +103,7 @@ const config = {
 
   plugins: [
     ["@gracefullight/docusaurus-plugin-tailwind", {}],
+    changelogPlugin,
     [
       "@docusaurus/plugin-client-redirects",
       /** @type {import('@docusaurus/plugin-client-redirects').Options} */
@@ -251,6 +253,9 @@ const config = {
           // which paths may rely on this fallback.
           path: docsPath,
           sidebarPath: require.resolve("./sidebars.js"),
+          // Lays docs/change/{index,beta-changelog}.md out as src/components/changelog.
+          // "before default" so that Docusaurus still resolves the images and links inside.
+          beforeDefaultRemarkPlugins: [[changelogRemark, { locale: currentLocale }]],
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl: "https://github.com/scriptscat/docs.scriptcat.org/edit/main",
