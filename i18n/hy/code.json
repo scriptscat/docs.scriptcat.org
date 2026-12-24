@@ -87,6 +87,190 @@
     "message": "Այս թարմացումները օգտակար էին։ Աջակցեք մեր աշխատանքին՝ GitHub-ում մեզ աստղ տալով",
     "description": "GitHub star bar subtitle on changelog page"
   },
+  "changelog.title": {
+    "message": "Փոփոխությունների պատմություն",
+    "description": "Changelog page title"
+  },
+  "changelog.channel.label": {
+    "message": "Թողարկման ալիք",
+    "description": "Accessible name of the Stable / Beta switch"
+  },
+  "changelog.channel.stable": {
+    "message": "Կայուն",
+    "description": "Stable channel; the other option is Beta"
+  },
+  "changelog.beta.note": {
+    "message": "Beta տարբերակն առաջինն է ստանում նոր գործառույթները և նախատեսված է հիմնականում փորձարկման համար։",
+    "description": "Note at the top of the Beta changelog"
+  },
+  "changelog.beta.noteStable": {
+    "message": "Beta տարբերակն առաջինն է ստանում նոր գործառույթները և նախատեսված է հիմնականում փորձարկման համար։ Այս պահին {link} ավելի նոր է, քան վերջին Beta-ն։",
+    "description": "Same note when the newest stable release is newer than the newest Beta; {link} is changelog.beta.stableLink"
+  },
+  "changelog.beta.stableLink": {
+    "message": "կայուն տարբերակ {version}",
+    "description": "Link text inside changelog.beta.noteStable"
+  },
+  "changelog.latest": {
+    "message": "Վերջին",
+    "description": "Badge next to the newest version"
+  },
+  "changelog.count": {
+    "message": "{count} փոփոխություն",
+    "description": "Number of changes in a version. Plural forms separated by |"
+  },
+  "changelog.contributors": {
+    "message": "Մասնակիցներ",
+    "description": "Accessible name of the contributor avatars"
+  },
+  "changelog.newer.label": {
+    "message": "Ավելի նոր տարբերակ {version}",
+    "description": "Accessible name of the button that goes to a newer version"
+  },
+  "changelog.older.label": {
+    "message": "Ավելի հին տարբերակ {version}",
+    "description": "Accessible name of the button that goes to an older version"
+  },
+  "changelog.newer": {
+    "message": "Ավելի նոր տարբերակ",
+    "description": "Card linking to the newer version"
+  },
+  "changelog.older": {
+    "message": "Ավելի հին տարբերակ",
+    "description": "Card linking to the older version"
+  },
+  "changelog.select": {
+    "message": "Ընտրել տարբերակը",
+    "description": "Accessible name of the version dropdown"
+  },
+  "changelog.earlier": {
+    "message": "Ավելի վաղ",
+    "description": "Group for old versions without a date, listed after the years"
+  },
+  "changelog.neighbours": {
+    "message": "Հարևան տարբերակներ",
+    "description": "Accessible name of the newer / older version cards"
+  },
+  "changelog.nav": {
+    "message": "Տարբերակների ցանկ",
+    "description": "Accessible name of the version list in the sidebar"
+  },
+  "changelog.nav.count": {
+    "message": "{count} տարբերակ",
+    "description": "Number of versions in a year. Plural forms separated by |"
+  },
+  "changelog.toc": {
+    "message": "Այս տարբերակում",
+    "description": "Accessible name of the contents of the current version"
+  },
+  "changelog.toc.title": {
+    "message": "{version}-ի բովանդակությունը",
+    "description": "Title of the contents list; {version} is a version number"
+  },
+  "changelog.expand": {
+    "message": "Ցույց տալ ևս {count}-ը",
+    "description": "Button that shows the remaining changes. Plural forms separated by |"
+  },
+  "changelog.collapse": {
+    "message": "Ծալել",
+    "description": "Button that folds the changes again"
+  },
+  "changelog.expandAll": {
+    "message": "Բացել բոլորը",
+    "description": "Button that expands every folded list"
+  },
+  "changelog.collapseAll": {
+    "message": "Ծալել բոլորը",
+    "description": "Button that folds every list again"
+  },
+  "changelog.ref.issue": {
+    "message": "Issue #{id}",
+    "description": "Tooltip of a GitHub issue link"
+  },
+  "changelog.ref.pull": {
+    "message": "Pull request #{id}",
+    "description": "Tooltip of a GitHub pull request link"
+  },
+  "changelog.ref.commit": {
+    "message": "Commit {id}",
+    "description": "Tooltip of a commit link; {id} is a short hash"
+  },
+  "changelog.refs.more": {
+    "message": "Ցույց տալ ևս {count} հղում",
+    "description": "Button that shows the remaining links"
+  },
+  "changelog.highlights": {
+    "message": "Գլխավորը",
+    "description": "Title of the feature highlights section"
+  },
+  "changelog.shot.open": {
+    "message": "Դիտել ամբողջ չափով",
+    "description": "Accessible name of a screenshot thumbnail, followed by its alt text"
+  },
+  "changelog.shot.dialog": {
+    "message": "Ամբողջ չափի պատկեր",
+    "description": "Accessible name of the full-size screenshot dialog"
+  },
+  "changelog.shot.close": {
+    "message": "Փակել",
+    "description": "Close the full-size screenshot"
+  },
+  "changelog.shot.previous": {
+    "message": "Նախորդ պատկերը",
+    "description": "Previous screenshot"
+  },
+  "changelog.shot.next": {
+    "message": "Հաջորդ պատկերը",
+    "description": "Next screenshot"
+  },
+  "changelog.category.feature": {
+    "message": "Նոր գործառույթներ",
+    "description": "Changelog section"
+  },
+  "changelog.category.gmapi": {
+    "message": "GM API",
+    "description": "Changelog section: GM_* userscript APIs"
+  },
+  "changelog.category.editor": {
+    "message": "Խմբագրիչ",
+    "description": "Changelog section: script editor"
+  },
+  "changelog.category.fix": {
+    "message": "Ուղղումներ",
+    "description": "Changelog section: bug fixes"
+  },
+  "changelog.category.perf": {
+    "message": "Արտադրողականություն",
+    "description": "Changelog section"
+  },
+  "changelog.category.ui": {
+    "message": "Ինտերֆեյս",
+    "description": "Changelog section: user interface"
+  },
+  "changelog.category.security": {
+    "message": "Անվտանգություն",
+    "description": "Changelog section"
+  },
+  "changelog.category.i18n": {
+    "message": "Տեղայնացում",
+    "description": "Changelog section"
+  },
+  "changelog.category.refactor": {
+    "message": "Վերակառուցում և համատեղելիություն",
+    "description": "Changelog section"
+  },
+  "changelog.category.changed": {
+    "message": "Փոփոխություններ",
+    "description": "Changelog section"
+  },
+  "changelog.category.removed": {
+    "message": "Հեռացված",
+    "description": "Changelog section"
+  },
+  "changelog.category.other": {
+    "message": "Այլ",
+    "description": "Changelog section"
+  },
   "githubStar.changelog.title": {
     "message": "ScriptCat-ը գնալով ավելի լավն է դառնում 🚀",
     "description": "GitHub star bar title on changelog page"
@@ -945,4 +1129,4 @@
     "message": "Խառնել",
     "description": "Button that loads another random batch"
   }
-}
+}

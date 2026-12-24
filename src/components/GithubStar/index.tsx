@@ -141,7 +141,14 @@ export default function GithubStar({
 
   const { title, subtitle } = barCopy(scene);
   return (
-    <div className={clsx(styles.bar, scene === "beta-changelog" && styles.barChangelog, className)}>
+    <div
+      className={clsx(
+        styles.bar,
+        scene === "beta-changelog" && styles.barChangelog,
+        (scene === "changelog" || scene === "beta-changelog") && styles.barCompact,
+        className
+      )}
+    >
       <div className={styles.barLogo}>
         <img src={logoUrl} alt="ScriptCat" />
       </div>

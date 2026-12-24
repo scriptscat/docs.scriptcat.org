@@ -87,6 +87,190 @@
     "message": "Bu güncellemeler işinize yaradı mı? Çalışmalarımızı desteklemek için GitHub'da bize yıldız verin",
     "description": "GitHub star bar subtitle on changelog page"
   },
+  "changelog.title": {
+    "message": "Değişiklik Günlüğü",
+    "description": "Changelog page title"
+  },
+  "changelog.channel.label": {
+    "message": "Sürüm kanalı",
+    "description": "Accessible name of the Stable / Beta switch"
+  },
+  "changelog.channel.stable": {
+    "message": "Kararlı",
+    "description": "Stable channel; the other option is Beta"
+  },
+  "changelog.beta.note": {
+    "message": "Beta sürümü yeni özellikleri önce alır ve öncelikle test içindir.",
+    "description": "Note at the top of the Beta changelog"
+  },
+  "changelog.beta.noteStable": {
+    "message": "Beta sürümü yeni özellikleri önce alır ve öncelikle test içindir. Şu anda {link}, en son Beta'dan daha yeni.",
+    "description": "Same note when the newest stable release is newer than the newest Beta; {link} is changelog.beta.stableLink"
+  },
+  "changelog.beta.stableLink": {
+    "message": "kararlı sürüm {version}",
+    "description": "Link text inside changelog.beta.noteStable"
+  },
+  "changelog.latest": {
+    "message": "En yeni",
+    "description": "Badge next to the newest version"
+  },
+  "changelog.count": {
+    "message": "{count} değişiklik",
+    "description": "Number of changes in a version. Plural forms separated by |"
+  },
+  "changelog.contributors": {
+    "message": "Katkıda bulunanlar",
+    "description": "Accessible name of the contributor avatars"
+  },
+  "changelog.newer.label": {
+    "message": "Daha yeni sürüm {version}",
+    "description": "Accessible name of the button that goes to a newer version"
+  },
+  "changelog.older.label": {
+    "message": "Daha eski sürüm {version}",
+    "description": "Accessible name of the button that goes to an older version"
+  },
+  "changelog.newer": {
+    "message": "Daha yeni sürüm",
+    "description": "Card linking to the newer version"
+  },
+  "changelog.older": {
+    "message": "Daha eski sürüm",
+    "description": "Card linking to the older version"
+  },
+  "changelog.select": {
+    "message": "Sürüm seçin",
+    "description": "Accessible name of the version dropdown"
+  },
+  "changelog.earlier": {
+    "message": "Daha eski",
+    "description": "Group for old versions without a date, listed after the years"
+  },
+  "changelog.neighbours": {
+    "message": "Komşu sürümler",
+    "description": "Accessible name of the newer / older version cards"
+  },
+  "changelog.nav": {
+    "message": "Sürüm listesi",
+    "description": "Accessible name of the version list in the sidebar"
+  },
+  "changelog.nav.count": {
+    "message": "{count} sürüm",
+    "description": "Number of versions in a year. Plural forms separated by |"
+  },
+  "changelog.toc": {
+    "message": "Bu sürümde",
+    "description": "Accessible name of the contents of the current version"
+  },
+  "changelog.toc.title": {
+    "message": "{version} içeriği",
+    "description": "Title of the contents list; {version} is a version number"
+  },
+  "changelog.expand": {
+    "message": "{count} öğe daha göster",
+    "description": "Button that shows the remaining changes. Plural forms separated by |"
+  },
+  "changelog.collapse": {
+    "message": "Daha az göster",
+    "description": "Button that folds the changes again"
+  },
+  "changelog.expandAll": {
+    "message": "Tümünü genişlet",
+    "description": "Button that expands every folded list"
+  },
+  "changelog.collapseAll": {
+    "message": "Tümünü daralt",
+    "description": "Button that folds every list again"
+  },
+  "changelog.ref.issue": {
+    "message": "Sorun #{id}",
+    "description": "Tooltip of a GitHub issue link"
+  },
+  "changelog.ref.pull": {
+    "message": "Çekme isteği #{id}",
+    "description": "Tooltip of a GitHub pull request link"
+  },
+  "changelog.ref.commit": {
+    "message": "Commit {id}",
+    "description": "Tooltip of a commit link; {id} is a short hash"
+  },
+  "changelog.refs.more": {
+    "message": "{count} bağlantı daha göster",
+    "description": "Button that shows the remaining links"
+  },
+  "changelog.highlights": {
+    "message": "Öne çıkanlar",
+    "description": "Title of the feature highlights section"
+  },
+  "changelog.shot.open": {
+    "message": "Tam boyutta görüntüle",
+    "description": "Accessible name of a screenshot thumbnail, followed by its alt text"
+  },
+  "changelog.shot.dialog": {
+    "message": "Tam boyutlu görsel",
+    "description": "Accessible name of the full-size screenshot dialog"
+  },
+  "changelog.shot.close": {
+    "message": "Kapat",
+    "description": "Close the full-size screenshot"
+  },
+  "changelog.shot.previous": {
+    "message": "Önceki görsel",
+    "description": "Previous screenshot"
+  },
+  "changelog.shot.next": {
+    "message": "Sonraki görsel",
+    "description": "Next screenshot"
+  },
+  "changelog.category.feature": {
+    "message": "Yeni özellikler",
+    "description": "Changelog section"
+  },
+  "changelog.category.gmapi": {
+    "message": "GM API",
+    "description": "Changelog section: GM_* userscript APIs"
+  },
+  "changelog.category.editor": {
+    "message": "Düzenleyici",
+    "description": "Changelog section: script editor"
+  },
+  "changelog.category.fix": {
+    "message": "Düzeltmeler",
+    "description": "Changelog section: bug fixes"
+  },
+  "changelog.category.perf": {
+    "message": "Performans",
+    "description": "Changelog section"
+  },
+  "changelog.category.ui": {
+    "message": "Arayüz",
+    "description": "Changelog section: user interface"
+  },
+  "changelog.category.security": {
+    "message": "Güvenlik",
+    "description": "Changelog section"
+  },
+  "changelog.category.i18n": {
+    "message": "Yerelleştirme",
+    "description": "Changelog section"
+  },
+  "changelog.category.refactor": {
+    "message": "Yeniden düzenleme ve uyumluluk",
+    "description": "Changelog section"
+  },
+  "changelog.category.changed": {
+    "message": "Değişiklikler",
+    "description": "Changelog section"
+  },
+  "changelog.category.removed": {
+    "message": "Kaldırılanlar",
+    "description": "Changelog section"
+  },
+  "changelog.category.other": {
+    "message": "Diğer",
+    "description": "Changelog section"
+  },
   "githubStar.changelog.title": {
     "message": "ScriptCat her geçen gün daha iyiye gidiyor 🚀",
     "description": "GitHub star bar title on changelog page"
@@ -945,4 +1129,4 @@
     "message": "Karıştır",
     "description": "Button that loads another random batch"
   }
-}
+}

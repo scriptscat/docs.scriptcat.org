@@ -19,10 +19,15 @@ import lucideBan from "@iconify-icons/lucide/ban";
 import lucideBookOpen from "@iconify-icons/lucide/book-open";
 import lucideBot from "@iconify-icons/lucide/bot";
 import lucideBoxes from "@iconify-icons/lucide/boxes";
+import lucideBraces from "@iconify-icons/lucide/braces";
 import lucideBug from "@iconify-icons/lucide/bug";
 import lucideCalendarCheck from "@iconify-icons/lucide/calendar-check";
+import lucideCalendarDays from "@iconify-icons/lucide/calendar-days";
 import lucideCheck from "@iconify-icons/lucide/check";
 import lucideChevronDown from "@iconify-icons/lucide/chevron-down";
+import lucideChevronLeft from "@iconify-icons/lucide/chevron-left";
+import lucideChevronRight from "@iconify-icons/lucide/chevron-right";
+import lucideChevronsUpDown from "@iconify-icons/lucide/chevrons-up-down";
 import lucideCircleAlert from "@iconify-icons/lucide/circle-alert";
 import lucideCircleCheck from "@iconify-icons/lucide/circle-check";
 import lucideCircleCheckBig from "@iconify-icons/lucide/circle-check-big";
@@ -33,15 +38,18 @@ import lucideCode from "@iconify-icons/lucide/code";
 import lucideCompass from "@iconify-icons/lucide/compass";
 import lucideCpu from "@iconify-icons/lucide/cpu";
 import lucideDownload from "@iconify-icons/lucide/download";
+import lucideEllipsis from "@iconify-icons/lucide/ellipsis";
 import lucideEye from "@iconify-icons/lucide/eye";
 import lucideFileCode from "@iconify-icons/lucide/file-code";
 import lucideFlame from "@iconify-icons/lucide/flame";
+import lucideFlaskConical from "@iconify-icons/lucide/flask-conical";
 import lucideGauge from "@iconify-icons/lucide/gauge";
 import lucideGithub from "@iconify-icons/lucide/github";
 import lucideGlobe from "@iconify-icons/lucide/globe";
 import lucideHeart from "@iconify-icons/lucide/heart";
 import lucideHeartHandshake from "@iconify-icons/lucide/heart-handshake";
 import lucideHouse from "@iconify-icons/lucide/house";
+import lucideImages from "@iconify-icons/lucide/images";
 import lucideInfo from "@iconify-icons/lucide/info";
 import lucideKeyRound from "@iconify-icons/lucide/key-round";
 import lucideLanguages from "@iconify-icons/lucide/languages";
@@ -54,12 +62,15 @@ import lucideMonitor from "@iconify-icons/lucide/monitor";
 import lucideMoon from "@iconify-icons/lucide/moon";
 import lucideMousePointerClick from "@iconify-icons/lucide/mouse-pointer-click";
 import lucidePackage from "@iconify-icons/lucide/package";
+import lucidePackageCheck from "@iconify-icons/lucide/package-check";
+import lucidePalette from "@iconify-icons/lucide/palette";
 import lucidePictureInPicture2 from "@iconify-icons/lucide/picture-in-picture-2";
 import lucidePlay from "@iconify-icons/lucide/play";
 import lucidePlug from "@iconify-icons/lucide/plug";
 import lucidePlugZap from "@iconify-icons/lucide/plug-zap";
 import lucidePlus from "@iconify-icons/lucide/plus";
 import lucidePuzzle from "@iconify-icons/lucide/puzzle";
+import lucideRecycle from "@iconify-icons/lucide/recycle";
 import lucideRefreshCw from "@iconify-icons/lucide/refresh-cw";
 import lucideReplace from "@iconify-icons/lucide/replace";
 import lucideRocket from "@iconify-icons/lucide/rocket";
@@ -70,13 +81,16 @@ import lucideShoppingCart from "@iconify-icons/lucide/shopping-cart";
 import lucideSkipForward from "@iconify-icons/lucide/skip-forward";
 import lucideSmartphone from "@iconify-icons/lucide/smartphone";
 import lucideSmile from "@iconify-icons/lucide/smile";
+import lucideSparkle from "@iconify-icons/lucide/sparkle";
 import lucideSparkles from "@iconify-icons/lucide/sparkles";
+import lucideSquarePen from "@iconify-icons/lucide/square-pen";
 import lucideSquareTerminal from "@iconify-icons/lucide/square-terminal";
 import lucideStar from "@iconify-icons/lucide/star";
 import lucideStore from "@iconify-icons/lucide/store";
 import lucideSun from "@iconify-icons/lucide/sun";
 import lucideTag from "@iconify-icons/lucide/tag";
 import lucideTerminal from "@iconify-icons/lucide/terminal";
+import lucideTrash2 from "@iconify-icons/lucide/trash-2";
 import lucideUsers from "@iconify-icons/lucide/users";
 import lucideWandSparkles from "@iconify-icons/lucide/wand-sparkles";
 import lucideWrench from "@iconify-icons/lucide/wrench";
@@ -97,10 +111,15 @@ const REGISTRY: Array<[string, IconifyIcon]> = [
   ["lucide:book-open", lucideBookOpen],
   ["lucide:bot", lucideBot],
   ["lucide:boxes", lucideBoxes],
+  ["lucide:braces", lucideBraces],
   ["lucide:bug", lucideBug],
   ["lucide:calendar-check", lucideCalendarCheck],
+  ["lucide:calendar-days", lucideCalendarDays],
   ["lucide:check", lucideCheck],
   ["lucide:chevron-down", lucideChevronDown],
+  ["lucide:chevron-left", lucideChevronLeft],
+  ["lucide:chevron-right", lucideChevronRight],
+  ["lucide:chevrons-up-down", lucideChevronsUpDown],
   ["lucide:circle-alert", lucideCircleAlert],
   ["lucide:circle-check", lucideCircleCheck],
   ["lucide:circle-check-big", lucideCircleCheckBig],
@@ -111,15 +130,18 @@ const REGISTRY: Array<[string, IconifyIcon]> = [
   ["lucide:compass", lucideCompass],
   ["lucide:cpu", lucideCpu],
   ["lucide:download", lucideDownload],
+  ["lucide:ellipsis", lucideEllipsis],
   ["lucide:eye", lucideEye],
   ["lucide:file-code", lucideFileCode],
   ["lucide:flame", lucideFlame],
+  ["lucide:flask-conical", lucideFlaskConical],
   ["lucide:gauge", lucideGauge],
   ["lucide:github", lucideGithub],
   ["lucide:globe", lucideGlobe],
   ["lucide:heart", lucideHeart],
   ["lucide:heart-handshake", lucideHeartHandshake],
   ["lucide:house", lucideHouse],
+  ["lucide:images", lucideImages],
   ["lucide:info", lucideInfo],
   ["lucide:key-round", lucideKeyRound],
   ["lucide:languages", lucideLanguages],
@@ -132,12 +154,15 @@ const REGISTRY: Array<[string, IconifyIcon]> = [
   ["lucide:moon", lucideMoon],
   ["lucide:mouse-pointer-click", lucideMousePointerClick],
   ["lucide:package", lucidePackage],
+  ["lucide:package-check", lucidePackageCheck],
+  ["lucide:palette", lucidePalette],
   ["lucide:picture-in-picture-2", lucidePictureInPicture2],
   ["lucide:play", lucidePlay],
   ["lucide:plug", lucidePlug],
   ["lucide:plug-zap", lucidePlugZap],
   ["lucide:plus", lucidePlus],
   ["lucide:puzzle", lucidePuzzle],
+  ["lucide:recycle", lucideRecycle],
   ["lucide:refresh-cw", lucideRefreshCw],
   ["lucide:replace", lucideReplace],
   ["lucide:rocket", lucideRocket],
@@ -148,13 +173,16 @@ const REGISTRY: Array<[string, IconifyIcon]> = [
   ["lucide:skip-forward", lucideSkipForward],
   ["lucide:smartphone", lucideSmartphone],
   ["lucide:smile", lucideSmile],
+  ["lucide:sparkle", lucideSparkle],
   ["lucide:sparkles", lucideSparkles],
+  ["lucide:square-pen", lucideSquarePen],
   ["lucide:square-terminal", lucideSquareTerminal],
   ["lucide:star", lucideStar],
   ["lucide:store", lucideStore],
   ["lucide:sun", lucideSun],
   ["lucide:tag", lucideTag],
   ["lucide:terminal", lucideTerminal],
+  ["lucide:trash-2", lucideTrash2],
   ["lucide:users", lucideUsers],
   ["lucide:wand-sparkles", lucideWandSparkles],
   ["lucide:wrench", lucideWrench],

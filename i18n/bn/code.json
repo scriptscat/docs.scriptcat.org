@@ -87,6 +87,190 @@
     "message": "এই আপডেটগুলো কি কাজে লেগেছে? আমাদের কাজকে সমর্থন করতে GitHub-এ স্টার দিন",
     "description": "GitHub star bar subtitle on changelog page"
   },
+  "changelog.title": {
+    "message": "পরিবর্তনের ইতিহাস",
+    "description": "Changelog page title"
+  },
+  "changelog.channel.label": {
+    "message": "রিলিজ চ্যানেল",
+    "description": "Accessible name of the Stable / Beta switch"
+  },
+  "changelog.channel.stable": {
+    "message": "স্থিতিশীল",
+    "description": "Stable channel; the other option is Beta"
+  },
+  "changelog.beta.note": {
+    "message": "Beta সংস্করণে নতুন ফিচার আগে আসে এবং এটি মূলত পরীক্ষার জন্য।",
+    "description": "Note at the top of the Beta changelog"
+  },
+  "changelog.beta.noteStable": {
+    "message": "Beta সংস্করণে নতুন ফিচার আগে আসে এবং এটি মূলত পরীক্ষার জন্য। এই মুহূর্তে {link} সর্বশেষ Beta-র চেয়ে নতুন।",
+    "description": "Same note when the newest stable release is newer than the newest Beta; {link} is changelog.beta.stableLink"
+  },
+  "changelog.beta.stableLink": {
+    "message": "স্থিতিশীল সংস্করণ {version}",
+    "description": "Link text inside changelog.beta.noteStable"
+  },
+  "changelog.latest": {
+    "message": "সর্বশেষ",
+    "description": "Badge next to the newest version"
+  },
+  "changelog.count": {
+    "message": "{count}টি পরিবর্তন",
+    "description": "Number of changes in a version. Plural forms separated by |"
+  },
+  "changelog.contributors": {
+    "message": "অবদানকারী",
+    "description": "Accessible name of the contributor avatars"
+  },
+  "changelog.newer.label": {
+    "message": "নতুনতর সংস্করণ {version}",
+    "description": "Accessible name of the button that goes to a newer version"
+  },
+  "changelog.older.label": {
+    "message": "পুরোনো সংস্করণ {version}",
+    "description": "Accessible name of the button that goes to an older version"
+  },
+  "changelog.newer": {
+    "message": "নতুনতর সংস্করণ",
+    "description": "Card linking to the newer version"
+  },
+  "changelog.older": {
+    "message": "পুরোনো সংস্করণ",
+    "description": "Card linking to the older version"
+  },
+  "changelog.select": {
+    "message": "সংস্করণ বেছে নিন",
+    "description": "Accessible name of the version dropdown"
+  },
+  "changelog.earlier": {
+    "message": "আরও আগের",
+    "description": "Group for old versions without a date, listed after the years"
+  },
+  "changelog.neighbours": {
+    "message": "পাশের সংস্করণ",
+    "description": "Accessible name of the newer / older version cards"
+  },
+  "changelog.nav": {
+    "message": "সংস্করণের তালিকা",
+    "description": "Accessible name of the version list in the sidebar"
+  },
+  "changelog.nav.count": {
+    "message": "{count}টি সংস্করণ",
+    "description": "Number of versions in a year. Plural forms separated by |"
+  },
+  "changelog.toc": {
+    "message": "এই সংস্করণে",
+    "description": "Accessible name of the contents of the current version"
+  },
+  "changelog.toc.title": {
+    "message": "{version}-এর বিষয়বস্তু",
+    "description": "Title of the contents list; {version} is a version number"
+  },
+  "changelog.expand": {
+    "message": "আরও {count}টি দেখান",
+    "description": "Button that shows the remaining changes. Plural forms separated by |"
+  },
+  "changelog.collapse": {
+    "message": "কম দেখান",
+    "description": "Button that folds the changes again"
+  },
+  "changelog.expandAll": {
+    "message": "সব প্রসারিত করুন",
+    "description": "Button that expands every folded list"
+  },
+  "changelog.collapseAll": {
+    "message": "সব সংকুচিত করুন",
+    "description": "Button that folds every list again"
+  },
+  "changelog.ref.issue": {
+    "message": "ইস্যু #{id}",
+    "description": "Tooltip of a GitHub issue link"
+  },
+  "changelog.ref.pull": {
+    "message": "পুল রিকোয়েস্ট #{id}",
+    "description": "Tooltip of a GitHub pull request link"
+  },
+  "changelog.ref.commit": {
+    "message": "কমিট {id}",
+    "description": "Tooltip of a commit link; {id} is a short hash"
+  },
+  "changelog.refs.more": {
+    "message": "আরও {count}টি লিঙ্ক দেখান",
+    "description": "Button that shows the remaining links"
+  },
+  "changelog.highlights": {
+    "message": "বিশেষ আকর্ষণ",
+    "description": "Title of the feature highlights section"
+  },
+  "changelog.shot.open": {
+    "message": "বড় করে দেখুন",
+    "description": "Accessible name of a screenshot thumbnail, followed by its alt text"
+  },
+  "changelog.shot.dialog": {
+    "message": "পূর্ণ আকারের ছবি",
+    "description": "Accessible name of the full-size screenshot dialog"
+  },
+  "changelog.shot.close": {
+    "message": "বন্ধ করুন",
+    "description": "Close the full-size screenshot"
+  },
+  "changelog.shot.previous": {
+    "message": "আগের ছবি",
+    "description": "Previous screenshot"
+  },
+  "changelog.shot.next": {
+    "message": "পরের ছবি",
+    "description": "Next screenshot"
+  },
+  "changelog.category.feature": {
+    "message": "নতুন ফিচার",
+    "description": "Changelog section"
+  },
+  "changelog.category.gmapi": {
+    "message": "GM API",
+    "description": "Changelog section: GM_* userscript APIs"
+  },
+  "changelog.category.editor": {
+    "message": "সম্পাদক",
+    "description": "Changelog section: script editor"
+  },
+  "changelog.category.fix": {
+    "message": "সংশোধন",
+    "description": "Changelog section: bug fixes"
+  },
+  "changelog.category.perf": {
+    "message": "কর্মক্ষমতা",
+    "description": "Changelog section"
+  },
+  "changelog.category.ui": {
+    "message": "ইন্টারফেস",
+    "description": "Changelog section: user interface"
+  },
+  "changelog.category.security": {
+    "message": "নিরাপত্তা",
+    "description": "Changelog section"
+  },
+  "changelog.category.i18n": {
+    "message": "স্থানীয়করণ",
+    "description": "Changelog section"
+  },
+  "changelog.category.refactor": {
+    "message": "রিফ্যাক্টরিং ও সামঞ্জস্য",
+    "description": "Changelog section"
+  },
+  "changelog.category.changed": {
+    "message": "পরিবর্তন",
+    "description": "Changelog section"
+  },
+  "changelog.category.removed": {
+    "message": "অপসারিত",
+    "description": "Changelog section"
+  },
+  "changelog.category.other": {
+    "message": "অন্যান্য",
+    "description": "Changelog section"
+  },
   "githubStar.changelog.title": {
     "message": "ScriptCat দিন দিন আরও ভালো হচ্ছে 🚀",
     "description": "GitHub star bar title on changelog page"
@@ -945,4 +1129,4 @@
     "message": "বদলান",
     "description": "Button that loads another random batch"
   }
-}
+}

@@ -1,0 +1,197 @@
+/* 左侧版本列表、右侧目录、窄屏的小节导航 */
+.nav,
+.toc,
+.tabs {
+  --cl-soft: var(--ifm-color-content-secondary);
+  --cl-accent: var(--ifm-color-primary-dark);
+}
+[data-theme="dark"] :is(.nav, .toc, .tabs) {
+  --cl-soft: #a3abb5;
+  --cl-accent: var(--ifm-color-primary);
+}
+.nav :is(a, summary):focus-visible,
+.toc :is(a, button):focus-visible,
+.tabs a:focus-visible {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: -2px;
+}
+
+.nav {
+  padding: 0.25rem 0;
+  font-size: 0.9rem;
+}
+.nav details {
+  margin-bottom: 0.25rem;
+}
+.nav summary {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+.nav summary::-webkit-details-marker {
+  display: none;
+}
+.nav :is(summary span, time) {
+  color: var(--cl-soft);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+.nav a {
+  display: grid;
+  grid-template-columns: 6.2rem 1fr auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.36rem 0.6rem;
+  border-radius: 6px;
+  color: var(--ifm-font-color-base);
+}
+.nav a b {
+  font-weight: 400;
+  white-space: nowrap;
+}
+.nav a i {
+  width: var(--cl-size);
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ifm-color-emphasis-400);
+}
+.nav :is(a, summary):hover {
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+.nav .current {
+  background: var(--ifm-color-emphasis-200);
+}
+.nav .current time {
+  color: inherit;
+}
+.nav .current b {
+  font-weight: 650;
+}
+.nav .current i {
+  background: var(--cl-accent);
+}
+
+.toc {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-left: 1rem;
+  border-left: 1px solid var(--ifm-toc-border-color);
+  font-size: 0.875rem;
+}
+.toc p {
+  margin: 0.25rem 0 0.5rem;
+  padding: 0 0.5rem;
+  font-weight: 600;
+}
+.toc a {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.34rem 0.5rem;
+  border-radius: 6px;
+  color: var(--cl-soft);
+}
+.toc a span {
+  flex: 1;
+}
+.toc :is(a, button) svg {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+}
+.toc a svg,
+.tabs a svg {
+  color: var(--cl-category);
+}
+.toc small,
+.tabs small {
+  font-variant-numeric: tabular-nums;
+}
+.toc a:hover {
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+.toc .current {
+  background: var(--ifm-color-emphasis-200);
+  color: var(--ifm-font-color-base);
+  font-weight: 600;
+}
+.toc button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--cl-accent);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+.toc button:hover {
+  background: var(--ifm-color-emphasis-100);
+}
+
+.tabs {
+  display: none;
+}
+@media (max-width: 996px) {
+  .tabs {
+    position: sticky;
+    top: var(--ifm-navbar-height);
+    z-index: 5;
+    display: flex;
+    gap: 1.35rem;
+    overflow-x: auto;
+    margin: 1.5rem calc(var(--ifm-spacing-horizontal) * -1) 0;
+    padding: 0 var(--ifm-spacing-horizontal);
+    border-bottom: 1px solid var(--ifm-toc-border-color);
+    background: #fff;
+    scrollbar-width: none;
+  }
+  [data-theme="dark"] .tabs {
+    background: var(--ifm-background-color);
+  }
+  .tabsMore {
+    mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
+  }
+  /* RTLCSS 不处理 mask */
+  :global([dir="rtl"]) .tabsMore {
+    mask-image: linear-gradient(-90deg, #000 calc(100% - 3rem), transparent);
+  }
+  .tabs a {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: -1px;
+    padding: 0.7rem 0 0.6rem;
+    border-bottom: 2px solid transparent;
+    color: var(--cl-soft);
+    font-size: 0.9rem;
+  }
+  .tabs a:hover {
+    color: var(--ifm-font-color-base);
+    text-decoration: none;
+  }
+  .tabs .current {
+    border-color: var(--cl-accent);
+    color: var(--cl-accent);
+    font-weight: 600;
+  }
+  .tabs small {
+    font-size: 0.75rem;
+  }
+}

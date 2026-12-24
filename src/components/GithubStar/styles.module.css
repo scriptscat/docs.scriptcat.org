@@ -78,13 +78,14 @@
   background-color: #c43d3d;
   box-shadow: 0 6px 16px rgba(216, 74, 74, 0.38);
 }
-[data-theme="dark"] .barChangelog {
-  background: rgba(216, 74, 74, 0.14);
-  border-color: rgba(240, 122, 122, 0.36);
-}
 [data-theme="dark"] .bar {
   background: rgba(69, 148, 213, 0.12);
   border-color: rgba(104, 168, 221, 0.3);
+}
+/* 与上一条优先级相同，必须写在它后面，否则 Beta 页在暗色下会变回蓝色 */
+[data-theme="dark"] .barChangelog {
+  background: rgba(216, 74, 74, 0.14);
+  border-color: rgba(240, 122, 122, 0.36);
 }
 .barLogo {
   flex: 0 0 auto;
@@ -96,6 +97,11 @@
   align-items: center;
   justify-content: center;
   box-shadow: 0 2px 6px rgba(69, 148, 213, 0.2);
+}
+/* 更新日志页的版本信息要尽早出现，这里的长条压薄一些 */
+.barCompact {
+  margin: 0.75rem 0 0;
+  padding: 6px 8px 6px 12px;
 }
 [data-theme="dark"] .barLogo {
   background-color: rgba(255, 255, 255, 0.1);
@@ -130,5 +136,27 @@
   }
   .starBtnBar {
     margin-left: 42px;
+  }
+}
+
+@media (max-width: 560px) {
+  .barCompact {
+    flex-wrap: nowrap;
+  }
+  .barCompact .barText {
+    flex-basis: auto;
+  }
+  .barCompact :is(.barLogo, .barSubtitle) {
+    display: none;
+  }
+  .barCompact .starBtnBar {
+    width: auto;
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starBtn {
+    transition: none;
   }
 }

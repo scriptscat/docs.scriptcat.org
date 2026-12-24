@@ -99,6 +99,190 @@
     "message": "Find these updates useful? Star us on GitHub to support our work",
     "description": "GitHub star bar subtitle on changelog page"
   },
+  "changelog.title": {
+    "message": "Changelog",
+    "description": "Changelog page title"
+  },
+  "changelog.channel.label": {
+    "message": "Release channel",
+    "description": "Accessible name of the Stable / Beta switch"
+  },
+  "changelog.channel.stable": {
+    "message": "Stable",
+    "description": "Stable channel; the other option is Beta"
+  },
+  "changelog.beta.note": {
+    "message": "Beta gets new features first and is mainly for testing.",
+    "description": "Note at the top of the Beta changelog"
+  },
+  "changelog.beta.noteStable": {
+    "message": "Beta gets new features first and is mainly for testing. Right now {link} is newer than the latest Beta.",
+    "description": "Same note when the newest stable release is newer than the newest Beta; {link} is changelog.beta.stableLink"
+  },
+  "changelog.beta.stableLink": {
+    "message": "stable {version}",
+    "description": "Link text inside changelog.beta.noteStable"
+  },
+  "changelog.latest": {
+    "message": "Latest",
+    "description": "Badge next to the newest version"
+  },
+  "changelog.count": {
+    "message": "{count} change|{count} changes",
+    "description": "Number of changes in a version. Plural forms separated by |"
+  },
+  "changelog.contributors": {
+    "message": "Contributors",
+    "description": "Accessible name of the contributor avatars"
+  },
+  "changelog.newer.label": {
+    "message": "Newer version {version}",
+    "description": "Accessible name of the button that goes to a newer version"
+  },
+  "changelog.older.label": {
+    "message": "Older version {version}",
+    "description": "Accessible name of the button that goes to an older version"
+  },
+  "changelog.newer": {
+    "message": "Newer version",
+    "description": "Card linking to the newer version"
+  },
+  "changelog.older": {
+    "message": "Older version",
+    "description": "Card linking to the older version"
+  },
+  "changelog.select": {
+    "message": "Choose a version",
+    "description": "Accessible name of the version dropdown"
+  },
+  "changelog.earlier": {
+    "message": "Earlier",
+    "description": "Group for old versions without a date, listed after the years"
+  },
+  "changelog.neighbours": {
+    "message": "Neighbouring versions",
+    "description": "Accessible name of the newer / older version cards"
+  },
+  "changelog.nav": {
+    "message": "Versions",
+    "description": "Accessible name of the version list in the sidebar"
+  },
+  "changelog.nav.count": {
+    "message": "{count} version|{count} versions",
+    "description": "Number of versions in a year. Plural forms separated by |"
+  },
+  "changelog.toc": {
+    "message": "In this version",
+    "description": "Accessible name of the contents of the current version"
+  },
+  "changelog.toc.title": {
+    "message": "In {version}",
+    "description": "Title of the contents list; {version} is a version number"
+  },
+  "changelog.expand": {
+    "message": "Show {count} more",
+    "description": "Button that shows the remaining changes. Plural forms separated by |"
+  },
+  "changelog.collapse": {
+    "message": "Show less",
+    "description": "Button that folds the changes again"
+  },
+  "changelog.expandAll": {
+    "message": "Expand all",
+    "description": "Button that expands every folded list"
+  },
+  "changelog.collapseAll": {
+    "message": "Collapse all",
+    "description": "Button that folds every list again"
+  },
+  "changelog.ref.issue": {
+    "message": "Issue #{id}",
+    "description": "Tooltip of a GitHub issue link"
+  },
+  "changelog.ref.pull": {
+    "message": "Pull request #{id}",
+    "description": "Tooltip of a GitHub pull request link"
+  },
+  "changelog.ref.commit": {
+    "message": "Commit {id}",
+    "description": "Tooltip of a commit link; {id} is a short hash"
+  },
+  "changelog.refs.more": {
+    "message": "Show {count} more links",
+    "description": "Button that shows the remaining links"
+  },
+  "changelog.highlights": {
+    "message": "Highlights",
+    "description": "Title of the feature highlights section"
+  },
+  "changelog.shot.open": {
+    "message": "View full size",
+    "description": "Accessible name of a screenshot thumbnail, followed by its alt text"
+  },
+  "changelog.shot.dialog": {
+    "message": "Full-size image",
+    "description": "Accessible name of the full-size screenshot dialog"
+  },
+  "changelog.shot.close": {
+    "message": "Close",
+    "description": "Close the full-size screenshot"
+  },
+  "changelog.shot.previous": {
+    "message": "Previous image",
+    "description": "Previous screenshot"
+  },
+  "changelog.shot.next": {
+    "message": "Next image",
+    "description": "Next screenshot"
+  },
+  "changelog.category.feature": {
+    "message": "New features",
+    "description": "Changelog section"
+  },
+  "changelog.category.gmapi": {
+    "message": "GM API",
+    "description": "Changelog section: GM_* userscript APIs"
+  },
+  "changelog.category.editor": {
+    "message": "Editor",
+    "description": "Changelog section: script editor"
+  },
+  "changelog.category.fix": {
+    "message": "Fixes",
+    "description": "Changelog section: bug fixes"
+  },
+  "changelog.category.perf": {
+    "message": "Performance",
+    "description": "Changelog section"
+  },
+  "changelog.category.ui": {
+    "message": "Interface",
+    "description": "Changelog section: user interface"
+  },
+  "changelog.category.security": {
+    "message": "Security",
+    "description": "Changelog section"
+  },
+  "changelog.category.i18n": {
+    "message": "Localization",
+    "description": "Changelog section"
+  },
+  "changelog.category.refactor": {
+    "message": "Refactoring & compatibility",
+    "description": "Changelog section"
+  },
+  "changelog.category.changed": {
+    "message": "Changes",
+    "description": "Changelog section"
+  },
+  "changelog.category.removed": {
+    "message": "Removed",
+    "description": "Changelog section"
+  },
+  "changelog.category.other": {
+    "message": "Other",
+    "description": "Changelog section"
+  },
   "homepage.meta.keywords": {
     "message": "ScriptCat,user scripts,browser extension,userscript,Tampermonkey,Violentmonkey,background scripts,scheduled scripts,browser automation,ad blocker,script store",
     "description": "Homepage SEO keywords"
