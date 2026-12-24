@@ -374,6 +374,10 @@
 }
 
 @media (max-width: 996px) {
+  /* 给吸顶的小节导航让出位置 */
+  .section {
+    scroll-margin-top: calc(var(--ifm-navbar-height) + 4rem);
+  }
   .step select {
     display: block;
     max-width: 9.5rem;

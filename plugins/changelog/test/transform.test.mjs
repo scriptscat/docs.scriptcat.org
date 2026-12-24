@@ -35,6 +35,7 @@ for (const [name, file] of Object.entries(LOGS)) {
     releases.forEach((node, i) => {
       assert.equal(attr(node, "version"), meta.releases[i].version);
       assert.equal(find(node, "Entry").length, meta.releases[i].count, meta.releases[i].version);
+      assert.equal(find(node, "MoreEntries").length > 0, meta.releases[i].folded, meta.releases[i].version);
     });
     assert.deepEqual(listVersions(readLog(name)).map((r) => [r.version, r.date, r.count]), meta.releases.map((r) => [r.version, r.date, r.count]));
     assert.equal(find(page, "GithubStar").length, 1);

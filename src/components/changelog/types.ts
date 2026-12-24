@@ -17,6 +17,8 @@ export interface ReleaseMeta {
   summary: string;
   authors: string[];
   sections: SectionMeta[];
+  /** 有没有收起的条目，决定要不要显示「展开全部」。 */
+  folded: boolean;
 }
 
 /** 由 plugins/changelog/remark.mjs 在构建时生成。 */

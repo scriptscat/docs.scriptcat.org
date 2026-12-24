@@ -61,14 +61,16 @@ function describe(release, locale) {
     seen.set(base, nth);
     return { key: nth > 1 ? `${base}-${nth}` : base, category: section.category, title: section.title, count: section.entries.length };
   });
+  const count = countEntries(release);
   return {
     version: release.version,
     date: release.date,
     dateLabel: formatDate(release.date, locale),
-    count: countEntries(release),
+    count,
     summary: summarize(release),
     authors: [...new Set(release.sections.flatMap((s) => s.entries.flatMap((e) => e.authors)))],
     sections,
+    folded: release.sections.some((section) => layoutSection(section, count).rest.length > 0),
   };
 }
 

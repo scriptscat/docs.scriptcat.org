@@ -11,6 +11,9 @@
 
 // @ts-check
 
+const { changelogSidebarItems } = require("./plugins/changelog/sidebar.mjs");
+const { defaultLocale } = require("./scripts/check-config.json");
+
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 const sidebars = {
   use: [
@@ -75,16 +78,15 @@ const sidebars = {
     },
     "dev/meta",
   ],
+  // 页面条目只用来归属侧栏（导航高亮、面包屑），不显示；实际显示的是版本列表。
+  // 各版本介绍页的内容已并入更新日志，网址保留：扩展里写死了 /docs/change/v0.17/。
   change: [
-    "change/index",
-    "change/beta-changelog",
-    "change/v1.5",
-    "change/v1.4",
-    "change/v1.3",
-    "change/v1.2",
-    "change/v1.1",
-    "change/v0.17",
-    "change/v0.16",
+    ...changelogSidebarItems(process.env.DOCUSAURUS_CURRENT_LOCALE ?? defaultLocale),
+    ...["index", "beta-changelog", "v1.5", "v1.4", "v1.3", "v1.2", "v1.1", "v0.17", "v0.16"].map((name) => ({
+      type: "doc",
+      id: `change/${name}`,
+      className: "hidden",
+    })),
   ],
 };
 

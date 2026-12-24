@@ -1,6 +1,8 @@
 ---
 title: Beta 更新日志
 hide_title: true
+pagination_prev: null
+pagination_next: null
 ---
 
 import GithubStar from '@site/src/components/GithubStar';

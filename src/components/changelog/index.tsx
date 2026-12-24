@@ -8,6 +8,8 @@ import { useHistory, useLocation } from "@docusaurus/router";
 import { Icon } from "../Icon";
 import { lookOf } from "./categories";
 import { onExpandAll } from "./expand";
+import { CHANNEL_PATH } from "./ReleaseNav";
+import { SectionTabs } from "./ReleaseToc";
 import { usePlural } from "./usePlural";
 import { useCurrentRelease } from "./useCurrentRelease";
 import type { ChangelogMeta, Ref, ReleaseMeta } from "./types";
@@ -16,8 +18,6 @@ import styles from "./styles.module.css";
 const PageContext = createContext<{ meta: ChangelogMeta; current: number } | null>(null);
 const ReleaseContext = createContext<ReleaseMeta | null>(null);
 
-const STABLE_PATH = "/docs/change/";
-const BETA_PATH = "/docs/change/beta-changelog/";
 const BETA_DOWNLOADS = [
   { name: "Chrome", icon: "logos:chrome", href: "https://chromewebstore.google.com/detail/%E8%84%9A%E6%9C%AC%E7%8C%AB-beta/jaehimmlecjmebpekkipmpmbpfhdacom" },
   { name: "Edge", icon: "logos:microsoft-edge", href: "https://microsoftedge.microsoft.com/addons/detail/%E8%84%9A%E6%9C%AC%E7%8C%AB-beta/nimmbghgpcjmeniofmpdfkofcedcjpfi" },
@@ -26,7 +26,7 @@ const BETA_DOWNLOADS = [
 ];
 
 export function ChangelogPage({ meta, children }: { meta: ChangelogMeta; children: ReactNode }): JSX.Element {
-  const current = useCurrentRelease(meta);
+  const current = useCurrentRelease(meta.releases);
   const body = useRef<HTMLDivElement>(null);
   useScrollToRelease(body, current);
 
@@ -77,8 +77,8 @@ function ChannelSwitch({ channel }: { channel: ChangelogMeta["channel"] }): JSX.
   );
   return (
     <nav className={styles.channels} aria-label={translate({ id: "changelog.channel.label", message: "更新渠道" })}>
-      {item("stable", STABLE_PATH, "lucide:package-check", <Translate id="changelog.channel.stable">正式版</Translate>)}
-      {item("beta", BETA_PATH, "lucide:flask-conical", "Beta")}
+      {item("stable", CHANNEL_PATH.stable, "lucide:package-check", <Translate id="changelog.channel.stable">正式版</Translate>)}
+      {item("beta", CHANNEL_PATH.beta, "lucide:flask-conical", "Beta")}
     </nav>
   );
 }
@@ -92,7 +92,7 @@ function BetaNote({ stable }: { stable: string | null }): JSX.Element {
             id="changelog.beta.noteStable"
             values={{
               link: (
-                <Link to={STABLE_PATH}>
+                <Link to={CHANNEL_PATH.stable}>
                   <Translate id="changelog.beta.stableLink" values={{ version: stable }}>
                     {"正式版 {version}"}
                   </Translate>
@@ -122,12 +122,16 @@ export function Release({ version, children }: { version: string; children: Reac
   const { meta, current } = useContext(PageContext)!;
   const index = meta.releases.findIndex((r) => r.version === version);
   const release = meta.releases[index];
+  const nodes = Children.toArray(children);
+  const isIntro = (node: ReactNode) => isValidElement(node) && node.type === ReleaseIntro;
   useBrokenLinks().collectAnchor(version);
   return (
     <ReleaseContext.Provider value={release}>
       <article hidden={index !== current} aria-label={version} data-version={version}>
         <ReleaseHeader index={index}>{index === current && <Stepper index={index} />}</ReleaseHeader>
-        {children}
+        {nodes.filter(isIntro)}
+        {index === current && <SectionTabs release={release} />}
+        {nodes.filter((node) => !isIntro(node))}
         {index === current && <Neighbours index={index} />}
       </article>
     </ReleaseContext.Provider>

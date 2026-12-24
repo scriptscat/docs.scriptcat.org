@@ -1,6 +1,8 @@
 ---
 title: Beta Changelog
 hide_title: true
+pagination_prev: null
+pagination_next: null
 ---
 
 import GithubStar from '@site/src/components/GithubStar';
