@@ -155,6 +155,59 @@
 [data-theme="dark"] .facts .latest {
   color: #1b1b1d;
 }
+.people {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.people li {
+  margin: 0 0 0 -7px;
+}
+.people li:first-child {
+  margin-left: 0;
+}
+/* 名字在悬停或聚焦时显示在头像上方 */
+.person {
+  position: relative;
+  display: block;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--cl-surface);
+}
+.person:is(:hover, :focus-visible) {
+  z-index: 2;
+}
+.page .person:focus-visible {
+  border-radius: 50%;
+}
+.person:is(:hover, :focus-visible)::after {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  padding: 0.2rem 0.5rem;
+  border-radius: 5px;
+  background: var(--ifm-font-color-base);
+  color: var(--cl-surface);
+  content: attr(data-name);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.person > :is(img, i) {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ifm-color-emphasis-300);
+  color: var(--ifm-font-color-base);
+  font: 600 0.75rem var(--ifm-font-family-base);
+}
+.people .name {
+  margin-left: 0.45rem;
+}
 .step {
   display: flex;
   flex: none;

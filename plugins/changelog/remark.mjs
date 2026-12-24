@@ -4,6 +4,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { sectionAnchor } from "./anchors.mjs";
+import { describeAuthor, readContributors } from "./contributors.mjs";
 import { compareVersions, formatDate } from "./format.mjs";
 import { readHighlights } from "./highlights.mjs";
 import { layoutSection } from "./layout.mjs";
@@ -26,10 +27,11 @@ export function changelogRemark({ locale }) {
     const { preamble, releases } = parseChangelog(tree);
     const highlights = readHighlights(dirname(file.path), parse);
     for (const release of releases) release.highlights = highlights.get(release.version) ?? [];
+    const contributors = readContributors();
     const meta = {
       channel,
       stable: channel === "beta" ? newerStable(file.path, releases) : null,
-      releases: releases.map((release) => describe(release, locale)),
+      releases: releases.map((release) => describe(release, locale, contributors)),
     };
     const page = element("ChangelogPage", [
       ...preamble.filter((node) => node.type !== "mdxjsEsm"),
@@ -56,7 +58,7 @@ function newerStable(path, releases) {
 
 const countEntries = (release) => release.sections.reduce((sum, section) => sum + section.entries.length, 0);
 
-function describe(release, locale) {
+function describe(release, locale, contributors) {
   const seen = new Map();
   const sections = release.sections.map((section) => {
     const base = section.category ?? "section";
@@ -71,7 +73,7 @@ function describe(release, locale) {
     dateLabel: formatDate(release.date, locale),
     count,
     summary: summarize(release),
-    authors: [...new Set(release.sections.flatMap((s) => s.entries.flatMap((e) => e.authors)))],
+    authors: [...new Set(release.sections.flatMap((s) => s.entries.flatMap((e) => e.authors)))].map((login) => describeAuthor(login, contributors)),
     highlights: release.highlights.length,
     sections,
     folded: release.sections.some((section) => layoutSection(section, count).rest.length > 0),

@@ -12,6 +12,7 @@ import { CHANNEL_PATH } from "./ReleaseNav";
 import { SectionTabs } from "./ReleaseToc";
 import { Refs } from "./Refs";
 import { CardContext, EntryShots, LightboxProvider } from "./Shots";
+import { Contributors } from "./Contributors";
 import { usePlural } from "./usePlural";
 import { useCurrentRelease } from "./useCurrentRelease";
 import type { ChangelogMeta, Ref, ReleaseMeta } from "./types";
@@ -151,7 +152,7 @@ function ReleaseHeader({ index, children }: { index: number; children: ReactNode
     <header className={styles.hero}>
       <div className={styles.heroText}>
         <h2 className={styles.version}>{release.version}</h2>
-        <p className={styles.facts}>
+        <div className={styles.facts}>
           {index === 0 && (
             <span className={styles.latest}>
               <Translate id="changelog.latest">最新</Translate>
@@ -172,7 +173,8 @@ function ReleaseHeader({ index, children }: { index: number; children: ReactNode
               )}
             </span>
           )}
-        </p>
+          {release.authors.length > 0 && <Contributors authors={release.authors} />}
+        </div>
       </div>
       {children}
     </header>
