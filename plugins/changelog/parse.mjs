@@ -8,7 +8,7 @@ const VERSION = /^v?(\d+\.\d+[\w.-]*?)\s*(?:\((\d{4}-\d{2}-\d{2})\))?$/;
 
 export const toText = (node) => node.value ?? (node.children ?? []).map(toText).join("");
 
-const stripEmoji = (s) => s.replace(EMOJI, "");
+export const stripEmoji = (s) => s.replace(EMOJI, "");
 const isLegacyAnchor = (node) =>
   (node.name === "a" && !toText(node).trim()) ||
   (node.type === "paragraph" && node.children.length > 0 && node.children.every(isLegacyAnchor));

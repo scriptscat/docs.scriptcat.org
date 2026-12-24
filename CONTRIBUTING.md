@@ -29,9 +29,73 @@
 6. 图片放在规范源文档的 `<文档名>.assets/` 下。纯 UI 截图等语言无关的图片不要复制：复用中文图片时写 `@site/docs/<section>/xxx.assets/foo.png`，复用英文图片时写 `@site/i18n/en/docusaurus-plugin-content-docs/current/<section>/xxx.assets/foo.png`。只有图片中的可见内容确实完成本地化时，才在该 locale 下保留独立二进制。
 7. 跑一次 `pnpm run build && pnpm run check`，确认全部检查通过。
 
-## 新增一条更新日志
+## 更新日志
 
-`change/` 下的版本文件（`v1.x.md`）不使用数字前缀排序；在 `sidebars.js` 的 `change` 数组里手动插入新版本号（数组顺序即侧边栏顺序，新版本插在最前面）。`change/beta-changelog.md` 是 Beta 版本的单独更新日志。更新日志只维护中文源 `docs/change/` 和英文源 `i18n/en/.../change/`：`zh-Hant` 路由复用中文源，其他翻译 locale 复用英文源。fallback 关系以 `scripts/check-config.json` 为准，不要恢复会漂移的 locale 副本。sctl 相关文档同样只维护中文和英文两套源，回退方式与更新日志相同：`use/sctl.md`（sctl 入门）、`use/external-access.md`（外部接入）、`use/sctl-browser.md`（sctl Browser 使用说明）、`use/policy/privacy_sctl.md`（sctl Browser 商店隐私政策）和 `dev/ai.md`（用 AI 开发脚本）。
+`docs/change/index.md`（正式版）和 `docs/change/beta-changelog.md`（Beta）照常写 Markdown，构建时由 `plugins/changelog/` 自动排成版本列表、小节图标、编号标签、贡献者头像和图片卡片。格式写错多半不会让构建失败，只会显示得不对，所以请按下面的规则写。
+
+只维护中文源 `docs/change/` 和英文源 `i18n/en/.../change/`：`zh-Hant` 路由复用中文源，其他翻译 locale 复用英文源。fallback 关系以 `scripts/check-config.json` 为准，不要恢复会漂移的 locale 副本。sctl 相关文档同样只维护中文和英文两套源，回退方式与更新日志相同：`use/sctl.md`（sctl 入门）、`use/external-access.md`（外部接入）、`use/sctl-browser.md`（sctl Browser 使用说明）、`use/policy/privacy_sctl.md`（sctl Browser 商店隐私政策）和 `dev/ai.md`（用 AI 开发脚本）。中英文的条目数量、顺序、编号、作者和配图要一致。
+
+### 版本
+
+```markdown
+## 1.6.0 (2026-12-24)
+
+一两句话概括这个版本。它也会作为摘要显示在相邻版本的卡片上。
+
+### 🚀 主要新功能
+
+- ✨ 脚本回收站：删除的脚本先进入回收站，可以还原或彻底删除 [#1500](https://github.com/scriptscat/scriptcat/issues/1500) ([#1585](https://github.com/scriptscat/scriptcat/pull/1585)) (by @CodFrm)
+```
+
+- 新版本写在最前面。版本标题固定为 `## 版本号 (YYYY-MM-DD)`，页面锚点就是版本号（`/docs/change/#1.6.0`，扩展的更新通知用的就是它），不用再写 `<a name>`。
+- 左侧的版本列表自动生成，不用改 `sidebars.js`。
+
+### 小节
+
+标题用下表的写法（emoji 可有可无），页面据此显示统一的名称、图标和颜色。其他标题会原样显示、用默认图标。完整的对照表见 `plugins/changelog/categories.mjs`。
+
+| 中文 | 英文 |
+|---|---|
+| 🚀 主要新功能 | 🚀 Major New Features |
+| 🧩 GM API 变更 | 🧩 GM API Changes |
+| ⚡️ 性能优化 | ⚡️ Performance Improvements |
+| 🧑‍💻 编辑器 | 🧑‍💻 Editor |
+| 🐛 Bug 修复 | 🐛 Bug Fixes |
+| ♻️ 重构与兼容性 | ♻️ Refactoring & Compatibility |
+| 🎨 UI 改进 | 🎨 UI Improvements |
+| 🔒 安全性改进 | 🔒 Security Improvements |
+| 🌐 国际化 | 🌐 Internationalization |
+| 其它 | Others |
+
+### 条目
+
+- 一条一行，写用户能感知的结果。重要的写在前面：条目多的小节只先显示前几条，其余收起。
+- 内容较多时写成「短标题：说明」。短标题限中文 16 个字、英文 40 个字符，里面不能有逗号、句号和行内代码，否则整句照常显示。中文用全角 `：`，英文用 `: `。
+- 末尾的顺序固定为：描述 → issue → `([#PR](…))` → `(by @账号)`。问题反馈链接用 `/issues/`，合并请求用 `/pull/`，图标按链接区分。
+- `(by @…)` 写 GitHub 账号，不写昵称；多位写成 `(by @a, @b)`。账号汇总成版本号下面的头像。
+- 出现新的贡献者时运行 `pnpm run changelog:avatars`，把 `static/img/contributors/` 和 `plugins/changelog/contributors.json` 的改动一起提交。只有这条命令会联网；没有头像时页面显示首字母。
+
+### 配图
+
+图片空一行、缩进两格写在条目下面，补充说明也同样缩进另起一段。每张图都要写替代文字。
+
+```markdown
+- ✨ 网络规则管理：按域名移除响应头、屏蔽或重定向请求 ([#1598](https://github.com/scriptscat/scriptcat/pull/1598)) (by @CodFrm)
+
+  ![网络规则列表](v1.6.assets/network-rules-list.png)
+
+  ![编辑网络规则](v1.6.assets/network-rules-edit.png)
+```
+
+同一小节里只有一条带图时，图片显示在该条下面；有两条以上时，这些条目排成卡片放在小节最前面，卡片只显示第一张，点开可以看全部。
+
+### 功能亮点（介绍页）
+
+有多个功能值得图文介绍的大版本，另写一篇 `change/vX.Y.md`，每个二级标题是一个亮点，自动显示在 `X.Y.0` 的更新列表之前。
+
+- 整篇都没有图片时不显示亮点；只有列表的小节（如「其它改进」）也不算。
+- 要把某个小节放到别的版本，在标题下面写 `{/* changelog: 1.4.0-beta.1 */}`。只在 Beta 提供的功能要这样指定到 Beta 版本，指定后没有图片也会显示。
+- 介绍页本身仍有网址，但不在侧栏显示：把它加进 `sidebars.js` 的 `change` 列表末尾那组隐藏页面，并更新路由基线（见下一节）。
 
 ## 加载不变的 URL（改动前必须确认不受影响）
 
@@ -40,6 +104,7 @@
 - `/docs/script_installation/`
 - `/docs/use/install_comple/`（`install_comple` 是历史拼写，故意保留，不是笔误）
 - `/uninstall/`
+- `/docs/change/v0.17/`
 
 `scripts/check-url-inventory.mjs` 会在每次 `pnpm run build` 后对比 `scripts/url-inventory.txt`；如果你的改动导致路由变化，CI 会失败并列出具体差异。**新增**路由是允许的（比如加一个 redirect），但需要在同一个 PR 里用 `node scripts/check-url-inventory.mjs --write` 更新这个文件，让 review 能看到你有意添加了什么。
 
@@ -53,10 +118,12 @@
 
 ```bash
 pnpm run build          # 构建 docusaurus.config.js 中声明的全部 locale，断链/断锚点均为 throw
-pnpm run check           # 依次跑 URL / fallback 产物 / i18n 覆盖率 / frontmatter 检查
+pnpm run check           # 依次跑 URL / fallback 产物 / i18n 覆盖率 / frontmatter / 更新日志检查
 pnpm run check:urls       # 单独跑 URL 不变契约检查
 pnpm run check:fallbacks  # 单独检查 production build 中的 locale 单一来源 fallback
 pnpm run check:i18n       # 单独跑所有 locale 的文档配对及 fallback 例外检查
 pnpm run check:i18n-ui    # 检查非默认 code.json 键集合和术语表列结构
 pnpm run check:frontmatter # 单独跑 title/id/sidebar_position/H1 规范检查
+pnpm run check:changelog  # 检查版本标题写法，核对构建出的页面没有漏掉条目；不认识的小节名、缺头像只提示
+pnpm run test             # 更新日志转换的单元测试
 ```

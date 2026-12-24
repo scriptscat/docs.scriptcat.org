@@ -25,7 +25,8 @@
     "check:i18n": "node scripts/check-i18n-parity.mjs",
     "check:i18n-ui": "node scripts/check-i18n-ui.mjs",
     "check:frontmatter": "node scripts/check-frontmatter.mjs",
-    "check": "npm run check:urls && npm run check:fallbacks && npm run check:i18n && npm run check:i18n-ui && npm run check:frontmatter"
+    "check:changelog": "node scripts/check-changelog.mjs",
+    "check": "npm run check:urls && npm run check:fallbacks && npm run check:i18n && npm run check:i18n-ui && npm run check:frontmatter && npm run check:changelog"
   },
   "dependencies": {
     "@docusaurus/core": "^3.10.1",

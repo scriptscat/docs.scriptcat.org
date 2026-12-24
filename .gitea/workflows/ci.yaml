@@ -50,6 +50,9 @@ jobs:
     - name: Typecheck
       run: pnpm run typecheck
 
+    - name: Unit tests
+      run: pnpm run test
+
     # The docs site's ad data is generated at build time and gitignored, but the
     # page components import it, so the file has to exist before building.
     # `--offline` writes an empty one if missing; it never hits the network and
@@ -65,5 +68,5 @@ jobs:
       run: npx docusaurus build
 
     # Needs the build/ output above: check:fallbacks reads the generated HTML.
-    - name: Check URL inventory, i18n parity, and frontmatter conventions
+    - name: Check URL inventory, i18n parity, frontmatter and changelog conventions
       run: pnpm run check

@@ -21,16 +21,18 @@ pnpm run build               # Production build (builds every locale in one pass
 npx docusaurus build         # Same, minus the prebuild stats scrape (what CI runs)
 pnpm run serve               # Serve the production build locally
 pnpm run typecheck           # TypeScript type checking
-pnpm run check               # URL contract / fallback output / i18n parity / frontmatter
+pnpm run check               # URL contract / fallback output / i18n parity / frontmatter / changelog
+pnpm run test                # Unit tests for the changelog transform (node --test)
+pnpm run changelog:avatars   # Download avatars of new changelog contributors (the only networked step)
 pnpm run write-translations  # Scaffold i18n translation files
 ```
 
 ## Before you commit
 
-`.gitea/workflows/ci.yaml` runs one job: install, typecheck, build every locale, then `pnpm run check` over the result. `deploy.yaml` does the same before shipping. Both are deliberately unsharded, and neither carries a build cache between runs — the whole 20-locale build takes about a minute, and the artifact and cache round trips needed to split it up cost more than they save. The workflow header carries the measurements; read it before reintroducing either. CI lives on Gitea, so GitHub shows no status checks — that does **not** mean there is no CI. Run this locally at minimum:
+`.gitea/workflows/ci.yaml` runs one job: install, typecheck, unit tests, build every locale, then `pnpm run check` over the result. `deploy.yaml` does the same before shipping. Both are deliberately unsharded, and neither carries a build cache between runs — the whole 20-locale build takes about a minute, and the artifact and cache round trips needed to split it up cost more than they save. The workflow header carries the measurements; read it before reintroducing either. CI lives on Gitea, so GitHub shows no status checks — that does **not** mean there is no CI. Run this locally at minimum:
 
 ```bash
-pnpm run typecheck && pnpm run build && pnpm run check
+pnpm run typecheck && pnpm run test && pnpm run build && pnpm run check
 ```
 
 Three things to know:
@@ -51,13 +53,16 @@ Three things to know:
 | Path | What it is |
 |---|---|
 | `docusaurus.config.js` | Site config (i18n, navbar, footer, Algolia, GA, per-locale SEO metadata) |
-| `sidebars.js` | Three sidebars (`use`/`dev`/`change`), all explicit lists |
+| `sidebars.js` | Three sidebars (`use`/`dev`/`change`), all explicit lists. `change` is a generated version list plus hidden doc entries. Keep the `import`/`export default` syntax: a `module.exports` version is cached by Node across locales |
+| `plugins/changelog/` | Turns `change/index.md` and `change/beta-changelog.md` into the one-version-at-a-time changelog at build time (see "Changelog pages") |
+| `src/components/changelog/` | The components that transform targets |
 | `docs/` | Chinese docs (default locale). Three sections: `use/` guides, `dev/` API docs, `change/` changelogs |
 | `i18n/<locale>/` | Per-locale doc mirrors and UI strings |
 | `src/pages/` | Custom pages (`index.tsx` landing page, `uninstall.tsx` feedback survey) |
 | `src/components/landing/` | Landing page: one component + CSS module per section (`Hero`, `Scenes`, `Steps`, `Features`, `AI`, `Developers`, `Closing`), shared animation helpers in `motion.tsx`, plus `LandingNav.tsx` and `shared.tsx` |
 | `src/theme/` | Docusaurus theme overrides (custom `Footer`, `Root` language-detection redirect) |
 | `src/service/` | API layer (calls `https://scriptcat.org/api/v2`) |
+| `static/img/contributors/` | Changelog contributor avatars, indexed by `plugins/changelog/contributors.json` |
 | `scripts/` | Check scripts, `check-config.json`, `url-inventory.txt` route baseline |
 | `deploy/` | Dockerfile, nginx config, Helm chart |
 | `agents/` | Detailed conventions written for agents |
@@ -74,6 +79,15 @@ The four mistakes that keep recurring — **full rules and incident notes in [ag
 4. **Locale assumptions outside `src/`.** Adding a language means an `i18n/<locale>/code.json`, a `localeConfigs` entry in `docusaurus.config.js`, an entry in `scripts/check-config.json`'s `locales`, and a `deploy/docker/nginx.conf` 404 routing branch. The nginx one is invisible to the build and to `pnpm run check` — it only shows up in production.
 
 Changelogs under `change/` are not translated into Russian: the Russian routes compile the English doc tree directly (`docusaurus.config.js` swaps `docs.path` based on `DOCUSAURUS_CURRENT_LOCALE`). **That fallback covers the whole tree**, so any file missing under `i18n/ru/` silently renders in English instead of failing the build — only `check:i18n` catches it. Do not skip `pnpm run check`.
+
+## Changelog pages
+
+`/docs/change/` and `/docs/change/beta-changelog/` are written as plain Markdown and laid out by a remark plugin that runs in `beforeDefaultRemarkPlugins`, so images and links still go through Docusaurus's own handling. Writing rules live in [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+- **Data flow:** `parse.mjs` (Markdown → versions / sections / entries) → `remark.mjs` (JSX + metadata) → `src/components/changelog/`. The metadata travels in the page's `toc` export because the right rail renders outside the page body. The sidebar has only `listVersions()` data, which comes from the text, not the AST. Neither may move to a plugin's global data: that ships in `main.js`.
+- **Nothing may be dropped.** Anything the parser does not recognise is rendered as written. The unit tests compare all four logs with their source, and `check:changelog` compares the built pages of every locale.
+- **The version is chosen by `location.hash`** (`#1.5.0`, sections `#1.5.0--fix`). The extension's update notice links to `#<version>`, so that format is a contract. Every version is in the static HTML; without JS the newest one shows.
+- Highlights come from the `vX.Y.md` intro pages. Files read across documents must be registered in `dependencies-loader.cjs`, or the dev server and the persistent cache serve stale pages.
 
 ## Styling
 
