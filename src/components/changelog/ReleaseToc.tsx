@@ -5,14 +5,18 @@ import Link from "@docusaurus/Link";
 import Translate, { translate } from "@docusaurus/Translate";
 import { sectionAnchor } from "@site/plugins/changelog/anchors.mjs";
 import { Icon } from "../Icon";
-import { lookOf } from "./categories";
+import { HIGHLIGHTS, lookOf } from "./categories";
 import { expandAll } from "./expand";
+import { scrollToCenter } from "./scroll";
 import { useActiveSection } from "./useActiveSection";
 import { useCurrentRelease } from "./useCurrentRelease";
-import type { ChangelogMeta, ReleaseMeta } from "./types";
+import type { ChangelogMeta, ReleaseMeta, SectionMeta } from "./types";
 import styles from "./nav.module.css";
 
-const namedSections = (release: ReleaseMeta) => release.sections.filter((s) => s.title || s.category);
+const namedSections = (release: ReleaseMeta): SectionMeta[] => [
+  ...(release.highlights ? [{ key: HIGHLIGHTS, category: null, title: null, count: release.highlights }] : []),
+  ...release.sections.filter((s) => s.title || s.category),
+];
 
 function SectionLinks({ release, active }: { release: ReleaseMeta; active: string | undefined }): JSX.Element {
   return (
@@ -82,8 +86,7 @@ export function SectionTabs({ release }: { release: ReleaseMeta }): JSX.Element 
     const node = bar.current;
     const link = node?.querySelector<HTMLElement>("[aria-current]");
     if (!node || !link) return;
-    const [a, b] = [node.getBoundingClientRect(), link.getBoundingClientRect()];
-    node.scrollLeft += b.left + b.width / 2 - (a.left + a.width / 2);
+    scrollToCenter(node, link);
   }, [active]);
 
   useEffect(() => {

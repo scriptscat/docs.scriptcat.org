@@ -14,6 +14,8 @@ export interface ReleaseMeta {
   date: string | null;
   dateLabel: string | null;
   count: number;
+  /** 功能亮点的数量，没有时为 0。 */
+  highlights: number;
   summary: string;
   authors: string[];
   sections: SectionMeta[];

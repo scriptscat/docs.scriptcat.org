@@ -4,20 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { listVersions } from "../versions.mjs";
-import { LOGS, ROOT, compile, readLog, text } from "./helpers.mjs";
-
-const find = (node, name, out = []) => {
-  if (node.name === name) out.push(node);
-  (node.children ?? []).forEach((child) => find(child, name, out));
-  return out;
-};
-const attr = (node, name) => {
-  const a = node.attributes.find((x) => x.name === name);
-  return typeof a?.value === "object" && a.value ? JSON.parse(a.value.value) : a?.value;
-};
-
-// 元数据放在 toc 导出里，正文与右侧目录共用
-const metaOf = (tree) => JSON.parse(tree.children.find((n) => n.type === "mdxjsEsm" && n.value.startsWith("export const toc")).value.replace(/^export const toc = |;$/g, ""))[0].changelog;
+import { LOGS, ROOT, attr, compile, find, metaOf, readLog, text } from "./helpers.mjs";
 
 test("只处理更新日志，其他文档原样通过", () => {
   const tree = compile("# 标题\n\n## 1.0.0 (2026-01-02)\n", "/x/docs/use/use.md");
@@ -55,4 +42,14 @@ test("条目里的行内代码和链接仍是 Markdown 节点，交给站点原�
   const [body] = find(tree, "EntryBody");
   assert.deepEqual(body.children.map((n) => n.type), ["text", "inlineCode", "text", "link"]);
   assert.equal(text(body.children), "修复 GM_info，见 文档");
+});
+
+test("带图条目：单独一条时图片在说明之后；排成卡片时图片在最前", () => {
+  const one = compile("## 1.0.0 (2026-01-02)\n\n### Added\n\n- 甲\n\n  ![图](a.png)\n", "/x/docs/change/index.md");
+  assert.deepEqual(find(one, "Entry")[0].children.map((n) => n.name), ["EntryBody", "EntryShots"]);
+  assert.equal(find(one, "EntryCards").length, 0);
+  const two = compile("## 1.0.0 (2026-01-02)\n\n### Added\n\n- 甲\n\n  ![图](a.png)\n\n- 乙\n\n  ![图](b.png)\n  ![图](c.png)\n\n- 丙\n", "/x/docs/change/index.md");
+  const [cards] = find(two, "EntryCards");
+  assert.deepEqual(cards.children.map((n) => n.children.map((c) => c.name)), [["EntryShots", "EntryBody"], ["EntryShots", "EntryBody"]]);
+  assert.equal(find(two, "EntryList").length, 1);
 });

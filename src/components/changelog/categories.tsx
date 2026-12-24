@@ -18,8 +18,17 @@ const LOOK: Record<Category, { icon: string; color: string; label: () => string 
   other: { icon: "lucide:ellipsis", color: "#93a0ad", label: () => translate({ id: "changelog.category.other", message: "其他" }) },
 };
 
+/** 「功能亮点」不是更新条目的分类，颜色跟随主题。 */
+export const HIGHLIGHTS = "highlights";
+const highlightsLook = () => ({
+  icon: "lucide:sparkle",
+  style: { "--cl-category": "var(--ifm-color-primary)" } as CSSProperties,
+  label: translate({ id: "changelog.highlights", message: "功能亮点" }),
+});
+
 /** 小节的图标、颜色和名称；没有归类的小节用原标题和默认图标。 */
-export function lookOf(section: SectionMeta) {
+export function lookOf(section: Pick<SectionMeta, "key" | "category" | "title">) {
+  if (section.key === HIGHLIGHTS) return highlightsLook();
   const look = LOOK[section.category ?? "other"];
   return {
     icon: look.icon,

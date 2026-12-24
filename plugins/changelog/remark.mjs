@@ -5,12 +5,13 @@ import { existsSync, readFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { sectionAnchor } from "./anchors.mjs";
 import { compareVersions, formatDate } from "./format.mjs";
+import { readHighlights } from "./highlights.mjs";
 import { layoutSection } from "./layout.mjs";
 import { parseChangelog, toText } from "./parse.mjs";
 import { listVersions } from "./versions.mjs";
 
 const CHANNELS = { "index.md": "stable", "beta-changelog.md": "beta" };
-const COMPONENTS = ["ChangelogPage", "Release", "ReleaseIntro", "ReleaseSection", "EntryList", "EntryCards", "MoreEntries", "Entry", "EntryBody", "EntryExtra", "EntryShots"];
+const COMPONENTS = ["ChangelogPage", "Release", "ReleaseIntro", "ReleaseHighlights", "Highlight", "ReleaseSection", "EntryList", "EntryCards", "MoreEntries", "Entry", "EntryBody", "EntryExtra", "EntryShots"];
 const SUMMARY_LENGTH = 80;
 
 export const channelOf = (path) => (basename(dirname(path ?? "")) === "change" ? CHANNELS[basename(path)] : undefined);
@@ -23,6 +24,8 @@ export function changelogRemark({ locale }) {
     if (!channel) return;
 
     const { preamble, releases } = parseChangelog(tree);
+    const highlights = readHighlights(dirname(file.path), parse);
+    for (const release of releases) release.highlights = highlights.get(release.version) ?? [];
     const meta = {
       channel,
       stable: channel === "beta" ? newerStable(file.path, releases) : null,
@@ -69,6 +72,7 @@ function describe(release, locale) {
     count,
     summary: summarize(release),
     authors: [...new Set(release.sections.flatMap((s) => s.entries.flatMap((e) => e.authors)))],
+    highlights: release.highlights.length,
     sections,
     folded: release.sections.some((section) => layoutSection(section, count).rest.length > 0),
   };
@@ -93,16 +97,12 @@ const element = (name, children, attributes = {}, parse) => ({
 function renderRelease(release, info, parse) {
   const el = (name, children, attributes) => element(name, children, attributes, parse);
 
-  const entry = (e) =>
-    el(
-      "Entry",
-      [
-        ...(e.body.length ? [el("EntryBody", e.body)] : []),
-        ...(e.extra.length ? [el("EntryExtra", e.extra)] : []),
-        ...(e.images.length ? [el("EntryShots", e.images)] : []),
-      ],
-      { ...(e.title && { title: e.title }), ...(e.refs.length && { refs: e.refs }) }
-    );
+  const shots = (images) => el("EntryShots", images);
+  const heading = ({ title, refs }) => ({ ...(title && { title }), ...(refs.length && { refs }) });
+
+  const parts = (e) => [...(e.body.length ? [el("EntryBody", e.body)] : []), ...(e.extra.length ? [el("EntryExtra", e.extra)] : [])];
+  const entry = (e) => el("Entry", [...parts(e), ...(e.images.length ? [shots(e.images)] : [])], heading(e));
+  const card = (e) => el("Entry", [shots(e.images), ...parts(e)], heading(e));
   const blocks = (list) => list.map((block) => (block.type === "node" ? block.node : el("EntryList", block.entries.map(entry))));
 
   const sections = release.sections.map((section, i) => {
@@ -111,12 +111,29 @@ function renderRelease(release, info, parse) {
     return el(
       "ReleaseSection",
       [
-        ...(cards.length ? [el("EntryCards", cards.map(entry))] : []),
+        ...(cards.length ? [el("EntryCards", cards.map(card))] : []),
         ...blocks(shown),
         ...(rest.length ? [el("MoreEntries", blocks(rest), { count: hidden })] : []),
       ],
       { anchor: sectionAnchor(release.version, info.sections[i].key), index: i }
     );
   });
-  return el("Release", [...(release.intro.length ? [el("ReleaseIntro", release.intro)] : []), ...sections], { version: release.version });
+  const highlights = release.highlights.map((h) => el("Highlight", h.nodes.map((node) => showable(node, shots)), heading(h)));
+  return el(
+    "Release",
+    [
+      ...(release.intro.length ? [el("ReleaseIntro", release.intro)] : []),
+      ...(highlights.length ? [el("ReleaseHighlights", highlights, { anchor: sectionAnchor(release.version, "highlights") })] : []),
+      ...sections,
+    ],
+    { version: release.version }
+  );
+}
+
+/** 单独成段的图片可以点开放大；小标题降级，排在亮点标题之下。 */
+function showable(node, shots) {
+  if (node.type === "heading") return { ...node, depth: Math.min(node.depth + 2, 6) };
+  if (node.type !== "paragraph") return node;
+  const images = node.children.filter((child) => child.type === "image");
+  return images.length && node.children.every((child) => child.type === "image" || !toText(child).trim()) ? shots(images) : node;
 }

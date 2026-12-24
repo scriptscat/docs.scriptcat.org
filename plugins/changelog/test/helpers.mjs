@@ -38,3 +38,16 @@ export const compile = (markdown, path) => {
   changelogRemark.call(processor, { locale: "zh-Hans" })(tree, { path });
   return tree;
 };
+
+export const find = (node, name, out = []) => {
+  if (node.name === name) out.push(node);
+  (node.children ?? []).forEach((child) => find(child, name, out));
+  return out;
+};
+export const attr = (node, name) => {
+  const a = node.attributes.find((x) => x.name === name);
+  return typeof a?.value === "object" && a.value ? JSON.parse(a.value.value) : a?.value;
+};
+
+// 元数据放在 toc 导出里，正文与右侧目录共用
+export const metaOf = (tree) => JSON.parse(tree.children.find((n) => n.type === "mdxjsEsm" && n.value.startsWith("export const toc")).value.replace(/^export const toc = |;$/g, ""))[0].changelog;

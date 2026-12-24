@@ -10,10 +10,15 @@ import { lookOf } from "./categories";
 import { onExpandAll } from "./expand";
 import { CHANNEL_PATH } from "./ReleaseNav";
 import { SectionTabs } from "./ReleaseToc";
+import { Refs } from "./Refs";
+import { CardContext, EntryShots, LightboxProvider } from "./Shots";
 import { usePlural } from "./usePlural";
 import { useCurrentRelease } from "./useCurrentRelease";
 import type { ChangelogMeta, Ref, ReleaseMeta } from "./types";
 import styles from "./styles.module.css";
+
+export { ReleaseHighlights, Highlight } from "./Highlights";
+export { EntryCards, EntryShots } from "./Shots";
 
 const PageContext = createContext<{ meta: ChangelogMeta; current: number } | null>(null);
 const ReleaseContext = createContext<ReleaseMeta | null>(null);
@@ -44,11 +49,11 @@ export function ChangelogPage({ meta, children }: { meta: ChangelogMeta; childre
         {nodes.filter((node) => !isRelease(node))}
         {meta.channel === "beta" && <BetaNote stable={meta.stable} />}
         <div ref={body} className={styles.releases}>
-          {nodes.filter(isRelease)}
+          <LightboxProvider release={current}>{nodes.filter(isRelease)}</LightboxProvider>
         </div>
-        {/* 没有脚本时按钮不能用，直接把收起的条目都显示出来 */}
+        {/* 没有脚本时按钮不能用，直接把收起的内容都显示出来 */}
         <noscript>
-          <style>{`.${styles.rest}{display:block!important}.${styles.moreButton},.${styles.step}{display:none!important}`}</style>
+          <style>{`:is(.${styles.rest},.${styles.panel},.${styles.shot}){display:block!important}:is(.${styles.moreButton},.${styles.step},.${styles.tablist}){display:none!important}`}</style>
         </noscript>
       </div>
     </PageContext.Provider>
@@ -259,57 +264,25 @@ export function EntryList({ children }: { children: ReactNode }): JSX.Element {
   return <ul className={styles.entries}>{children}</ul>;
 }
 
-export function EntryCards({ children }: { children: ReactNode }): JSX.Element {
-  return <ul className={styles.entries}>{children}</ul>;
-}
-
 export function Entry({ title, refs, children }: { title?: string; refs?: Ref[]; children?: ReactNode }): JSX.Element {
+  const isCard = useContext(CardContext);
+  const nodes = Children.toArray(children);
+  const isShots = (node: ReactNode) => isValidElement(node) && node.type === EntryShots;
   return (
-    <li className={styles.entry} data-entry="">
+    <li className={isCard ? styles.card : styles.entry} data-entry="">
+      {isCard && nodes.filter(isShots)}
       <div className={clsx(styles.entryText, title && styles.titled)}>
         {title && <strong>{title}</strong>}
-        {children}
+        {isCard ? nodes.filter((node) => !isShots(node)) : nodes}
+        {isCard && refs && <Refs refs={refs} />}
       </div>
-      {refs && <Refs refs={refs} />}
+      {!isCard && refs && <Refs refs={refs} />}
     </li>
   );
 }
 
 export const EntryBody = ({ children }: { children: ReactNode }): JSX.Element => <div className={styles.entryBody}>{children}</div>;
 export const EntryExtra = ({ children }: { children: ReactNode }): JSX.Element => <div className={styles.entryExtra}>{children}</div>;
-export const EntryShots = ({ children }: { children: ReactNode }): JSX.Element => <div className={styles.shots}>{children}</div>;
-
-const REF_LABEL: Record<Ref["kind"], (id: string) => string> = {
-  issue: (id) => translate({ id: "changelog.ref.issue", message: "问题反馈 #{id}" }, { id }),
-  pull: (id) => translate({ id: "changelog.ref.pull", message: "合并请求 #{id}" }, { id }),
-  commit: (id) => translate({ id: "changelog.ref.commit", message: "提交 {id}" }, { id }),
-};
-const MAX_REFS = 3;
-
-function Refs({ refs }: { refs: Ref[] }): JSX.Element {
-  const [all, setAll] = useState(false);
-  const shown = all || refs.length <= MAX_REFS ? refs : refs.slice(0, MAX_REFS - 1);
-  const hidden = refs.length - shown.length;
-  return (
-    <span className={styles.refs} translate="no">
-      {shown.map(({ kind, label, url }) => (
-        // 一页有上千个编号，图标用 CSS 画，不在 HTML 里各放一份 SVG
-        <a key={url} className={styles[kind]} href={url} target="_blank" rel="noreferrer" title={REF_LABEL[kind](label)}>
-          {label}
-        </a>
-      ))}
-      {hidden > 0 && (
-        <button
-          type="button"
-          onClick={() => setAll(true)}
-          aria-label={translate({ id: "changelog.refs.more", message: "显示其余 {count} 个链接" }, { count: hidden })}
-        >
-          +{hidden}
-        </button>
-      )}
-    </span>
-  );
-}
 
 export function MoreEntries({ count, children }: { count: number; children: ReactNode }): JSX.Element {
   const { version } = useContext(ReleaseContext)!;

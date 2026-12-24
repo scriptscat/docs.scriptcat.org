@@ -55,6 +55,15 @@ function newSection(release, title) {
   return section;
 }
 
+/** 介绍页的小节标题：去掉 emoji，末尾的编号单独取出。 */
+export function parseHeading(node) {
+  // 标题里的编号常常紧跟着文字，没有空格
+  const body = node.children.map((child) => (child.type === "text" ? { ...child, value: `${child.value} ` } : child));
+  trimStart(body);
+  const { refs } = takeTail(body);
+  return { title: body.map(toText).join("").replace(/\s+/g, " ").trim(), refs };
+}
+
 // ---- 条目 ----
 
 export function parseEntry(item) {
