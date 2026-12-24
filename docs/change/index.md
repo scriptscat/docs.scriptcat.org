@@ -9,10 +9,6 @@ import Spotlight from '@site/src/components/Spotlight';
 
 <GithubStar variant="bar" scene="changelog" />
 
-Beta 版本更新日志请查看 [Beta 更新日志](./beta-changelog.md)
-
-⚠️ 请注意，如果你使用的 Windows 8/7/XP 系统，或者浏览器内核版本低于\<120，需要自行手动安装[旧版脚本猫](https://bbs.tampermonkey.net.cn/thread-3068-1-1.html)，v0.16.x 是最后一个支持 Manifest V2 的版本，安装步骤可以参考：[加载解压缩方式安装扩展](/docs/use/use/#%E5%8A%A0%E8%BD%BD%E8%A7%A3%E5%8E%8B%E7%BC%A9%E6%96%B9%E5%BC%8F%E5%AE%89%E8%A3%85%E6%89%A9%E5%B1%95)。
-
 <a name="1.5.2"></a>
 
 ## 1.5.2 (2026-11-16)
@@ -78,27 +74,7 @@ Beta 版本更新日志请查看 [Beta 更新日志](./beta-changelog.md)
 
 ## 1.5.0 (2026-10-23)
 
-v1.5 是一次大版本更新：界面全面重做，并专门针对移动端做了优化；新增「外部接入」，可以通过 [sctl](https://github.com/scriptscat/sctl) 在命令行和 AI 客户端里管理脚本；同时带来脚本回收站、网络规则管理（DNR）、重做的安装与更新页，正式支持 Firefox MV3，并修复了大量 GM API、云同步与稳定性问题。功能介绍见 [v1.5 — 全新界面与外部接入](./v1.5.md)。脚本猫 AI Agent 仍然只在 Beta 版中提供，正式版暂未开放。
-
-### 🔌 外部接入：用 sctl 连接命令行与 AI 客户端
-
-[sctl](https://github.com/scriptscat/sctl) 是脚本猫配套的本地桥接工具，一个跨平台的单文件程序。在脚本猫「工具 → 外部接入」里用一次性配对码接入后，终端里的 `sctl` 命令和 Claude Code 等支持 [MCP](https://modelcontextprotocol.io/) 的 AI 客户端就能管理你的脚本 ([#1573](https://github.com/scriptscat/scriptcat/pull/1573))：
-
-- 列出脚本，按行读取、搜索源码，安装、按内容锚点修改、启用、停用、删除；
-- 读取源码和写操作默认都要在浏览器的确认页里批准，可以选「拒绝 / 允许 / 本会话允许」，也可以在权限策略里按类别改为直接允许；外部程序无法批准自己的请求，每次操作都会记入审计日志，在外部接入卡片中可以查看；
-- 默认只在本机通信（端口 8643），扩展与 sctl 之间双向认证，不需要安装 Native Messaging Host；
-- 另外装上 sctl 自带的 **sctl Browser** 扩展，还可以从命令行控制标签页，管理书签、历史等浏览器数据，做页面自动化与调试，或者把一个 CDP 端点交给 Playwright / Puppeteer 使用，详见 [sctl Browser](/docs/use/sctl-browser/)。
-
-![sctl 架构：命令行、AI 客户端与 Playwright 连接 sctl serve，sctl serve 通过 WebSocket 连接 ScriptCat 与 sctl Browser](v1.5.assets/architecture.svg)
-
-```bash
-# macOS / Linux（Windows PowerShell：irm https://raw.githubusercontent.com/scriptscat/sctl/main/scripts/install.ps1 | iex）
-curl -fsSL https://raw.githubusercontent.com/scriptscat/sctl/main/scripts/install.sh | sh
-sctl serve      # 启动本地 daemon，保持运行
-sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「工具 → 外部接入」
-```
-
-完整步骤、MCP 客户端配置与安全说明见 [外部接入](/docs/use/external-access/)。
+v1.5 是一次大版本更新：界面全面重做，并专门针对移动端做了优化；新增「外部接入」，可以通过 [sctl](https://github.com/scriptscat/sctl) 在命令行和 AI 客户端里管理脚本；同时带来脚本回收站、网络规则管理（DNR）、重做的安装与更新页，正式支持 Firefox MV3，并修复了大量 GM API、云同步与稳定性问题。脚本猫 AI Agent 仍然只在 Beta 版中提供，正式版暂未开放。
 
 ### 🚀 主要新功能
 
@@ -351,7 +327,7 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 - 🐛 `GM_download` 添加 `conflictAction` 参数 ([#1250](https://github.com/scriptscat/scriptcat/pull/1250)) (by @cyfung1031)
 - 🐛 修正 GM API 异步声明，正确返回 Promise ([#1169](https://github.com/scriptscat/scriptcat/pull/1169)) (by @cyfung1031)
 - ♻️ 兼容 FF: GM_setClipboard ([#928](https://github.com/scriptscat/scriptcat/pull/928)) (by @cyfung1031)
-- 🐛 修复 GM_value 问题 [#1192](https://github.com/scriptscat/scriptcat/issues/1192) (by @CodFrm)
+- 🐛 修复 GM_value 问题 [#1192](https://github.com/scriptscat/scriptcat/pull/1192) (by @CodFrm)
 - 🐛 修复 download 文件名不支持文件夹的问题 ([#1203](https://github.com/scriptscat/scriptcat/pull/1203)) (by @cyfung1031)
 
 ### ⚡️ 性能优化
@@ -380,7 +356,7 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 - 🐛 修复脚本设置-授权管理控制无效的问题 ([#1267](https://github.com/scriptscat/scriptcat/pull/1267)) (by @CodFrm)
 - 🐛 修复弹出内容跟随屏幕滚动的问题 [#1256](https://github.com/scriptscat/scriptcat/issues/1256) ([#1263](https://github.com/scriptscat/scriptcat/pull/1263)) (by @cyfung1031)
 - 🐛 修复安装链接解析失败问题 [#1235](https://github.com/scriptscat/scriptcat/issues/1235) ([#1260](https://github.com/scriptscat/scriptcat/pull/1260)) (by @cyfung1031)
-- 🐛 修复拖拽组件导致触发 focusin/focusout 卡顿 [#1224](https://github.com/scriptscat/scriptcat/issues/1224) ([#1243](https://github.com/scriptscat/scriptcat/pull/1243)) (by @CodFrm)
+- 🐛 修复拖拽组件导致触发 focusin/focusout 卡顿 [#1224](https://github.com/scriptscat/scriptcat/pull/1224) ([#1243](https://github.com/scriptscat/scriptcat/pull/1243)) (by @CodFrm)
 - 🐛 修复外部扩展 API 无效的问题 ([#1217](https://github.com/scriptscat/scriptcat/pull/1217)) (by @cyfung1031)
 - 🐛 修复 grant 问题 ([#1199](https://github.com/scriptscat/scriptcat/pull/1199)) (by @CodFrm)
 - 🐛 修正 content.js 没有 UserAgentData 问题 ([#1183](https://github.com/scriptscat/scriptcat/pull/1183)) (by @cyfung1031)
@@ -420,7 +396,7 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 
 ### Fixed
 
-- 🐛 修复 structuredClone 错误 ([#1192](https://github.com/scriptscat/scriptcat/issues/1192)) [[265e122](https://github.com/scriptscat/scriptcat/commit/265e122342366b166d3122cc8da485cb1295b924)] (by @cyfung1031)
+- 🐛 修复 structuredClone 错误 ([#1192](https://github.com/scriptscat/scriptcat/pull/1192)) [[265e122](https://github.com/scriptscat/scriptcat/commit/265e122342366b166d3122cc8da485cb1295b924)] (by @cyfung1031)
 
 <a name="1.2.5"></a>
 
@@ -429,13 +405,13 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 ### Fixed
 
 - 🐛 修复脚本同步删除问题 [#1158](https://github.com/scriptscat/scriptcat/issues/1158) [[5e91a31](https://github.com/scriptscat/scriptcat/commit/5e91a31e02761ba8061e3de1f4d15fc1d964346c)] (by @CodFrm)
-- 🐛 兼容 TM &#x60;@match www.website.com/*&#x60; ([#1165](https://github.com/scriptscat/scriptcat/issues/1165)) [[da66ff7](https://github.com/scriptscat/scriptcat/commit/da66ff70d25c3087cb8405289dc8b14df9c15f05)] (by @cyfung1031)
+- 🐛 兼容 TM &#x60;@match www.website.com/*&#x60; ([#1165](https://github.com/scriptscat/scriptcat/pull/1165)) [[da66ff7](https://github.com/scriptscat/scriptcat/commit/da66ff70d25c3087cb8405289dc8b14df9c15f05)] (by @cyfung1031)
 - 🐛 Edge最新144版本新增允许用户脚本 [#1157](https://github.com/scriptscat/scriptcat/issues/1157) [[f7c1c73](https://github.com/scriptscat/scriptcat/commit/f7c1c730cf39cae02a9e6f815e3113ea9d2a8a05)] (by @CodFrm)
-- 🐛 修正 FileSystemObserver 未能持续监听问题 ([#1160](https://github.com/scriptscat/scriptcat/issues/1160)) [[9556769](https://github.com/scriptscat/scriptcat/commit/95567690d1bf77bfe8bedfd6a94c88949a77e115)] (by @cyfung1031)
-- 🐛 locales.ts 小修正 ([#1154](https://github.com/scriptscat/scriptcat/issues/1154)) [[1c44b68](https://github.com/scriptscat/scriptcat/commit/1c44b680dab3a95a51eb73cf92531efd0a192dc9)] (by @cyfung1031)
-- 🐛 修复弹出的更新窗口时间问题 ([#1155](https://github.com/scriptscat/scriptcat/issues/1155)) [[c17f761](https://github.com/scriptscat/scriptcat/commit/c17f761807fb9b14aff09b9b08d19e4cbe72b8a5)] (by @cyfung1031)
+- 🐛 修正 FileSystemObserver 未能持续监听问题 ([#1160](https://github.com/scriptscat/scriptcat/pull/1160)) [[9556769](https://github.com/scriptscat/scriptcat/commit/95567690d1bf77bfe8bedfd6a94c88949a77e115)] (by @cyfung1031)
+- 🐛 locales.ts 小修正 ([#1154](https://github.com/scriptscat/scriptcat/pull/1154)) [[1c44b68](https://github.com/scriptscat/scriptcat/commit/1c44b680dab3a95a51eb73cf92531efd0a192dc9)] (by @cyfung1031)
+- 🐛 修复弹出的更新窗口时间问题 ([#1155](https://github.com/scriptscat/scriptcat/pull/1155)) [[c17f761](https://github.com/scriptscat/scriptcat/commit/c17f761807fb9b14aff09b9b08d19e4cbe72b8a5)] (by @cyfung1031)
 - 🐛 修复i18n前缀语言脚本名和描述展示 [#1123](https://github.com/scriptscat/scriptcat/issues/1123) [[7ef7355](https://github.com/scriptscat/scriptcat/commit/7ef7355632fc989fa1cad44fd2069ff840bbd8df)] (by @CodFrm)
-- 🐛 处理value引用问题 [#1141](https://github.com/scriptscat/scriptcat/issues/1141) ([#1147](https://github.com/scriptscat/scriptcat/issues/1147)) [[0892fcd](https://github.com/scriptscat/scriptcat/commit/0892fcd452758030553c33ddf14f1ce4bc6d3efc)] (by @CodFrm)
+- 🐛 处理value引用问题 [#1141](https://github.com/scriptscat/scriptcat/issues/1141) ([#1147](https://github.com/scriptscat/scriptcat/pull/1147)) [[0892fcd](https://github.com/scriptscat/scriptcat/commit/0892fcd452758030553c33ddf14f1ce4bc6d3efc)] (by @CodFrm)
 
 <a name="1.2.4"></a>
 
@@ -445,8 +421,8 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 
 ### Added
 
-- ✨ 同步删除默认设置为关闭 ([#958](https://github.com/scriptscat/scriptcat/issues/958)) [[9c4c7dc](https://github.com/scriptscat/scriptcat/commit/9c4c7dc411357746db43a306d97ac41a71f2b49c)] (by @cyfung1031)
-- ✨ 编辑器支持 GM.\* ([#1129](https://github.com/scriptscat/scriptcat/issues/1129)) [[bea0192](https://github.com/scriptscat/scriptcat/commit/bea0192c6cc50eff2ed4e1cc5dcc25f36bbe10e7)] (by @cyfung1031)
+- ✨ 同步删除默认设置为关闭 ([#958](https://github.com/scriptscat/scriptcat/pull/958)) [[9c4c7dc](https://github.com/scriptscat/scriptcat/commit/9c4c7dc411357746db43a306d97ac41a71f2b49c)] (by @cyfung1031)
+- ✨ 编辑器支持 GM.\* ([#1129](https://github.com/scriptscat/scriptcat/pull/1129)) [[bea0192](https://github.com/scriptscat/scriptcat/commit/bea0192c6cc50eff2ed4e1cc5dcc25f36bbe10e7)] (by @cyfung1031)
 
 ### Changed
 
@@ -454,15 +430,15 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 
 ### Fixed
 
-- 🐛 scriptcat.d.tpl &amp; type 修正 ([#1130](https://github.com/scriptscat/scriptcat/issues/1130)) [[dd22ef5](https://github.com/scriptscat/scriptcat/commit/dd22ef544684d69e24a7aae098cb05cbab03daa8)] (by @cyfung1031)
-- 🐛 修复云同步问题 ([#1133](https://github.com/scriptscat/scriptcat/issues/1133)) [[a9383d2](https://github.com/scriptscat/scriptcat/commit/a9383d2012eb3953dc33c8886ce3891f404fa100)] (by @CodFrm)
-- 🐛 修正 &#x60;GM_addElement(&quot;tagName&quot;)&#x60; 错误 ([#1120](https://github.com/scriptscat/scriptcat/issues/1120)) [[ad19de5](https://github.com/scriptscat/scriptcat/commit/ad19de5c1793c8c079bedbf1b11c7c2ae27a469e)] (by @cyfung1031)
-- 🐛 删除清理逻辑和优化 checkuserscript 逻辑 ([#1113](https://github.com/scriptscat/scriptcat/issues/1113)) [[e635911](https://github.com/scriptscat/scriptcat/commit/e635911a3c11c3cb8acd1cfd507cb777e5ee7236)] (by @CodFrm)
+- 🐛 scriptcat.d.tpl &amp; type 修正 ([#1130](https://github.com/scriptscat/scriptcat/pull/1130)) [[dd22ef5](https://github.com/scriptscat/scriptcat/commit/dd22ef544684d69e24a7aae098cb05cbab03daa8)] (by @cyfung1031)
+- 🐛 修复云同步问题 ([#1133](https://github.com/scriptscat/scriptcat/pull/1133)) [[a9383d2](https://github.com/scriptscat/scriptcat/commit/a9383d2012eb3953dc33c8886ce3891f404fa100)] (by @CodFrm)
+- 🐛 修正 &#x60;GM_addElement(&quot;tagName&quot;)&#x60; 错误 ([#1120](https://github.com/scriptscat/scriptcat/pull/1120)) [[ad19de5](https://github.com/scriptscat/scriptcat/commit/ad19de5c1793c8c079bedbf1b11c7c2ae27a469e)] (by @cyfung1031)
+- 🐛 删除清理逻辑和优化 checkuserscript 逻辑 ([#1113](https://github.com/scriptscat/scriptcat/pull/1113)) [[e635911](https://github.com/scriptscat/scriptcat/commit/e635911a3c11c3cb8acd1cfd507cb777e5ee7236)] (by @CodFrm)
 
 ### Miscellaneous
 
-- 🏷️ typescript 修订 ([#1127](https://github.com/scriptscat/scriptcat/issues/1127)) [[b455724](https://github.com/scriptscat/scriptcat/commit/b4557244191018c18d5ce8ea8e8627bcfb7f7cdd)] (by @cyfung1031)
-- 📝 example 注释补充 ([#1131](https://github.com/scriptscat/scriptcat/issues/1131)) [[292549e](https://github.com/scriptscat/scriptcat/commit/292549ed0f65952fe9f269aace23eefc7d6a3a0f)] (by @cyfung1031)
+- 🏷️ typescript 修订 ([#1127](https://github.com/scriptscat/scriptcat/pull/1127)) [[b455724](https://github.com/scriptscat/scriptcat/commit/b4557244191018c18d5ce8ea8e8627bcfb7f7cdd)] (by @cyfung1031)
+- 📝 example 注释补充 ([#1131](https://github.com/scriptscat/scriptcat/pull/1131)) [[292549e](https://github.com/scriptscat/scriptcat/commit/292549ed0f65952fe9f269aace23eefc7d6a3a0f)] (by @cyfung1031)
 
 <a name="1.2.3"></a>
 
@@ -476,11 +452,11 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 
 ### Fixed
 
-- 🐛 early 脚本处理 url 匹配问题 ([#1096](https://github.com/scriptscat/scriptcat/issues/1096)) [[a77effb](https://github.com/scriptscat/scriptcat/commit/a77effbab5ab4d1752065ef943d9c050ff99c066)] (by @CodFrm)
-- 🐛 处理弹出的更新窗口显示时间过短的问题 ([#1088](https://github.com/scriptscat/scriptcat/issues/1088)) [[b2b2d5c](https://github.com/scriptscat/scriptcat/commit/b2b2d5c41ff70ee5430f7d8d156f480ac8fc3a1a)] (by @cyfung1031)
-- 🐛 修复开启用户脚本通知显示异常的问题 ([#1086](https://github.com/scriptscat/scriptcat/issues/1086)) ([959c4db](https://github.com/scriptscat/scriptcat/commit/959c4dbed92f7bfe22a2f8ebb775c4189b5ff076))
-- 🐛 responseHeaders: &#x60;TM 兼容: \r\n&#x60; ([#1085](https://github.com/scriptscat/scriptcat/issues/1085)) [[15232c8](https://github.com/scriptscat/scriptcat/commit/15232c8543d93abfdafa1353d39d8a15d1dc385f)] (by @cyfung1031)
-- 🐛 处理 GM xhr 的问题 ([#1082](https://github.com/scriptscat/scriptcat/issues/1082)) [[3d987c3](https://github.com/scriptscat/scriptcat/commit/3d987c300242a3c765146359c35ecd6d998f792c)] (by @CodFrm)
+- 🐛 early 脚本处理 url 匹配问题 ([#1096](https://github.com/scriptscat/scriptcat/pull/1096)) [[a77effb](https://github.com/scriptscat/scriptcat/commit/a77effbab5ab4d1752065ef943d9c050ff99c066)] (by @CodFrm)
+- 🐛 处理弹出的更新窗口显示时间过短的问题 ([#1088](https://github.com/scriptscat/scriptcat/pull/1088)) [[b2b2d5c](https://github.com/scriptscat/scriptcat/commit/b2b2d5c41ff70ee5430f7d8d156f480ac8fc3a1a)] (by @cyfung1031)
+- 🐛 修复开启用户脚本通知显示异常的问题 ([#1086](https://github.com/scriptscat/scriptcat/pull/1086)) ([959c4db](https://github.com/scriptscat/scriptcat/commit/959c4dbed92f7bfe22a2f8ebb775c4189b5ff076))
+- 🐛 responseHeaders: &#x60;TM 兼容: \r\n&#x60; ([#1085](https://github.com/scriptscat/scriptcat/pull/1085)) [[15232c8](https://github.com/scriptscat/scriptcat/commit/15232c8543d93abfdafa1353d39d8a15d1dc385f)] (by @cyfung1031)
+- 🐛 处理 GM xhr 的问题 ([#1082](https://github.com/scriptscat/scriptcat/pull/1082)) [[3d987c3](https://github.com/scriptscat/scriptcat/commit/3d987c300242a3c765146359c35ecd6d998f792c)] (by @CodFrm)
 
 ### Miscellaneous
 
@@ -494,11 +470,11 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 
 ### Fixed
 
-- 🐛 修复后台频繁同步的问题 ([#1076](https://github.com/scriptscat/scriptcat/issues/1076)) [[45dc39b](https://github.com/scriptscat/scriptcat/commit/45dc39baa0f3326cf12e97312ab632dc46ba40f2)] (by @CodFrm)
+- 🐛 修复后台频繁同步的问题 ([#1076](https://github.com/scriptscat/scriptcat/pull/1076)) [[45dc39b](https://github.com/scriptscat/scriptcat/commit/45dc39baa0f3326cf12e97312ab632dc46ba40f2)] (by @CodFrm)
 - 🐛 修复特殊 tab 处理的问题 [#1066](https://github.com/scriptscat/scriptcat/issues/1066) ([50904fb](https://github.com/scriptscat/scriptcat/commit/50904fb46efdea10fd57677bc2d28c770b47e861))
 - 🐛 修复无 匹配规则 的脚本处理 [#1071](https://github.com/scriptscat/scriptcat/issues/1071) ([560cdc0](https://github.com/scriptscat/scriptcat/commit/560cdc01fc0fc27fb7d0e3b877c63ba431206668))
 - 🐛 修复 ci 打包删除掉了 background 的可选权限问题 [[1f002f0](https://github.com/scriptscat/scriptcat/commit/1f002f0edf9892f023ae93b8522ff7c5e4a96559)] (by @CodFrm)
-- 🐛 fix ignore discarded tab ([#1058](https://github.com/scriptscat/scriptcat/issues/1058)) [[6165bf4](https://github.com/scriptscat/scriptcat/commit/6165bf48eb1d53ede0561c85c30135446c2ff882)] (by @cyfung1031)
+- 🐛 fix ignore discarded tab ([#1058](https://github.com/scriptscat/scriptcat/pull/1058)) [[6165bf4](https://github.com/scriptscat/scriptcat/commit/6165bf48eb1d53ede0561c85c30135446c2ff882)] (by @cyfung1031)
 
 <a name="1.2.1"></a>
 
@@ -508,16 +484,16 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 
 ### Added
 
-- ✨ 添加后台运行选项 ([#1048](https://github.com/scriptscat/scriptcat/issues/1048)) [[626e84d](https://github.com/scriptscat/scriptcat/commit/626e84dbd4dda0731e0a5ffdbdf71ae10e884489)] (by @CodFrm)
+- ✨ 添加后台运行选项 ([#1048](https://github.com/scriptscat/scriptcat/pull/1048)) [[626e84d](https://github.com/scriptscat/scriptcat/commit/626e84dbd4dda0731e0a5ffdbdf71ae10e884489)] (by @CodFrm)
 
 ### Fixed
 
-- 🐛 修复 document.write 导致消息监听重置的问题 ([#1055](https://github.com/scriptscat/scriptcat/issues/1055)) [[1f3a3ec](https://github.com/scriptscat/scriptcat/commit/1f3a3ec335ed4b519599e9aa3036c66b6f0d10b2)] (by @CodFrm)
+- 🐛 修复 document.write 导致消息监听重置的问题 ([#1055](https://github.com/scriptscat/scriptcat/pull/1055)) [[1f3a3ec](https://github.com/scriptscat/scriptcat/commit/1f3a3ec335ed4b519599e9aa3036c66b6f0d10b2)] (by @CodFrm)
 - 🐛 修复列表视图筛选功能 [[e272dc6](https://github.com/scriptscat/scriptcat/commit/e272dc6ed151c15a1ef785b70ae100cb9e74a5dd)] (by @CodFrm)
-- 🐛 处理 early 中的 UserAgentData ([#1045](https://github.com/scriptscat/scriptcat/issues/1045)) [[b4e08a8](https://github.com/scriptscat/scriptcat/commit/b4e08a812a08f42037837bbee54610ebc565063f)] (by @CodFrm)
-- 🐛 恢复 GM_openInTab 的 useOpen 选项 [#1043](https://github.com/scriptscat/scriptcat/issues/1043) ([#1044](https://github.com/scriptscat/scriptcat/issues/1044)) [[7f30198](https://github.com/scriptscat/scriptcat/commit/7f30198909824871e694d5ffbe7088e44a6d0b45)] (by @cyfung1031)
-- 🐛 修复 userScripts 未定义的问题 ([#1041](https://github.com/scriptscat/scriptcat/issues/1041)) [[4f2deda](https://github.com/scriptscat/scriptcat/commit/4f2deda69aa6aae7f6e791be1cd965a440b80e33)] (by @cyfung1031)
-- 🐛 修正&#x60;AppContext&#x60;错误引用&#x60;&quot;monaco-editor&quot;&#x60; ([#983](https://github.com/scriptscat/scriptcat/issues/983)) [[4b8dae1](https://github.com/scriptscat/scriptcat/commit/4b8dae1f49208d13c4d19c4c627762fc1b04ea5e)] (by @cyfung1031)
+- 🐛 处理 early 中的 UserAgentData ([#1045](https://github.com/scriptscat/scriptcat/pull/1045)) [[b4e08a8](https://github.com/scriptscat/scriptcat/commit/b4e08a812a08f42037837bbee54610ebc565063f)] (by @CodFrm)
+- 🐛 恢复 GM_openInTab 的 useOpen 选项 [#1043](https://github.com/scriptscat/scriptcat/issues/1043) ([#1044](https://github.com/scriptscat/scriptcat/pull/1044)) [[7f30198](https://github.com/scriptscat/scriptcat/commit/7f30198909824871e694d5ffbe7088e44a6d0b45)] (by @cyfung1031)
+- 🐛 修复 userScripts 未定义的问题 ([#1041](https://github.com/scriptscat/scriptcat/pull/1041)) [[4f2deda](https://github.com/scriptscat/scriptcat/commit/4f2deda69aa6aae7f6e791be1cd965a440b80e33)] (by @cyfung1031)
+- 🐛 修正&#x60;AppContext&#x60;错误引用&#x60;&quot;monaco-editor&quot;&#x60; ([#983](https://github.com/scriptscat/scriptcat/pull/983)) [[4b8dae1](https://github.com/scriptscat/scriptcat/commit/4b8dae1f49208d13c4d19c4c627762fc1b04ea5e)] (by @cyfung1031)
 
 **Full changelog:** [Compare v1.2.0...v1.2.1](https://github.com/scriptscat/scriptcat/compare/v1.2.0...v1.2.1)
 
@@ -527,27 +503,27 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 
 本次更新带来了脚本列表侧边栏、卡片视图、更友好的检查更新逻辑和编辑器配置等功能，注入与运行稳定性大幅提升，并修复 CSP、沙盒、GM API 等问题，同时带来性能与结构优化。
 
-更多详细内容请看 v1.2.0-beta.x 的更新日志 和 [v1.2](https://docs.scriptcat.org/docs/change/v1.2/) 文档。
+更多详细内容请看 v1.2.0-beta.x 的更新日志。
 
 ### 🚀 主要新功能
 
-- ✨ 脚本列表侧边栏 [#794](https://github.com/scriptscat/scriptcat/issues/794) (by @CodFrm)
-- ✨ 卡片视图 [#860](https://github.com/scriptscat/scriptcat/issues/860) (by @CodFrm)
-- ✨ 更友好的检查更新逻辑 [#755](https://github.com/scriptscat/scriptcat/issues/755) (by @cyfung1031)
+- ✨ 脚本列表侧边栏 [#794](https://github.com/scriptscat/scriptcat/pull/794) (by @CodFrm)
+- ✨ 卡片视图 [#860](https://github.com/scriptscat/scriptcat/pull/860) (by @CodFrm)
+- ✨ 更友好的检查更新逻辑 [#755](https://github.com/scriptscat/scriptcat/pull/755) (by @cyfung1031)
 - ✨ 增加编辑器配置和编辑器类型定义 [#708](https://github.com/scriptscat/scriptcat/pull/708) (by @CodFrm)
-- ✨ 在 popup 显示脚本数量 ([#973](https://github.com/scriptscat/scriptcat/issues/973)) [[1134586](https://github.com/scriptscat/scriptcat/commit/1134586ff040ffc0cdddd3538e9ec493950c948a)] (by @cyfung1031)
+- ✨ 在 popup 显示脚本数量 ([#973](https://github.com/scriptscat/scriptcat/pull/973)) [[1134586](https://github.com/scriptscat/scriptcat/commit/1134586ff040ffc0cdddd3538e9ec493950c948a)] (by @cyfung1031)
 - ✨ 增加布局菜单隐藏代码侧边栏 [#689](https://github.com/scriptscat/scriptcat/issues/689) [[dd64da7](https://github.com/scriptscat/scriptcat/commit/dd64da719c081acbf21645e2b1e1f38653ffae8c)]
-- ✨ 增加 SC 版本检查按钮 ([#795](https://github.com/scriptscat/scriptcat/issues/795)) [[1680c66](https://github.com/scriptscat/scriptcat/commit/1680c66099120c0e497c1a1f5321f38fe0160ea0)] (by @cyfung1031)
+- ✨ 增加 SC 版本检查按钮 ([#795](https://github.com/scriptscat/scriptcat/pull/795)) [[1680c66](https://github.com/scriptscat/scriptcat/commit/1680c66099120c0e497c1a1f5321f38fe0160ea0)] (by @cyfung1031)
 - ✨ 添加卸载扩展后的调查页面 [[6404c8f](https://github.com/scriptscat/scriptcat/commit/6404c8f74aff09b15725a92f8afdfc0d71ac188f)]
 
 ### 🧩 GM API 变更
 
-- ✨ 支持 inject into，现在可以将脚本注入到 content 环境中了 [#711](https://github.com/scriptscat/scriptcat/issues/711)
+- ✨ 支持 inject into，现在可以将脚本注入到 content 环境中了 [#711](https://github.com/scriptscat/scriptcat/pull/711)
 - ✨ GM_openInTab 支持置顶窗口、在隐身窗口打开等参数 [#788](https://github.com/scriptscat/scriptcat/pull/788) (by @cyfung1031)
 - ✨ GM_registerMenuCommand 支持二级菜单和分隔线 [#831](https://github.com/scriptscat/scriptcat/pull/831) (by @cyfung1031)
 - 🗑 删除 GM_openInTab 的 useOpen 选项 [#867](https://github.com/scriptscat/scriptcat/pull/867)
-- ♻️ 调整 `@connect` 逻辑 ([#969](https://github.com/scriptscat/scriptcat/issues/969)) [[67914d2](https://github.com/scriptscat/scriptcat/commit/67914d2b7d57fa9c69706ae57ee5d3400c2643f9)] (by @cyfung1031)
-- ♻️ 重构 `GM_xmlhttpRequest` 及相关代码 ([#901](https://github.com/scriptscat/scriptcat/issues/901)) [[fabd2e9](https://github.com/scriptscat/scriptcat/commit/fabd2e944235b460bc73df346b79d23ee4540af7)] (by @cyfung1031)
+- ♻️ 调整 `@connect` 逻辑 ([#969](https://github.com/scriptscat/scriptcat/pull/969)) [[67914d2](https://github.com/scriptscat/scriptcat/commit/67914d2b7d57fa9c69706ae57ee5d3400c2643f9)] (by @cyfung1031)
+- ♻️ 重构 `GM_xmlhttpRequest` 及相关代码 ([#901](https://github.com/scriptscat/scriptcat/pull/901)) [[fabd2e9](https://github.com/scriptscat/scriptcat/commit/fabd2e944235b460bc73df346b79d23ee4540af7)] (by @cyfung1031)
 
 ### 其它
 
@@ -579,13 +555,13 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 
 ### Added
 
-- ✨ 增加自定义编辑器配置和编辑器类型定义 ([#708](https://github.com/scriptscat/scriptcat/issues/708)) [[49eb379](https://github.com/scriptscat/scriptcat/commit/49eb3794774790d61c3ef787c865a9ba6fe82841)]
+- ✨ 增加自定义编辑器配置和编辑器类型定义 ([#708](https://github.com/scriptscat/scriptcat/pull/708)) [[49eb379](https://github.com/scriptscat/scriptcat/commit/49eb3794774790d61c3ef787c865a9ba6fe82841)]
 
 ### Fixed
 
 - 🐛 修复低版本浏览器的兼容性问题 [#715](https://github.com/scriptscat/scriptcat/issues/715) [[4da8068](https://github.com/scriptscat/scriptcat/commit/4da806879c2b170672814d02e6f8ed98c9fae35b)]
 - 💄 优化弹出窗口过小时弹出菜单显示问题 ([288650e](https://github.com/scriptscat/scriptcat/commit/288650e5e4cbdc3fa8658f0754ce427a1b3dec5a))
-- 🐛 修复 N 个问题 ([#710](https://github.com/scriptscat/scriptcat/issues/710)) [[6a2027a](https://github.com/scriptscat/scriptcat/commit/6a2027ac0bb5e0ed625df570240d068a98a34b31)] (by @WhiteSevs)
+- 🐛 修复 N 个问题 ([#710](https://github.com/scriptscat/scriptcat/pull/710)) [[6a2027a](https://github.com/scriptscat/scriptcat/commit/6a2027ac0bb5e0ed625df570240d068a98a34b31)] (by @WhiteSevs)
 
 ### Miscellaneous
 
@@ -602,9 +578,9 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 - ✨ 添加脚本运行环境设置 [#628](https://github.com/scriptscat/scriptcat/issues/628) [[0d4a89e](https://github.com/scriptscat/scriptcat/commit/0d4a89efaecf0331dcc7fbb6df006b93a1525846)]
 - ✨ 当没有后台脚本时默认收起 [#626](https://github.com/scriptscat/scriptcat/issues/626) ([9d0aac6](https://github.com/scriptscat/scriptcat/commit/9d0aac6aae11b96707ca1f7c024a24e9d55f217b))
 - ✨ 支持 Dropbox [#575](https://github.com/scriptscat/scriptcat/issues/575) [[2c66f21](https://github.com/scriptscat/scriptcat/commit/2c66f21f5118bd83a0eaa0f1baa3a31f2233e5b2)]
-- ✨ 优化 external.Tampermonkey 当 TM 和 SC 同时启动时，如 TM 没有安装，则查 SC 的安装状态 ([#703](https://github.com/scriptscat/scriptcat/issues/703)) [[d0115c3](https://github.com/scriptscat/scriptcat/commit/d0115c33657260d803b6091139601b1b20407d4e)] (by @cyfung1031)
-- ✨ 新增 @early-start 实现比页面更快加载 ([#649](https://github.com/scriptscat/scriptcat/issues/649)) [[eb097dd](https://github.com/scriptscat/scriptcat/commit/eb097dd146dcd6f8ca712ed883571dbfb3d09f20)]
-- ✨ 全局代码搜索 ([#662](https://github.com/scriptscat/scriptcat/issues/662)) [[f8eafb7](https://github.com/scriptscat/scriptcat/commit/f8eafb7f955dad62c1b41ac477e929bf00c65982)] (by @RenjiYuusei)
+- ✨ 优化 external.Tampermonkey 当 TM 和 SC 同时启动时，如 TM 没有安装，则查 SC 的安装状态 ([#703](https://github.com/scriptscat/scriptcat/pull/703)) [[d0115c3](https://github.com/scriptscat/scriptcat/commit/d0115c33657260d803b6091139601b1b20407d4e)] (by @cyfung1031)
+- ✨ 新增 @early-start 实现比页面更快加载 ([#649](https://github.com/scriptscat/scriptcat/pull/649)) [[eb097dd](https://github.com/scriptscat/scriptcat/commit/eb097dd146dcd6f8ca712ed883571dbfb3d09f20)]
+- ✨ 全局代码搜索 ([#662](https://github.com/scriptscat/scriptcat/pull/662)) [[f8eafb7](https://github.com/scriptscat/scriptcat/commit/f8eafb7f955dad62c1b41ac477e929bf00c65982)] (by @RenjiYuusei)
 - ✨ 添加卸载扩展后的调查页面 [[6404c8f](https://github.com/scriptscat/scriptcat/commit/6404c8f74aff09b15725a92f8afdfc0d71ac188f)]
 - 📝 修改安装打开的页面和命名空间 ([6f2f000](https://github.com/scriptscat/scriptcat/commit/6f2f000612908b7a88f6b70c2831092805c63bc7))
 - ✨ 添加移动端安装二维码 ([348237c](https://github.com/scriptscat/scriptcat/commit/348237c7ce9771c69025386926b1f73710cf6f42))
@@ -614,36 +590,36 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 - 🐛 修复网络无法访问安装中间页时无法触发安装的问题 [#705](https://github.com/scriptscat/scriptcat/issues/705) [[5f1e292](https://github.com/scriptscat/scriptcat/commit/5f1e2929d79c470ba4427c3cce01f5cd184a839b)]
 - 🐛 处理`@match *://*domain/*`的表达式 [[039b445](https://github.com/scriptscat/scriptcat/commit/039b4454148947cd3c74de82b87804ee9815e60c)]
 - 🐛 修复扩展环境沙盒穿透问题 [#700](https://github.com/scriptscat/scriptcat/issues/700) [[a1a868d](https://github.com/scriptscat/scriptcat/commit/a1a868dfe3199e666fe2bcb65cfb2ad0ad3d699b)]
-- ✏️ backgroud -&gt; background ([#698](https://github.com/scriptscat/scriptcat/issues/698)) [[2594075](https://github.com/scriptscat/scriptcat/commit/2594075c4a50f4c79fa46bcda08d7b0cbcfe723c)] (by @cyfung1031)
-- ✏️ CrhomeStorage -&gt; ChromeStorage ([#693](https://github.com/scriptscat/scriptcat/issues/693)) [[64c536d](https://github.com/scriptscat/scriptcat/commit/64c536dbd5fcb4c29eebc1109202bab69aaa3ee2)] (by @cyfung1031)
-- 🐛 修复 GM.getTab、GM.getTabs ([#683](https://github.com/scriptscat/scriptcat/issues/683)) [[31de256](https://github.com/scriptscat/scriptcat/commit/31de256f02b5b61e27f0eec9ea673248ba8faa32)] (by @WhiteSevs)
-- 🐛 修正 finalUrl 缺失域名 ([#656](https://github.com/scriptscat/scriptcat/issues/656)) [[545d7c8](https://github.com/scriptscat/scriptcat/commit/545d7c8c0dd69c83bd2f0353518aafe6af81c0f4)] (by @cyfung1031)
+- ✏️ backgroud -&gt; background ([#698](https://github.com/scriptscat/scriptcat/pull/698)) [[2594075](https://github.com/scriptscat/scriptcat/commit/2594075c4a50f4c79fa46bcda08d7b0cbcfe723c)] (by @cyfung1031)
+- ✏️ CrhomeStorage -&gt; ChromeStorage ([#693](https://github.com/scriptscat/scriptcat/pull/693)) [[64c536d](https://github.com/scriptscat/scriptcat/commit/64c536dbd5fcb4c29eebc1109202bab69aaa3ee2)] (by @cyfung1031)
+- 🐛 修复 GM.getTab、GM.getTabs ([#683](https://github.com/scriptscat/scriptcat/pull/683)) [[31de256](https://github.com/scriptscat/scriptcat/commit/31de256f02b5b61e27f0eec9ea673248ba8faa32)] (by @WhiteSevs)
+- 🐛 修正 finalUrl 缺失域名 ([#656](https://github.com/scriptscat/scriptcat/pull/656)) [[545d7c8](https://github.com/scriptscat/scriptcat/commit/545d7c8c0dd69c83bd2f0353518aafe6af81c0f4)] (by @cyfung1031)
 - 🐛 兼容较低的浏览器内核 [#647](https://github.com/scriptscat/scriptcat/issues/647) ([bba12d2](https://github.com/scriptscat/scriptcat/commit/bba12d23f04759cb9b7fdb63f0d95ae515ee94a9))
-- 🐛 修正 finalUrl 缺失域名 ([#656](https://github.com/scriptscat/scriptcat/issues/656)) [[3ed018a](https://github.com/scriptscat/scriptcat/commit/3ed018a7a54803fcf2e1791316e0166ed0b52007)] (by @cyfung1031)
+- 🐛 修正 finalUrl 缺失域名 ([#656](https://github.com/scriptscat/scriptcat/pull/656)) [[3ed018a](https://github.com/scriptscat/scriptcat/commit/3ed018a7a54803fcf2e1791316e0166ed0b52007)] (by @cyfung1031)
 - 💚 修复 react/jsx-no-literals lint 问题 [[017b608](https://github.com/scriptscat/scriptcat/commit/017b60886be601e3e0e1719cf249da32d5686c30)]
 - 🐛 兼容较低的浏览器内核 [#647](https://github.com/scriptscat/scriptcat/issues/647) [[0e2f817](https://github.com/scriptscat/scriptcat/commit/0e2f8173c8b44bd6ad44bdffc73fa302a96a058e)]
-- 🐛 优化 window.external 注入 ([#646](https://github.com/scriptscat/scriptcat/issues/646)) [[0b2668a](https://github.com/scriptscat/scriptcat/commit/0b2668aadcab35a33ff9abc4bd030dffb87ea168)] (by @cyfung1031)
+- 🐛 优化 window.external 注入 ([#646](https://github.com/scriptscat/scriptcat/pull/646)) [[0b2668a](https://github.com/scriptscat/scriptcat/commit/0b2668aadcab35a33ff9abc4bd030dffb87ea168)] (by @cyfung1031)
 - 🐛 修复网盘鉴权打开页面无法自动关闭的问题 [[7748088](https://github.com/scriptscat/scriptcat/commit/7748088e63c1fc660b6a6ae5613cf04f9da99b8c)]
 - 🐛 修复`@connect` \*不生效的问题 [#623](https://github.com/scriptscat/scriptcat/issues/623) [[76481c8](https://github.com/scriptscat/scriptcat/commit/76481c845b34414a7f15ed18ec61f7dff7eef091)]
-- 🐛 添加单元测试和修复`@exclude` 问题 ([#618](https://github.com/scriptscat/scriptcat/issues/618)) [[0046bb7](https://github.com/scriptscat/scriptcat/commit/0046bb78800a2c46edaac785b8e9592327772a3b)] (by @cyfung1031)
+- 🐛 添加单元测试和修复`@exclude` 问题 ([#618](https://github.com/scriptscat/scriptcat/pull/618)) [[0046bb7](https://github.com/scriptscat/scriptcat/commit/0046bb78800a2c46edaac785b8e9592327772a3b)] (by @cyfung1031)
 - 🐛 修复某些.user.js 链接无法安装脚本的问题 [#599](https://github.com/scriptscat/scriptcat/issues/599) [[ccd2639](https://github.com/scriptscat/scriptcat/commit/ccd2639858f0f3cde28f284376fe8ed998d935ae)]
 - 🐛 修复新建脚本失败 [[d42d6e7](https://github.com/scriptscat/scriptcat/commit/d42d6e7d408a84674facf9ab0da6eac0e384502f)]
-- 🐛 metadata 修正 ([#610](https://github.com/scriptscat/scriptcat/issues/610)) [[4d98cce](https://github.com/scriptscat/scriptcat/commit/4d98cce0ca1281cc58f551ea4e6700e340780d3f)] (by @cyfung1031)
-- 🐛 Popup Badge 修正 ([#605](https://github.com/scriptscat/scriptcat/issues/605)) [[eff9230](https://github.com/scriptscat/scriptcat/commit/eff92309de99abb0cf48ef4727afaa113bc2fbb6)] (by @cyfung1031)
-- 🐛 ScriptEditor.tsx 修正 ([#603](https://github.com/scriptscat/scriptcat/issues/603)) [[a9aadba](https://github.com/scriptscat/scriptcat/commit/a9aadba372b813c16bdc5f0aeb07c68981f48c63)] (by @cyfung1031)
-- 🐛 代码檢視器&amp;编辑器 CSS 修正 ([#602](https://github.com/scriptscat/scriptcat/issues/602)) [[2e86785](https://github.com/scriptscat/scriptcat/commit/2e8678513efaccd42c8dc2aa89f8b76679aa8420)] (by @cyfung1031)
-- 🐛 修复 getFaviconFromDomain 的并发问题 ([#597](https://github.com/scriptscat/scriptcat/issues/597)) [[1872fe1](https://github.com/scriptscat/scriptcat/commit/1872fe165ab204b155a56f037c111d2d7776c2b9)] (by @cyfung1031)
-- 🐛 修复多窗口时打开 tab 出错的问题 [#586](https://github.com/scriptscat/scriptcat/issues/586) [[54c1da2](https://github.com/scriptscat/scriptcat/commit/54c1da29c2bd8bd8f5ef2d85b7aed8b334de296f)]
-- 🐛 修复 openerTabId 兼容问题 ([#586](https://github.com/scriptscat/scriptcat/issues/586)) [[b861fc8](https://github.com/scriptscat/scriptcat/commit/b861fc8620e53b885cad98db03f1dd10ec9d296c)] (by @cyfung1031)
+- 🐛 metadata 修正 ([#610](https://github.com/scriptscat/scriptcat/pull/610)) [[4d98cce](https://github.com/scriptscat/scriptcat/commit/4d98cce0ca1281cc58f551ea4e6700e340780d3f)] (by @cyfung1031)
+- 🐛 Popup Badge 修正 ([#605](https://github.com/scriptscat/scriptcat/pull/605)) [[eff9230](https://github.com/scriptscat/scriptcat/commit/eff92309de99abb0cf48ef4727afaa113bc2fbb6)] (by @cyfung1031)
+- 🐛 ScriptEditor.tsx 修正 ([#603](https://github.com/scriptscat/scriptcat/pull/603)) [[a9aadba](https://github.com/scriptscat/scriptcat/commit/a9aadba372b813c16bdc5f0aeb07c68981f48c63)] (by @cyfung1031)
+- 🐛 代码檢視器&amp;编辑器 CSS 修正 ([#602](https://github.com/scriptscat/scriptcat/pull/602)) [[2e86785](https://github.com/scriptscat/scriptcat/commit/2e8678513efaccd42c8dc2aa89f8b76679aa8420)] (by @cyfung1031)
+- 🐛 修复 getFaviconFromDomain 的并发问题 ([#597](https://github.com/scriptscat/scriptcat/pull/597)) [[1872fe1](https://github.com/scriptscat/scriptcat/commit/1872fe165ab204b155a56f037c111d2d7776c2b9)] (by @cyfung1031)
+- 🐛 修复多窗口时打开 tab 出错的问题 [#586](https://github.com/scriptscat/scriptcat/pull/586) [[54c1da2](https://github.com/scriptscat/scriptcat/commit/54c1da29c2bd8bd8f5ef2d85b7aed8b334de296f)]
+- 🐛 修复 openerTabId 兼容问题 ([#586](https://github.com/scriptscat/scriptcat/pull/586)) [[b861fc8](https://github.com/scriptscat/scriptcat/commit/b861fc8620e53b885cad98db03f1dd10ec9d296c)] (by @cyfung1031)
 
 ### Miscellaneous
 
-- 📝 Create README_RU.md and CONTRIBUTING_RU.md ([#678](https://github.com/scriptscat/scriptcat/issues/678)) [[597ab03](https://github.com/scriptscat/scriptcat/commit/597ab0378fe5ced01637cf411326ef7845b8ce2b)] (by @Ioann)
-- 👷 兼容性调整（pack.js 兼容性） ([#669](https://github.com/scriptscat/scriptcat/issues/669)) [[fec45e6](https://github.com/scriptscat/scriptcat/commit/fec45e6606a609b10b79c58d2fcba02c2ce71e16)] (by @cyfung1031)
-- 🌐 Refines and expands Vietnamese locale ([#661](https://github.com/scriptscat/scriptcat/issues/661)) [[6847a59](https://github.com/scriptscat/scriptcat/commit/6847a596c4b06c75e13594ef60e4b9dfa5718cf3)] (by @RenjiYuusei)
-- 🌐 翻译修正 ([#635](https://github.com/scriptscat/scriptcat/issues/635)) [[19296de](https://github.com/scriptscat/scriptcat/commit/19296de6a3815e5965eb33401a55da9b2bd22bb4)] (by @cyfung1031)
+- 📝 Create README_RU.md and CONTRIBUTING_RU.md ([#678](https://github.com/scriptscat/scriptcat/pull/678)) [[597ab03](https://github.com/scriptscat/scriptcat/commit/597ab0378fe5ced01637cf411326ef7845b8ce2b)] (by @vanja-san)
+- 👷 兼容性调整（pack.js 兼容性） ([#669](https://github.com/scriptscat/scriptcat/pull/669)) [[fec45e6](https://github.com/scriptscat/scriptcat/commit/fec45e6606a609b10b79c58d2fcba02c2ce71e16)] (by @cyfung1031)
+- 🌐 Refines and expands Vietnamese locale ([#661](https://github.com/scriptscat/scriptcat/pull/661)) [[6847a59](https://github.com/scriptscat/scriptcat/commit/6847a596c4b06c75e13594ef60e4b9dfa5718cf3)] (by @RenjiYuusei)
+- 🌐 翻译修正 ([#635](https://github.com/scriptscat/scriptcat/pull/635)) [[19296de](https://github.com/scriptscat/scriptcat/commit/19296de6a3815e5965eb33401a55da9b2bd22bb4)] (by @cyfung1031)
 - 🌐 修复新手引导 i18n 问题 [#627](https://github.com/scriptscat/scriptcat/issues/627) [[9683f96](https://github.com/scriptscat/scriptcat/commit/9683f965400ab6a2bac15349aca4335911766eac)]
-- 👷 pack.js 代码优化 ([#615](https://github.com/scriptscat/scriptcat/issues/615)) [[870dd9b](https://github.com/scriptscat/scriptcat/commit/870dd9bc6b7eff3eceefa915452e773ec0565180)] (by @cyfung1031)
+- 👷 pack.js 代码优化 ([#615](https://github.com/scriptscat/scriptcat/pull/615)) [[870dd9b](https://github.com/scriptscat/scriptcat/commit/870dd9bc6b7eff3eceefa915452e773ec0565180)] (by @cyfung1031)
 
 ## 1.0.2 (2025-08-25)
 
@@ -651,13 +627,13 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 
 ### Changed
 
-- 🎨 优化窗口打开逻辑 [[87ba23a](https://github.com/scriptscat/scriptcat/commit/87ba23a0f1a1829fbddcec2d4ad21e28787ddf2a)] (by 王一之)
-- 🎨 增强 chrome.tabs.create 兼容性 ([#639](https://github.com/scriptscat/scriptcat/issues/639)) [[ac0d7de](https://github.com/scriptscat/scriptcat/commit/ac0d7deb5957ea71579ef7a44594a75300e1cca6)] (by @cyfung1031)
+- 🎨 优化窗口打开逻辑 [[87ba23a](https://github.com/scriptscat/scriptcat/commit/87ba23a0f1a1829fbddcec2d4ad21e28787ddf2a)] (by @CodFrm)
+- 🎨 增强 chrome.tabs.create 兼容性 ([#639](https://github.com/scriptscat/scriptcat/pull/639)) [[ac0d7de](https://github.com/scriptscat/scriptcat/commit/ac0d7deb5957ea71579ef7a44594a75300e1cca6)] (by @cyfung1031)
 
 ### Fixed
 
-- 🐛 兼容较低的浏览器内核 [#647](https://github.com/scriptscat/scriptcat/issues/647) [[bba12d2](https://github.com/scriptscat/scriptcat/commit/bba12d23f04759cb9b7fdb63f0d95ae515ee94a9)] (by 王一之)
-- 🐛 修正 finalUrl 缺失域名 ([#656](https://github.com/scriptscat/scriptcat/issues/656)) [[545d7c8](https://github.com/scriptscat/scriptcat/commit/545d7c8c0dd69c83bd2f0353518aafe6af81c0f4)] (by @cyfung1031)
+- 🐛 兼容较低的浏览器内核 [#647](https://github.com/scriptscat/scriptcat/issues/647) [[bba12d2](https://github.com/scriptscat/scriptcat/commit/bba12d23f04759cb9b7fdb63f0d95ae515ee94a9)] (by @CodFrm)
+- 🐛 修正 finalUrl 缺失域名 ([#656](https://github.com/scriptscat/scriptcat/pull/656)) [[545d7c8](https://github.com/scriptscat/scriptcat/commit/545d7c8c0dd69c83bd2f0353518aafe6af81c0f4)] (by @cyfung1031)
 
 ## 1.0.1 (2025-08-16)
 
@@ -680,56 +656,56 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 
 - ✨ 优化日志打印 [[8693b93](https://github.com/scriptscat/scriptcat/commit/8693b9338bdd916ffad58572949e67d14cc2c109)]
 - ✨ 实现异步 GM 函数 ([8caebe9](https://github.com/scriptscat/scriptcat/commit/8caebe9ae4f6f6b304b54cbb870a4cebd6341704))
-- ✨ 链接导入脚本时可以按回车键确定 ([#537](https://github.com/scriptscat/scriptcat/issues/537)) [[45a17df](https://github.com/scriptscat/scriptcat/commit/45a17df8f35a943a489c0f5980ac3f65fb0e8e5f)] (by @TC999)
+- ✨ 链接导入脚本时可以按回车键确定 ([#537](https://github.com/scriptscat/scriptcat/pull/537)) [[45a17df](https://github.com/scriptscat/scriptcat/commit/45a17df8f35a943a489c0f5980ac3f65fb0e8e5f)] (by @TC999)
 - ✨ 增加 Prettier 的 ESLint 统一代码格式化风格 [[0f84a19](https://github.com/scriptscat/scriptcat/commit/0f84a19c42823baab60f2b379d187073be7879f9)]
 - ✨ 安装/更新脚本时增加下拉框 [#508](https://github.com/scriptscat/scriptcat/issues/508) [[790584d](https://github.com/scriptscat/scriptcat/commit/790584d078eb4bbf2179aec5297c5574d7b30167)]
 - ✨ 增加脚本单独的检查更新选项 [#508](https://github.com/scriptscat/scriptcat/issues/508) ([41ac880](https://github.com/scriptscat/scriptcat/commit/41ac880855fafe3a4e7a87cc05169f77d8a8f59c))
-- ✨ 实现异步 GM 函数 ([#492](https://github.com/scriptscat/scriptcat/issues/492)) [[cb8edf7](https://github.com/scriptscat/scriptcat/commit/cb8edf7809667068f4a2682afba82bc24302d717)] (by @cyfung1031)
-- ✨ 支持 GoogleDrive ([#490](https://github.com/scriptscat/scriptcat/issues/490)) [[dc38f7f](https://github.com/scriptscat/scriptcat/commit/dc38f7f38fca13febe197a3ced4e817cacec5920)] (by @wangyizhi)
+- ✨ 实现异步 GM 函数 ([#492](https://github.com/scriptscat/scriptcat/pull/492)) [[cb8edf7](https://github.com/scriptscat/scriptcat/commit/cb8edf7809667068f4a2682afba82bc24302d717)] (by @cyfung1031)
+- ✨ 支持 GoogleDrive ([#490](https://github.com/scriptscat/scriptcat/pull/490)) [[dc38f7f](https://github.com/scriptscat/scriptcat/commit/dc38f7f38fca13febe197a3ced4e817cacec5920)] (by @CodFrm)
 - ✨ 增加 UserConfig 顺序 [[1874a35](https://github.com/scriptscat/scriptcat/commit/1874a3520668edc6ba947f8deb12148b5c5befa9)]
 - ✨ 关闭时的不再检查更新 [#562](https://github.com/scriptscat/scriptcat/issues/562) [[25cec66](https://github.com/scriptscat/scriptcat/commit/25cec66ee81192c6898b20ff133c78ad15039a84)]
-- ✨ 最后更新增加 Tooltip ([#564](https://github.com/scriptscat/scriptcat/issues/564)) [[39ede21](https://github.com/scriptscat/scriptcat/commit/39ede219157840d2de5b4a846ab339612db8fb94)] (by @cyfung1031)
+- ✨ 最后更新增加 Tooltip ([#564](https://github.com/scriptscat/scriptcat/pull/564)) [[39ede21](https://github.com/scriptscat/scriptcat/commit/39ede219157840d2de5b4a846ab339612db8fb94)] (by @cyfung1031)
 - ✨ 增加徽标和菜单设置并调整设置页面 [#573](https://github.com/scriptscat/scriptcat/issues/573) [[23e9b19](https://github.com/scriptscat/scriptcat/commit/23e9b19912c64ed2dafeabd66513519e1465b00e)]
-- ⚡ 优化资源加载, 并行加载异步资源 ([#574](https://github.com/scriptscat/scriptcat/issues/574)) ([5910c0b](https://github.com/scriptscat/scriptcat/commit/5910c0b3baf540aeb1f12fed5a4796eef3dec71c)) by @zhangenming
+- ⚡ 优化资源加载, 并行加载异步资源 ([#574](https://github.com/scriptscat/scriptcat/pull/574)) ([5910c0b](https://github.com/scriptscat/scriptcat/commit/5910c0b3baf540aeb1f12fed5a4796eef3dec71c)) by @zhangenming
 - ✨ 开启开关单独控制隐身模式与主窗口 [#571](https://github.com/scriptscat/scriptcat/issues/571) ([38a33b1](https://github.com/scriptscat/scriptcat/commit/38a33b107275be0e1b2aa31eaa2055939c5356f0))
-- ✨ Ctrl+Enter 确定导入 [#537](https://github.com/scriptscat/scriptcat/issues/537) [[06a7a01](https://github.com/scriptscat/scriptcat/commit/06a7a01f0ff82b5d99b558fdff29bc45524b7501)]
+- ✨ Ctrl+Enter 确定导入 [#537](https://github.com/scriptscat/scriptcat/pull/537) [[06a7a01](https://github.com/scriptscat/scriptcat/commit/06a7a01f0ff82b5d99b558fdff29bc45524b7501)]
 - ✨ 优化安装、权限等的打开窗口交互 ([0d9ba53](https://github.com/scriptscat/scriptcat/commit/0d9ba53ba3b42f948eb82b34a7257eb46b973055))
 - ✨ 安装本地脚本时可以进行监听 [#275](https://github.com/scriptscat/scriptcat/issues/275) ([d9b0eee](https://github.com/scriptscat/scriptcat/commit/d9b0eeede1a8b114f79a43fade99d825323c63f6))
 
 ### Changed
 
 - ⚡ 优化脚本资源加载 ([4651ae4](https://github.com/scriptscat/scriptcat/commit/4651ae4964a94af83a5cc23c02be4b351db7dce9))
-- ⚡ 强化错误检查，加入自定义 esline-rules ([#542](https://github.com/scriptscat/scriptcat/issues/542)) [[c5ac3e3](https://github.com/scriptscat/scriptcat/commit/c5ac3e34176b10ab5f52e705da3d0764aae5519d)] (by @cyfung1031)
-- ⚡ React 優化 ([#530](https://github.com/scriptscat/scriptcat/issues/530)) [[45f73b7](https://github.com/scriptscat/scriptcat/commit/45f73b72b2a907d7e74929a571b24160982edbbb)] (by @cyfung1031)
-- ♻️ 重构 MainWorld 沙盒 proxyContext（效能优化，保持 TM 沙盒行为） ([#524](https://github.com/scriptscat/scriptcat/issues/524)) [[331087c](https://github.com/scriptscat/scriptcat/commit/331087c2e86580fc514fe5ffb4c2b1e665d4da71)] (by @cyfung1031)
-- ⚡ React 元件 key ([#526](https://github.com/scriptscat/scriptcat/issues/526)) [[df995ed](https://github.com/scriptscat/scriptcat/commit/df995ed2e63800cf523e8ba868bed991829894ef)] (by @cyfung1031)
-- 💄 调整 UI ([#523](https://github.com/scriptscat/scriptcat/issues/523)) [[ec1fcd2](https://github.com/scriptscat/scriptcat/commit/ec1fcd27083dce2b988e9aecade215f097978c8e)] (by @rkscv)
-- ⚡ GM 优化 及其他更新 ([#519](https://github.com/scriptscat/scriptcat/issues/519)) [[3d3be2c](https://github.com/scriptscat/scriptcat/commit/3d3be2ccae3a5218ecca91605f6b483a8d9aa2e4)] (by @cyfung1031)
-- ⚡ GM 注入优化 ([#517](https://github.com/scriptscat/scriptcat/issues/517)) [[1d6d52a](https://github.com/scriptscat/scriptcat/commit/1d6d52af3ff75cf547216284e0e837f3a44e7639)] (by @cyfung1031)
-- ⚡ 輕微調整 ([#512](https://github.com/scriptscat/scriptcat/issues/512)) [[b3ceea3](https://github.com/scriptscat/scriptcat/commit/b3ceea35edb29bf735cb75f216c041d18cf901d3)] (by @cyfung1031)
-- 📝 更新文档 ([#488](https://github.com/scriptscat/scriptcat/issues/488)) ([89b9848](https://github.com/scriptscat/scriptcat/commit/89b984866e90f0fd610da973b0952d801fe07a27))
-- ⚡ TreeShaking ([#509](https://github.com/scriptscat/scriptcat/issues/509)) [[4e70591](https://github.com/scriptscat/scriptcat/commit/4e705916a406d13eb09ee1aa2839b6ffeb484222)] (by @cyfung1031)
-- ⚡ Tree Shaking ([#505](https://github.com/scriptscat/scriptcat/issues/505)) [[05a71f0](https://github.com/scriptscat/scriptcat/commit/05a71f0afe7087f90c7be9c3a694986b8f0f65f8)] (by @cyfung1031)
+- ⚡ 强化错误检查，加入自定义 esline-rules ([#542](https://github.com/scriptscat/scriptcat/pull/542)) [[c5ac3e3](https://github.com/scriptscat/scriptcat/commit/c5ac3e34176b10ab5f52e705da3d0764aae5519d)] (by @cyfung1031)
+- ⚡ React 優化 ([#530](https://github.com/scriptscat/scriptcat/pull/530)) [[45f73b7](https://github.com/scriptscat/scriptcat/commit/45f73b72b2a907d7e74929a571b24160982edbbb)] (by @cyfung1031)
+- ♻️ 重构 MainWorld 沙盒 proxyContext（效能优化，保持 TM 沙盒行为） ([#524](https://github.com/scriptscat/scriptcat/pull/524)) [[331087c](https://github.com/scriptscat/scriptcat/commit/331087c2e86580fc514fe5ffb4c2b1e665d4da71)] (by @cyfung1031)
+- ⚡ React 元件 key ([#526](https://github.com/scriptscat/scriptcat/pull/526)) [[df995ed](https://github.com/scriptscat/scriptcat/commit/df995ed2e63800cf523e8ba868bed991829894ef)] (by @cyfung1031)
+- 💄 调整 UI ([#523](https://github.com/scriptscat/scriptcat/pull/523)) [[ec1fcd2](https://github.com/scriptscat/scriptcat/commit/ec1fcd27083dce2b988e9aecade215f097978c8e)] (by @rkscv)
+- ⚡ GM 优化 及其他更新 ([#519](https://github.com/scriptscat/scriptcat/pull/519)) [[3d3be2c](https://github.com/scriptscat/scriptcat/commit/3d3be2ccae3a5218ecca91605f6b483a8d9aa2e4)] (by @cyfung1031)
+- ⚡ GM 注入优化 ([#517](https://github.com/scriptscat/scriptcat/pull/517)) [[1d6d52a](https://github.com/scriptscat/scriptcat/commit/1d6d52af3ff75cf547216284e0e837f3a44e7639)] (by @cyfung1031)
+- ⚡ 輕微調整 ([#512](https://github.com/scriptscat/scriptcat/pull/512)) [[b3ceea3](https://github.com/scriptscat/scriptcat/commit/b3ceea35edb29bf735cb75f216c041d18cf901d3)] (by @cyfung1031)
+- 📝 更新文档 ([#488](https://github.com/scriptscat/scriptcat/pull/488)) ([89b9848](https://github.com/scriptscat/scriptcat/commit/89b984866e90f0fd610da973b0952d801fe07a27))
+- ⚡ TreeShaking ([#509](https://github.com/scriptscat/scriptcat/pull/509)) [[4e70591](https://github.com/scriptscat/scriptcat/commit/4e705916a406d13eb09ee1aa2839b6ffeb484222)] (by @cyfung1031)
+- ⚡ Tree Shaking ([#505](https://github.com/scriptscat/scriptcat/pull/505)) [[05a71f0](https://github.com/scriptscat/scriptcat/commit/05a71f0afe7087f90c7be9c3a694986b8f0f65f8)] (by @cyfung1031)
 - 🎨 修改.d.ts [#475](https://github.com/scriptscat/scriptcat/issues/475) [[a3adc00](https://github.com/scriptscat/scriptcat/commit/a3adc00708232835463d8f2ac6c49d7de259cb4f)]
-- ⚡ 加快 Render ([#491](https://github.com/scriptscat/scriptcat/issues/491)) [[1b266be](https://github.com/scriptscat/scriptcat/commit/1b266bec9b17053ea046f25ce0aab2f32afb6e9c)] (by @cyfung1031)
+- ⚡ 加快 Render ([#491](https://github.com/scriptscat/scriptcat/pull/491)) [[1b266be](https://github.com/scriptscat/scriptcat/commit/1b266bec9b17053ea046f25ce0aab2f32afb6e9c)] (by @cyfung1031)
 - 🎨 修复 eslint 问题 ([f49e20f](https://github.com/scriptscat/scriptcat/commit/f49e20faa78ca377f3404323cd13a5a7a5c27dca))
 - ♻️ 调整打开更新页面代码 [[9ea0708](https://github.com/scriptscat/scriptcat/commit/9ea0708a4d6c793caf4cbfe9b760db1fbdc1b453)]
-- ⚡ TimeoutError 判斷 ([#565](https://github.com/scriptscat/scriptcat/issues/565)) [[6a9a830](https://github.com/scriptscat/scriptcat/commit/6a9a8309379f5406a29aa8bee6ad8de106c85f57)] (by @cyfung1031)
-- ⚡ 修正 ScriptList 重绘、图标显示等问题 + 其他视觉元素修改 ([#559](https://github.com/scriptscat/scriptcat/issues/559)) [[f9e6c44](https://github.com/scriptscat/scriptcat/commit/f9e6c44358757e904d58df4e91f67215fc9278ad)] (by @cyfung1031)
-- ⚡ 修改 messageFlag 格式避免与其他页面代码衝突 ([#561](https://github.com/scriptscat/scriptcat/issues/561)) [[182a631](https://github.com/scriptscat/scriptcat/commit/182a631788b779a61aa126776b3edad4434a898e)] (by @cyfung1031)
-- ♻️ xhr 原生 response 只取一次 ([#550](https://github.com/scriptscat/scriptcat/issues/550)) [3a8a464]
+- ⚡ TimeoutError 判斷 ([#565](https://github.com/scriptscat/scriptcat/pull/565)) [[6a9a830](https://github.com/scriptscat/scriptcat/commit/6a9a8309379f5406a29aa8bee6ad8de106c85f57)] (by @cyfung1031)
+- ⚡ 修正 ScriptList 重绘、图标显示等问题 + 其他视觉元素修改 ([#559](https://github.com/scriptscat/scriptcat/pull/559)) [[f9e6c44](https://github.com/scriptscat/scriptcat/commit/f9e6c44358757e904d58df4e91f67215fc9278ad)] (by @cyfung1031)
+- ⚡ 修改 messageFlag 格式避免与其他页面代码衝突 ([#561](https://github.com/scriptscat/scriptcat/pull/561)) [[182a631](https://github.com/scriptscat/scriptcat/commit/182a631788b779a61aa126776b3edad4434a898e)] (by @cyfung1031)
+- ♻️ xhr 原生 response 只取一次 ([#550](https://github.com/scriptscat/scriptcat/pull/550)) [3a8a464]
 - 🎨 调整菜单选项 [#573](https://github.com/scriptscat/scriptcat/issues/573) [[3677278](https://github.com/scriptscat/scriptcat/commit/367727851faf7ec73b9d751fab5787219d77fe9a)]
 
 ### Fixed
 
 - 🐛 修复脚本列表打勾时筛选会失效的问题 [#507](https://github.com/scriptscat/scriptcat/issues/507) ([8830490](https://github.com/scriptscat/scriptcat/commit/8830490007102d91df1f7dd4647f9fdf3de1417b))
 - 🐛 脚本名宽度设置为固定宽度 [#495](https://github.com/scriptscat/scriptcat/issues/495) ([33edabd](https://github.com/scriptscat/scriptcat/commit/33edabdb7bbde618f6a88237f15fd6e87d4ee4ab))
-- 🐛 调整 init ([#543](https://github.com/scriptscat/scriptcat/issues/543)) [[0341d3c](https://github.com/scriptscat/scriptcat/commit/0341d3cf0442fc2e9c4c6dba4fbfb3a89dc522f1)] (by @cyfung1031)
-- 🐛 favicon 超时 ([#540](https://github.com/scriptscat/scriptcat/issues/540)) [[4484f01](https://github.com/scriptscat/scriptcat/commit/4484f0180895fd53c3f03045c758de8fdad49679)] (by @cyfung1031)
+- 🐛 调整 init ([#543](https://github.com/scriptscat/scriptcat/pull/543)) [[0341d3c](https://github.com/scriptscat/scriptcat/commit/0341d3cf0442fc2e9c4c6dba4fbfb3a89dc522f1)] (by @cyfung1031)
+- 🐛 favicon 超时 ([#540](https://github.com/scriptscat/scriptcat/pull/540)) [[4484f01](https://github.com/scriptscat/scriptcat/commit/4484f0180895fd53c3f03045c758de8fdad49679)] (by @cyfung1031)
 - 🐛 修复 GM download done 属性丢失的问题 [[ed465e8](https://github.com/scriptscat/scriptcat/commit/ed465e8622277643286b9d32ccb62947230f5706)]
-- 🐛 MV3 兼容 Opera 以及 Firefox 调整 ([#534](https://github.com/scriptscat/scriptcat/issues/534)) [[645a58f](https://github.com/scriptscat/scriptcat/commit/645a58f67af9f2d6b69ffbbb5e0d008dc726d80b)] (by @cyfung1031)
-- 🐛 React 代码格式 lint ([#536](https://github.com/scriptscat/scriptcat/issues/536)) [[9ab4b22](https://github.com/scriptscat/scriptcat/commit/9ab4b225e803c337bf9c86f77fc2c64200ee4635)] (by @cyfung1031)
-- 🐛 修复 textarea 占位符换行问题 ([#538](https://github.com/scriptscat/scriptcat/issues/538)) [[9de4bb6](https://github.com/scriptscat/scriptcat/commit/9de4bb6cc02ca15363a2491eee2c9b387ebf5c4b)] (by @rkscv)
+- 🐛 MV3 兼容 Opera 以及 Firefox 调整 ([#534](https://github.com/scriptscat/scriptcat/pull/534)) [[645a58f](https://github.com/scriptscat/scriptcat/commit/645a58f67af9f2d6b69ffbbb5e0d008dc726d80b)] (by @cyfung1031)
+- 🐛 React 代码格式 lint ([#536](https://github.com/scriptscat/scriptcat/pull/536)) [[9ab4b22](https://github.com/scriptscat/scriptcat/commit/9ab4b225e803c337bf9c86f77fc2c64200ee4635)] (by @cyfung1031)
+- 🐛 修复 textarea 占位符换行问题 ([#538](https://github.com/scriptscat/scriptcat/pull/538)) [[9de4bb6](https://github.com/scriptscat/scriptcat/commit/9de4bb6cc02ca15363a2491eee2c9b387ebf5c4b)] (by @rkscv)
 - 💚 修复 lint 问题 [[8cf0ce8](https://github.com/scriptscat/scriptcat/commit/8cf0ce8ebd172aec86b9f250711e4375fc00aa81)]
 - 🐛 修复 GM_cookie.set 操作 [#520](https://github.com/scriptscat/scriptcat/issues/520) [[3d49376](https://github.com/scriptscat/scriptcat/commit/3d493768678b86c0a0f48040e7670a69bd714547)]
 - 🐛 修复 finalUrl 的问题 [[93fe904](https://github.com/scriptscat/scriptcat/commit/93fe904ed3cd4e819ca4549e77d288884022e0f2)]
@@ -740,7 +716,7 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 - 🐛 兼容 TM 的 GM_info [#478](https://github.com/scriptscat/scriptcat/issues/478) [[de49c50](https://github.com/scriptscat/scriptcat/commit/de49c50f1835acdaec7c47782deb55811e676f88)]
 - 🐛 处理窄屏显示问题 [#495](https://github.com/scriptscat/scriptcat/issues/495) [[a23f6d1](https://github.com/scriptscat/scriptcat/commit/a23f6d1e12863149e026dfe1691861a17deaeed8)]
 - 🐛 处理 GM_setValue 的返回值 [#493](https://github.com/scriptscat/scriptcat/issues/493) [[dfc24a5](https://github.com/scriptscat/scriptcat/commit/dfc24a50bc71f4cb65d1e81f520ce4c350696d19)]
-- 🐛 addStyle 代碼修正 ([#500](https://github.com/scriptscat/scriptcat/issues/500)) [[1f346cc](https://github.com/scriptscat/scriptcat/commit/1f346cc64e26b148b402756731e5d22a6260ccca)] (by @cyfung1031)
+- 🐛 addStyle 代碼修正 ([#500](https://github.com/scriptscat/scriptcat/pull/500)) [[1f346cc](https://github.com/scriptscat/scriptcat/commit/1f346cc64e26b148b402756731e5d22a6260ccca)] (by @cyfung1031)
 - 🐛 修复 GM.xmlHttpRequest 的 onload 事件 [#570](https://github.com/scriptscat/scriptcat/issues/570) [[553b944](https://github.com/scriptscat/scriptcat/commit/553b9442bf21340ce32871d01309919295b946fd)]
 - 🐛 修复导出文件中的特殊字符 [#558](https://github.com/scriptscat/scriptcat/issues/558) [[17505f0](https://github.com/scriptscat/scriptcat/commit/17505f076e46249467a90a32f51b10ed3170205a)]
 - 🐛 修复编辑器在 development 模式下的问题与编辑改动问题 [[340d3cc](https://github.com/scriptscat/scriptcat/commit/340d3cca28cbef16e5a6678753d3676899760703)]
@@ -748,7 +724,7 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 - 🐛 修复资源校验问题 [#563](https://github.com/scriptscat/scriptcat/issues/563) fixed [#563](https://github.com/scriptscat/scriptcat/issues/563) [[110a772](https://github.com/scriptscat/scriptcat/commit/110a77273648f6e8fda3b1e7e9015fb885f67dec)]
 - 🐛 修复 GM_xmlhttpRequest 不支持特殊 method 的问题 [#555](https://github.com/scriptscat/scriptcat/issues/555) [[3bf4300](https://github.com/scriptscat/scriptcat/commit/3bf4300844e79963da52d278c4c90708b83d7904)]
 - 🐛 修复订阅列表显示空页面的问题 [#553](https://github.com/scriptscat/scriptcat/issues/553) [[be65405](https://github.com/scriptscat/scriptcat/commit/be65405b02c72d2b00a833bc3aa4d478279ec851)]
-- 🐛 修复下拉列表选项显示不全的问题 ([#552](https://github.com/scriptscat/scriptcat/issues/552)) ([73564d7](https://github.com/scriptscat/scriptcat/commit/73564d7dfbee2e0168c658e9b7a6802d2bab04b0))
+- 🐛 修复下拉列表选项显示不全的问题 ([#552](https://github.com/scriptscat/scriptcat/pull/552)) ([73564d7](https://github.com/scriptscat/scriptcat/commit/73564d7dfbee2e0168c658e9b7a6802d2bab04b0))
 - 🐛 修复 GM_xmlhttpRequest 的事件问题 [#549](https://github.com/scriptscat/scriptcat/issues/549) [[d25a707](https://github.com/scriptscat/scriptcat/commit/d25a707609911ff589121b18421e87edd66d255d)]
 - 🐛 处理 beta 版本打开的更新日志 [[cf699a9](https://github.com/scriptscat/scriptcat/commit/cf699a9bcdceac732f1e82a031056e1a44a73120)]
 - 🐛 修复 GM cookie list 获取不全的问题 [[3046200](https://github.com/scriptscat/scriptcat/commit/3046200562e7f92e307cb4a52e32723f67490f2d)]
@@ -762,12 +738,12 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 - 🌐 删除语言映射 ([ab66fb5](https://github.com/scriptscat/scriptcat/commit/ab66fb5eb01762299164379d151c29b8139135ad))
 - 🌐 根据前缀去匹配 ([505e112](https://github.com/scriptscat/scriptcat/commit/505e112d3ccb3365da2bb403f37bc6482a59051b))
 - ⬆️ 升级 vitest [[bbc2550](https://github.com/scriptscat/scriptcat/commit/bbc2550fe2ed5105a1d27666ec68ca484e424ac3)]
-- 🌐 增加 i18n 翻译 ([#525](https://github.com/scriptscat/scriptcat/issues/525)) [[8f677ce](https://github.com/scriptscat/scriptcat/commit/8f677cea06cc3f31902276b18112d353f4f3730e)] (by @cyfung1031)
-- 📝 修复文档 pnpm 错误 ([#527](https://github.com/scriptscat/scriptcat/issues/527)) [[324301a](https://github.com/scriptscat/scriptcat/commit/324301ab1b448e778c50bed47d40a18d9db76786)] (by @cyfung1031)
+- 🌐 增加 i18n 翻译 ([#525](https://github.com/scriptscat/scriptcat/pull/525)) [[8f677ce](https://github.com/scriptscat/scriptcat/commit/8f677cea06cc3f31902276b18112d353f4f3730e)] (by @cyfung1031)
+- 📝 修复文档 pnpm 错误 ([#527](https://github.com/scriptscat/scriptcat/pull/527)) [[324301a](https://github.com/scriptscat/scriptcat/commit/324301ab1b448e778c50bed47d40a18d9db76786)] (by @cyfung1031)
 - 🌐 修复 i18n 路径 [[4fc50cd](https://github.com/scriptscat/scriptcat/commit/4fc50cd15ed871f675ad3cdcb48fc91c0e3abd91)]
 - 🧪 添加 GM.\*的单元测试 [[4e91b36](https://github.com/scriptscat/scriptcat/commit/4e91b36b64220153fefe8b3a91575e0c302bf757)]
-- ⚡ 更快导入腳本 ([#498](https://github.com/scriptscat/scriptcat/issues/498)) ([6b7ee3d](https://github.com/scriptscat/scriptcat/commit/6b7ee3d177b7d48e59e1e31053d9007265a4d5cc))
-- ♻️ 庫引用整理 ([#494](https://github.com/scriptscat/scriptcat/issues/494)) ([55e2ecd](https://github.com/scriptscat/scriptcat/commit/55e2ecd35ffbf41a8e07eadf2da89f0afbc3685e))
+- ⚡ 更快导入腳本 ([#498](https://github.com/scriptscat/scriptcat/pull/498)) ([6b7ee3d](https://github.com/scriptscat/scriptcat/commit/6b7ee3d177b7d48e59e1e31053d9007265a4d5cc))
+- ♻️ 庫引用整理 ([#494](https://github.com/scriptscat/scriptcat/pull/494)) ([55e2ecd](https://github.com/scriptscat/scriptcat/commit/55e2ecd35ffbf41a8e07eadf2da89f0afbc3685e))
 - 🔨 添加更新日志生成脚本 ([a4f5dd4](https://github.com/scriptscat/scriptcat/commit/a4f5dd4c096a593c23a33d72a04352ceb016f50a))
 - 📝 Update README [[b1d64f0](https://github.com/scriptscat/scriptcat/commit/b1d64f011e81ebd6a07ac2cd6ee62ecb23ec1c2a)]
 - 📝 Update README ([b20e36e](https://github.com/scriptscat/scriptcat/commit/b20e36ef889bae990c765d9c361434c5261fcbd1))
@@ -778,7 +754,7 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 - 📝 Release v0.19.0-beta [[25fcffc](https://github.com/scriptscat/scriptcat/commit/25fcffcd43d5c08d77ebe32cfa6ea8eb70186038)]
 - 🌐 issue 模板提供英文版本 [[37217d4](https://github.com/scriptscat/scriptcat/commit/37217d423d7e410893c68ef74963a6c14c38fafe)]
 - 📝 调整 readme [[acb5731](https://github.com/scriptscat/scriptcat/commit/acb5731df5141052312251073e1408426242b2e4)]
-- 🌐 Update i18n README.md ([#487](https://github.com/scriptscat/scriptcat/issues/487)) [[a0d6417](https://github.com/scriptscat/scriptcat/commit/a0d641782666315eed4937d6e62bff6944d65e9d)] (by @MaxZhang)
+- 🌐 Update i18n README.md ([#487](https://github.com/scriptscat/scriptcat/pull/487)) [[a0d6417](https://github.com/scriptscat/scriptcat/commit/a0d641782666315eed4937d6e62bff6944d65e9d)] (by @maxzhang666)
 - 👷 增加.codecov.yml [[ee297d5](https://github.com/scriptscat/scriptcat/commit/ee297d520802ead748fd3969e065fb19b42ca87f)]
 - 🌐 更新翻译 [[82214d0](https://github.com/scriptscat/scriptcat/commit/82214d09fa0696fe3366277ca21ae80164dea676)]
 - 🌐 处理默认翻译问题 英语以中文为基础，其它语言以英文为基础 ([70a739c](https://github.com/scriptscat/scriptcat/commit/70a739ce25f89286f9289e70d5183278f1893572))
@@ -797,8 +773,8 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 - ✨ 脚本编辑列表增加脚本搜索与批量置顶 [#462](https://github.com/scriptscat/scriptcat/issues/462) [[7c6ba17](https://github.com/scriptscat/scriptcat/commit/7c6ba1783275fbdd60c74170d5374826100e183d)]
 - ✨ 根据浏览器内核版本显示对应的提示 [[b0cb2b9](https://github.com/scriptscat/scriptcat/commit/b0cb2b9c76019059beb6eb7f73eeeccd1097adfc)]
 - ✨ 脚本编辑列表中新增删除脚本按钮 [#466](https://github.com/scriptscat/scriptcat/issues/466) [[4042845](https://github.com/scriptscat/scriptcat/commit/40428457a75d5879d99e6b0e5438993404c61ad6)]
-- ✨ 新增脚本储存面板支持批量编辑 ([#458](https://github.com/scriptscat/scriptcat/issues/458)) [[1d7800a](https://github.com/scriptscat/scriptcat/commit/1d7800a8e9576638a746c0cbafb3e3a663cd37d0)] (by @DreamNya)
-- ✨ 实现手动调整脚本执行顺序 ([#452](https://github.com/scriptscat/scriptcat/issues/452)) [[c6728c3](https://github.com/scriptscat/scriptcat/commit/c6728c33296683a42b8b7388b885edefb3422a02)] (by @DreamNya)
+- ✨ 新增脚本储存面板支持批量编辑 ([#458](https://github.com/scriptscat/scriptcat/pull/458)) [[1d7800a](https://github.com/scriptscat/scriptcat/commit/1d7800a8e9576638a746c0cbafb3e3a663cd37d0)] (by @DreamNya)
+- ✨ 实现手动调整脚本执行顺序 ([#452](https://github.com/scriptscat/scriptcat/pull/452)) [[c6728c3](https://github.com/scriptscat/scriptcat/commit/c6728c33296683a42b8b7388b885edefb3422a02)] (by @DreamNya)
 
 ### Changed
 
@@ -810,12 +786,12 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 
 - 🐛 修复 i18n 在没有支持语言下无法保存的问题 [#485](https://github.com/scriptscat/scriptcat/issues/485) Fixed the issue that i18n cannot be saved without supporting languages [[5c012a3](https://github.com/scriptscat/scriptcat/commit/5c012a3ce3c679c323983340ac2dad6ab3188fd2)]
 - 🐛 修复错误的 UserConfig 会导致脚本无法加载的问题 [#483](https://github.com/scriptscat/scriptcat/issues/483) fixed [#483](https://github.com/scriptscat/scriptcat/issues/483) [[bdc681b](https://github.com/scriptscat/scriptcat/commit/bdc681bc9ead6e37063b41edf880e0c82cbbb888)]
-- 🐛 固定 downloadMode 在 GM_info 總是 &quot;native&quot; ([#476](https://github.com/scriptscat/scriptcat/issues/476)) [[9c016db](https://github.com/scriptscat/scriptcat/commit/9c016db35beb763f00e45fdd5ce280edd48254bf)] (by @cyfung1031)
+- 🐛 固定 downloadMode 在 GM_info 總是 &quot;native&quot; ([#476](https://github.com/scriptscat/scriptcat/pull/476)) [[9c016db](https://github.com/scriptscat/scriptcat/commit/9c016db35beb763f00e45fdd5ce280edd48254bf)] (by @cyfung1031)
 - 🐛 修复列项高度不一致的问题 [#459](https://github.com/scriptscat/scriptcat/issues/459) fixed [#459](https://github.com/scriptscat/scriptcat/issues/459) [[2a1d3eb](https://github.com/scriptscat/scriptcat/commit/2a1d3eb1cc861e846a1ec11e1c6fb85dc07ff0b9)]
-- 🐛 修正 GM_addElement 中 textContent 的處理 ([#463](https://github.com/scriptscat/scriptcat/issues/463)) [[aba6caa](https://github.com/scriptscat/scriptcat/commit/aba6caa3c895e21071eddca6182ed69b6b3de07e)] (by @cyfung1031)
-- 🐛 GM_addStyle 文檔及類型補充 ([#465](https://github.com/scriptscat/scriptcat/issues/465)) [[0977759](https://github.com/scriptscat/scriptcat/commit/09777599feed3fa59ec55122f4f3ecfd107b6b58)] (by @cyfung1031)
+- 🐛 修正 GM_addElement 中 textContent 的處理 ([#463](https://github.com/scriptscat/scriptcat/pull/463)) [[aba6caa](https://github.com/scriptscat/scriptcat/commit/aba6caa3c895e21071eddca6182ed69b6b3de07e)] (by @cyfung1031)
+- 🐛 GM_addStyle 文檔及類型補充 ([#465](https://github.com/scriptscat/scriptcat/pull/465)) [[0977759](https://github.com/scriptscat/scriptcat/commit/09777599feed3fa59ec55122f4f3ecfd107b6b58)] (by @cyfung1031)
 - 🐛 修复 notification icon 问题 [#454](https://github.com/scriptscat/scriptcat/issues/454) [[64fe88e](https://github.com/scriptscat/scriptcat/commit/64fe88eefb7f1d0843dc505a19652d162502c3ed)]
-- 🐛 修复 popup 新版本提示样式 ([#453](https://github.com/scriptscat/scriptcat/issues/453)) [[068ebc5](https://github.com/scriptscat/scriptcat/commit/068ebc52e1c471a805416acebd96ee79db6c1383)] (by @DreamNya)
+- 🐛 修复 popup 新版本提示样式 ([#453](https://github.com/scriptscat/scriptcat/pull/453)) [[068ebc5](https://github.com/scriptscat/scriptcat/commit/068ebc52e1c471a805416acebd96ee79db6c1383)] (by @DreamNya)
 
 ### Miscellaneous
 
@@ -823,11 +799,11 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 - 🌐 恢复低版本浏览器提示 [[e624bfc](https://github.com/scriptscat/scriptcat/commit/e624bfcdcc18ee182273d0fbe50a8f07976610b0)]
 - 🌐 增加日语、德语翻译并设置默认语言为 English [#485](https://github.com/scriptscat/scriptcat/issues/485) Add Japanese and German translations and set the default language to English [[6a7f3a8](https://github.com/scriptscat/scriptcat/commit/6a7f3a8c7c1b7fb25248018184ace526b5e56765)]
 - 📄 添加低版本浏览器提示 [[679b38c](https://github.com/scriptscat/scriptcat/commit/679b38c3db3b5332e1c4c0b68f78c177a9df7e00)]
-- ⚡ 修正雙重 Promise (double-wrapped) ([#482](https://github.com/scriptscat/scriptcat/issues/482)) [[c0e76ca](https://github.com/scriptscat/scriptcat/commit/c0e76ca79667cfb6732ea377569dbd5a169903eb)] (by @cyfung1031)
-- ⚡ loadScriptFavicons 可異步更新不用 await ([#479](https://github.com/scriptscat/scriptcat/issues/479)) [[c1164ce](https://github.com/scriptscat/scriptcat/commit/c1164ce4f5723f8a5a95e208047e89d039cd618a)] (by @cyfung1031)
-- 🌐 翻譯修正 ([#477](https://github.com/scriptscat/scriptcat/issues/477)) [[948e113](https://github.com/scriptscat/scriptcat/commit/948e113d8e57f1c27817240063df9f4f88dfdc8e)] (by @cyfung1031)
-- 🌐 en translation improvements ([#469](https://github.com/scriptscat/scriptcat/issues/469)) [[976020b](https://github.com/scriptscat/scriptcat/commit/976020bde5bbae50735e4403190e85b3817c8529)] (by @Yay295)
-- ⚡ 优化 GM_download 实现方式 ([#455](https://github.com/scriptscat/scriptcat/issues/455)) [[a345e97](https://github.com/scriptscat/scriptcat/commit/a345e97a613fdda31a464f72c3deb4b13a6a5e31)] (by @DreamNya)
+- ⚡ 修正雙重 Promise (double-wrapped) ([#482](https://github.com/scriptscat/scriptcat/pull/482)) [[c0e76ca](https://github.com/scriptscat/scriptcat/commit/c0e76ca79667cfb6732ea377569dbd5a169903eb)] (by @cyfung1031)
+- ⚡ loadScriptFavicons 可異步更新不用 await ([#479](https://github.com/scriptscat/scriptcat/pull/479)) [[c1164ce](https://github.com/scriptscat/scriptcat/commit/c1164ce4f5723f8a5a95e208047e89d039cd618a)] (by @cyfung1031)
+- 🌐 翻譯修正 ([#477](https://github.com/scriptscat/scriptcat/pull/477)) [[948e113](https://github.com/scriptscat/scriptcat/commit/948e113d8e57f1c27817240063df9f4f88dfdc8e)] (by @cyfung1031)
+- 🌐 en translation improvements ([#469](https://github.com/scriptscat/scriptcat/pull/469)) [[976020b](https://github.com/scriptscat/scriptcat/commit/976020bde5bbae50735e4403190e85b3817c8529)] (by @Yay295)
+- ⚡ 优化 GM_download 实现方式 ([#455](https://github.com/scriptscat/scriptcat/pull/455)) [[a345e97](https://github.com/scriptscat/scriptcat/commit/a345e97a613fdda31a464f72c3deb4b13a6a5e31)] (by @DreamNya)
 - 🌐 添加繁体中文翻译 [[510f228](https://github.com/scriptscat/scriptcat/commit/510f22824b593d65f7cd45ba9577812dfca63c3b)]
 - 🌐 处理 i18n 问题 [#456](https://github.com/scriptscat/scriptcat/issues/456) [[c70ca42](https://github.com/scriptscat/scriptcat/commit/c70ca42fbed6a162c9dfb100584cc86b0201a3ee)]
 
@@ -874,7 +850,7 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 ### Added
 
 - ✨ 优化更新日志打开逻辑 [[859a516](https://github.com/scriptscat/scriptcat/commit/859a516a3d6cf56c26c55099a60e15a52b031845)]
-- ✨ GM_notification 适配参数 tag、url 及 onclick 的回调函数的参数 ([#431](https://github.com/scriptscat/scriptcat/issues/431)) by @WhiteSevs [[ba044de](https://github.com/scriptscat/scriptcat/commit/ba044deba28265e96b20b7862755d9e9ccd286dd)]
+- ✨ GM_notification 适配参数 tag、url 及 onclick 的回调函数的参数 ([#431](https://github.com/scriptscat/scriptcat/pull/431)) [[ba044de](https://github.com/scriptscat/scriptcat/commit/ba044deba28265e96b20b7862755d9e9ccd286dd)] (by @WhiteSevs)
 
 ### Fixed
 
@@ -915,7 +891,7 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 
 - ✨ 弹出页面增加快速检查脚本更新 [#375](https://github.com/scriptscat/scriptcat/issues/375) [[4807f76](https://github.com/scriptscat/scriptcat/commit/4807f760aa559d02d480589c27113ab6fa623e19)]
 - ✨ 站点匹配在列表里可以展示并支持点击 [#419](https://github.com/scriptscat/scriptcat/issues/419) [[661b7b0](https://github.com/scriptscat/scriptcat/commit/661b7b02a594e7a1a18cb17847582c4e5e4e5944)]
-- ✨ 云同步同步脚本顺序与是否开启 [#253](https://github.com/scriptscat/scriptcat/issues/253) [#381](https://github.com/scriptscat/scriptcat/issues/381) ([#421](https://github.com/scriptscat/scriptcat/issues/421)) [[fb7e7fc](https://github.com/scriptscat/scriptcat/commit/fb7e7fc94447b2360027a4c22a34f5fb0b9d8e96)]
+- ✨ 云同步同步脚本顺序与是否开启 [#253](https://github.com/scriptscat/scriptcat/issues/253) [#381](https://github.com/scriptscat/scriptcat/issues/381) ([#421](https://github.com/scriptscat/scriptcat/pull/421)) [[fb7e7fc](https://github.com/scriptscat/scriptcat/commit/fb7e7fc94447b2360027a4c22a34f5fb0b9d8e96)]
 - ✨ 显示当前正在编辑的脚本名字 [#105](https://github.com/scriptscat/scriptcat/issues/105) [[1316e98](https://github.com/scriptscat/scriptcat/commit/1316e9850f7ab8197682372fd821725a5ea196d3)]
 - ✨ 增加黑名单页面提示 [[8ffd017](https://github.com/scriptscat/scriptcat/commit/8ffd017eba5be5605c2fea0298f25aee3a5c6572)]
 - ✨ 实现网站黑名单功能 [#230](https://github.com/scriptscat/scriptcat/issues/230) [[aec3d4b](https://github.com/scriptscat/scriptcat/commit/aec3d4b7659cd7a73d23d2506770af51bdb295c2)]
@@ -942,10 +918,10 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 
 ### Added
 
-- ✨ 实现 CAT_registerMenuInput 支持快捷输入交互 ([#411](https://github.com/scriptscat/scriptcat/issues/411)) by @DreamNya [[79cb27c](https://github.com/scriptscat/scriptcat/commit/79cb27ca08804b3b818cb8bdc3c8682c425d1cc0)]
+- ✨ 实现 CAT_registerMenuInput 支持快捷输入交互 ([#411](https://github.com/scriptscat/scriptcat/pull/411)) by @DreamNya [[79cb27c](https://github.com/scriptscat/scriptcat/commit/79cb27ca08804b3b818cb8bdc3c8682c425d1cc0)]
 - ✨ GM_xmlhttpRequest 新增 cookiePartition 参数 by @WhiteSevs
   [[3774aa3](https://github.com/scriptscat/scriptcat/commit/3774aa3acebeadb6b08162625a9af29a9599fa96)]
-- ✨ feat: 适配 GM_deleteValue、GM_setValues 和 GM_deleteValues 单独的权限请求 by @WhiteSevs [[15b4b16](https://github.com/scriptscat/scriptcat/commit/15b4b16bfa2578985ff8281d5a0f69a16aa7f36c)]
+- ✨ feat: 适配 GM_deleteValue、GM_setValues 和 GM_deleteValues 单独的权限请求 [[15b4b16](https://github.com/scriptscat/scriptcat/commit/15b4b16bfa2578985ff8281d5a0f69a16aa7f36c)] (by @WhiteSevs)
 
 ### Fixed
 
@@ -963,12 +939,12 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 ### Added
 
 - ✨ 增加按钮可以重试数据迁移 [#409](https://github.com/scriptscat/scriptcat/issues/409) [[85a7404](https://github.com/scriptscat/scriptcat/commit/85a740497050d6347bd07ff4177b656963bba363)]
-- ✨ feat: 新增对 file://协议的文件的动态加载更新 by @WhiteSevs [[6eb5bd8](https://github.com/scriptscat/scriptcat/commit/6eb5bd83a2ebf2e083603c3e7fa6b336fc08490c)]
-- ✨ feat: 新增对 file 协议的资源或引用自动更新 by @WhiteSevs [[7a5cc21](https://github.com/scriptscat/scriptcat/commit/7a5cc21fc2d7e4270906f346d5aa61295cac52b4)]
-- ✨ feat: 适配部分 GM_info 的属性 by @WhiteSevs [[51f0ea0](https://github.com/scriptscat/scriptcat/commit/51f0ea0dc7254242c7059acf69e4479b09bd605f)]
-- ✨ feat: GM_setClipboard 支持 cb 回调函数 by @WhiteSevs [[a8373f5](https://github.com/scriptscat/scriptcat/commit/a8373f5d9798506dc5d883374b059843fd0c7a15)]
-- ✨ feat: 新增 Api 支持 GM_setValues、GM_getValues、GM_deleteValues by @WhiteSevs [[d363e42](https://github.com/scriptscat/scriptcat/commit/d363e4289306f547236c90652e514c0b9c86a2fb)]
-- ✨ feat: GM_cookie 新增配置 partitionKey.topLevelSite by @WhiteSevs [[131b31f](https://github.com/scriptscat/scriptcat/commit/131b31f325531d4f0cdc30d4bc97242f1502abed)]
+- ✨ feat: 新增对 file://协议的文件的动态加载更新 [[6eb5bd8](https://github.com/scriptscat/scriptcat/commit/6eb5bd83a2ebf2e083603c3e7fa6b336fc08490c)] (by @WhiteSevs)
+- ✨ feat: 新增对 file 协议的资源或引用自动更新 [[7a5cc21](https://github.com/scriptscat/scriptcat/commit/7a5cc21fc2d7e4270906f346d5aa61295cac52b4)] (by @WhiteSevs)
+- ✨ feat: 适配部分 GM_info 的属性 [[51f0ea0](https://github.com/scriptscat/scriptcat/commit/51f0ea0dc7254242c7059acf69e4479b09bd605f)] (by @WhiteSevs)
+- ✨ feat: GM_setClipboard 支持 cb 回调函数 [[a8373f5](https://github.com/scriptscat/scriptcat/commit/a8373f5d9798506dc5d883374b059843fd0c7a15)] (by @WhiteSevs)
+- ✨ feat: 新增 Api 支持 GM_setValues、GM_getValues、GM_deleteValues [[d363e42](https://github.com/scriptscat/scriptcat/commit/d363e4289306f547236c90652e514c0b9c86a2fb)] (by @WhiteSevs)
+- ✨ feat: GM_cookie 新增配置 partitionKey.topLevelSite [[131b31f](https://github.com/scriptscat/scriptcat/commit/131b31f325531d4f0cdc30d4bc97242f1502abed)] (by @WhiteSevs)
 - ✨ 兼容 GM_registerMenuCommand [#358](https://github.com/scriptscat/scriptcat/issues/358) [[70c59e6](https://github.com/scriptscat/scriptcat/commit/70c59e6104749f028b1bfa5cba9f65f2ad7c5be2)]
 
 ### Fixed
@@ -979,15 +955,15 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 - 🐛 修复重复监听问题 [#388](https://github.com/scriptscat/scriptcat/issues/388) [[b8735d8](https://github.com/scriptscat/scriptcat/commit/b8735d8c463341204423611465eb54312d43f067)]
 - 🐛 修复 GM_notification 无法触发 onclick [#406](https://github.com/scriptscat/scriptcat/issues/406) [[c5e766f](https://github.com/scriptscat/scriptcat/commit/c5e766fde35ae4346d249df744ccc1973f054667)]
 - 🐛 修复后台脚本读取 userConfig 的问题 [[2240a62](https://github.com/scriptscat/scriptcat/commit/2240a6294cf495fed771dfdfe9497bed86b967b3)]
-- 🐛 修复 GM_getValue 与 GM_info 问题 [#393](https://github.com/scriptscat/scriptcat/issues/393) by @WhiteSevs [[e765476](https://github.com/scriptscat/scriptcat/commit/e76547617f358cbac8be1b99eff68a44968050b9)]
-- 🐛 修复 message 不输出错误信息 by @WhiteSevs [[04bf703](https://github.com/scriptscat/scriptcat/commit/04bf7038cff1161c8242b1b93edd7f3ba5964520)]
-- 🐛 修复 GM_getTab 回调函数入参为空时的值 by @WhiteSevs [[3f3cac5](https://github.com/scriptscat/scriptcat/commit/3f3cac5feb90fcc2893824a4bc920fbeacd367de)]
-- 🐛 修复 GM_openInTab 的返回值 by @WhiteSevs [[2fa5b33](https://github.com/scriptscat/scriptcat/commit/2fa5b337df12d777479c7d896da6a98baa9b1ad2)]
-- 🐛 修复 GM.cookie 不存在 by @WhiteSevs [8889f64]
+- 🐛 修复 GM_getValue 与 GM_info 问题 [#393](https://github.com/scriptscat/scriptcat/issues/393) [[e765476](https://github.com/scriptscat/scriptcat/commit/e76547617f358cbac8be1b99eff68a44968050b9)] (by @WhiteSevs)
+- 🐛 修复 message 不输出错误信息 [[04bf703](https://github.com/scriptscat/scriptcat/commit/04bf7038cff1161c8242b1b93edd7f3ba5964520)] (by @WhiteSevs)
+- 🐛 修复 GM_getTab 回调函数入参为空时的值 [[3f3cac5](https://github.com/scriptscat/scriptcat/commit/3f3cac5feb90fcc2893824a4bc920fbeacd367de)] (by @WhiteSevs)
+- 🐛 修复 GM_openInTab 的返回值 [[2fa5b33](https://github.com/scriptscat/scriptcat/commit/2fa5b337df12d777479c7d896da6a98baa9b1ad2)] (by @WhiteSevs)
+- 🐛 修复 GM.cookie 不存在 [8889f64] (by @WhiteSevs)
 
 ### Miscellaneous
 
-- 👷 improve github actions ([#407](https://github.com/scriptscat/scriptcat/issues/407)) by @Mikachu2333 [[3970658](https://github.com/scriptscat/scriptcat/commit/3970658c67e58349c86e5e5a36a973168fbd2cce)]
+- 👷 improve github actions ([#407](https://github.com/scriptscat/scriptcat/pull/407)) by @Mikachu2333 [[3970658](https://github.com/scriptscat/scriptcat/commit/3970658c67e58349c86e5e5a36a973168fbd2cce)]
 
 <a name="0.17.0-beta.1"></a>
 
@@ -997,8 +973,8 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 
 ### Added
 
-- ✨ 实现批量脚本拖拽导入 / 批量脚本本地导入 ([#396](https://github.com/scriptscat/scriptcat/issues/396)) by @DreamNya [[178e77d](https://github.com/scriptscat/scriptcat/commit/178e77d6a779fdacb5e8d0d24b6b852f50e09f2c)]
-- ✨ 批量脚本链接导入 ([#395](https://github.com/scriptscat/scriptcat/issues/395)) by @DreamNya [[7a0f77e](https://github.com/scriptscat/scriptcat/commit/7a0f77ee9b627d007db861bebad6f656d1452453)]
+- ✨ 实现批量脚本拖拽导入 / 批量脚本本地导入 ([#396](https://github.com/scriptscat/scriptcat/pull/396)) by @DreamNya [[178e77d](https://github.com/scriptscat/scriptcat/commit/178e77d6a779fdacb5e8d0d24b6b852f50e09f2c)]
+- ✨ 批量脚本链接导入 ([#395](https://github.com/scriptscat/scriptcat/pull/395)) by @DreamNya [[7a0f77e](https://github.com/scriptscat/scriptcat/commit/7a0f77ee9b627d007db861bebad6f656d1452453)]
 
 ### Fixed
 
@@ -1015,16 +991,16 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 ### Added
 
 - ✨ 本地/链接导入 [[70554c7](https://github.com/scriptscat/scriptcat/commit/70554c7c8e90a8c81b280cb003b4be353fa45b68)]
-- ✨ 实现 @run-in / 分离隐身模式 ([#384](https://github.com/scriptscat/scriptcat/issues/384)) by @DreamNya [[865e5f6](https://github.com/scriptscat/scriptcat/commit/865e5f6717dfb4e13ce529332f1080c28b9ee005)]
-- ✨ 实现 window.close / window.focus ([#383](https://github.com/scriptscat/scriptcat/issues/383)) by @DreamNya [[bcc2a5b](https://github.com/scriptscat/scriptcat/commit/bcc2a5b17db02cf28b451a79c1f747322e6afd30)]
+- ✨ 实现 @run-in / 分离隐身模式 ([#384](https://github.com/scriptscat/scriptcat/pull/384)) by @DreamNya [[865e5f6](https://github.com/scriptscat/scriptcat/commit/865e5f6717dfb4e13ce529332f1080c28b9ee005)]
+- ✨ 实现 window.close / window.focus ([#383](https://github.com/scriptscat/scriptcat/pull/383)) by @DreamNya [[bcc2a5b](https://github.com/scriptscat/scriptcat/commit/bcc2a5b17db02cf28b451a79c1f747322e6afd30)]
 
 ### Changed
 
-- ⬆️ 更新 ESLint 依赖及规则 ([#385](https://github.com/scriptscat/scriptcat/issues/385)) by @DreamNya [[e2c860d](https://github.com/scriptscat/scriptcat/commit/e2c860df414b3415353fc84bae3d87e02417ad35)]
+- ⬆️ 更新 ESLint 依赖及规则 ([#385](https://github.com/scriptscat/scriptcat/pull/385)) by @DreamNya [[e2c860d](https://github.com/scriptscat/scriptcat/commit/e2c860df414b3415353fc84bae3d87e02417ad35)]
 
 ### Fixed
 
-- 🐛 修复 ESLint 支持 CATApi / Headers 问题 ([#386](https://github.com/scriptscat/scriptcat/issues/386)) by @DreamNya [[7cd1dcd](https://github.com/scriptscat/scriptcat/commit/7cd1dcd3dec97233df8631d02d6e5a1116074e53)]
+- 🐛 修复 ESLint 支持 CATApi / Headers 问题 ([#386](https://github.com/scriptscat/scriptcat/pull/386)) by @DreamNya [[7cd1dcd](https://github.com/scriptscat/scriptcat/commit/7cd1dcd3dec97233df8631d02d6e5a1116074e53)]
 
 <a name="0.17.0-alpha.4"></a>
 
@@ -1084,15 +1060,15 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 
 ### Changed
 
-- 🎨 (MV2) 增强 chrome.tabs.create 兼容性 ([#640](https://github.com/scriptscat/scriptcat/issues/640)) [[eb4d1ab](https://github.com/scriptscat/scriptcat/commit/eb4d1ab1dd3e298e733bb07235b1c8b2858131d1)] (by @cyfung1031)
-- ⚡ 基於 MV3 版修正小量共通功能代码 ([#614](https://github.com/scriptscat/scriptcat/issues/614)) [[51f3d0c](https://github.com/scriptscat/scriptcat/commit/51f3d0c15129444b1cdabf0a936e1f01473e03f5)] (by @cyfung1031)
+- 🎨 (MV2) 增强 chrome.tabs.create 兼容性 ([#640](https://github.com/scriptscat/scriptcat/pull/640)) [[eb4d1ab](https://github.com/scriptscat/scriptcat/commit/eb4d1ab1dd3e298e733bb07235b1c8b2858131d1)] (by @cyfung1031)
+- ⚡ 基於 MV3 版修正小量共通功能代码 ([#614](https://github.com/scriptscat/scriptcat/pull/614)) [[51f3d0c](https://github.com/scriptscat/scriptcat/commit/51f3d0c15129444b1cdabf0a936e1f01473e03f5)] (by @cyfung1031)
 
 ### Fixed
 
 - 🐛 修复 SRI 资源校验 [[d24d9ad](https://github.com/scriptscat/scriptcat/commit/d24d9ad3f924d3ec9c677f937c711e9b32f691e5)]
 - 💚 修复 lint 问题 [[2b33a70](https://github.com/scriptscat/scriptcat/commit/2b33a706a1bf80b1cc4c7b26449a371f2dc0ab99)]
 - 🐛 修复 firefox service worker csp 的问题 [#533](https://github.com/scriptscat/scriptcat/issues/533) [[a1cb2e0](https://github.com/scriptscat/scriptcat/commit/a1cb2e0318f64a7362ed7b25e29218bfb35fcde5)]
-- 🐛 修复下拉列表选项显示不全的问题 ([#552](https://github.com/scriptscat/scriptcat/issues/552)) [[73d6c65](https://github.com/scriptscat/scriptcat/commit/73d6c65bea67ce4ab382ab8619df2859738421c3)]
+- 🐛 修复下拉列表选项显示不全的问题 ([#552](https://github.com/scriptscat/scriptcat/pull/552)) [[73d6c65](https://github.com/scriptscat/scriptcat/commit/73d6c65bea67ce4ab382ab8619df2859738421c3)]
 - 🐛 设置 monaco 为英文 [[77c872d](https://github.com/scriptscat/scriptcat/commit/77c872d233c371ead9e152477cfce9c690ec2fb1)]
 
 ### Miscellaneous
@@ -1107,11 +1083,11 @@ sctl connect    # 另开一个终端，把打印的配对码填进脚本猫「�
 
 ### Fixed
 
-- 🐛 修复 Firefox 兼容问题 ([#510](https://github.com/scriptscat/scriptcat/issues/510)) [[beb385d](https://github.com/scriptscat/scriptcat/commit/beb385d69faa29493887fef5089a03344cb0d9dc)] (by @cyfung1031)
+- 🐛 修复 Firefox 兼容问题 ([#510](https://github.com/scriptscat/scriptcat/pull/510)) [[beb385d](https://github.com/scriptscat/scriptcat/commit/beb385d69faa29493887fef5089a03344cb0d9dc)] (by @cyfung1031)
 
 ### Changed
 
-- ⚡ TreeShaking ([#510](https://github.com/scriptscat/scriptcat/issues/510)) [[beb385d](https://github.com/scriptscat/scriptcat/commit/beb385d69faa29493887fef5089a03344cb0d9dc)] (by @cyfung1031)
+- ⚡ TreeShaking ([#510](https://github.com/scriptscat/scriptcat/pull/510)) [[beb385d](https://github.com/scriptscat/scriptcat/commit/beb385d69faa29493887fef5089a03344cb0d9dc)] (by @cyfung1031)
 
 ### Miscellaneous
 
@@ -1129,7 +1105,7 @@ Firefox 的 Manifest V3 版本还在筹备中。
 
 - 🐛 修复 onxxxx 问题 [[9cf59a3](https://github.com/scriptscat/scriptcat/commit/9cf59a3e26360a47feb3b95136721b56820503ca)]
 - 🐛 处理扩展降级问题 [#503](https://github.com/scriptscat/scriptcat/issues/503) [[faae3b8](https://github.com/scriptscat/scriptcat/commit/faae3b83c6bdfacc56bc7335545cb397e97dfa69)]
-- 🐛 修正垃圾打包問題 ([#501](https://github.com/scriptscat/scriptcat/issues/501)) [[3091ec0](https://github.com/scriptscat/scriptcat/commit/3091ec02e9199b9c42949b32411f641f15cda8f7)] (by @cyfung1031)
+- 🐛 修正垃圾打包問題 ([#501](https://github.com/scriptscat/scriptcat/pull/501)) [[3091ec0](https://github.com/scriptscat/scriptcat/commit/3091ec02e9199b9c42949b32411f641f15cda8f7)] (by @cyfung1031)
 - 🐛 修复 OneDrive 上传文件问题 [#366](https://github.com/scriptscat/scriptcat/issues/366) [[ad5a711](https://github.com/scriptscat/scriptcat/commit/ad5a7116c9d54b4e4a4ab53420d0e1d185612f98)]
 
 ### Miscellaneous
@@ -1144,7 +1120,7 @@ Firefox 的 Manifest V3 版本还在筹备中。
 
 ### Changed
 
-- 🎨 优化 WebDAV 密码输入，修改为密码框 ([#311](https://github.com/scriptscat/scriptcat/issues/311)) by @Przeblysk [[9f1003c](https://github.com/scriptscat/scriptcat/commit/9f1003ca18925b1c3ef8de6cd4c393d0d0f97dc3)]
+- 🎨 优化 WebDAV 密码输入，修改为密码框 ([#311](https://github.com/scriptscat/scriptcat/pull/311)) by @Przeblysk [[9f1003c](https://github.com/scriptscat/scriptcat/commit/9f1003ca18925b1c3ef8de6cd4c393d0d0f97dc3)]
 
 ### Fixed
 
@@ -1152,7 +1128,7 @@ Firefox 的 Manifest V3 版本还在筹备中。
 
 ### Miscellaneous
 
-- 🌐 添加越南语 ([#314](https://github.com/scriptscat/scriptcat/issues/314)) by @RenjiYuusei [[50c7a36](https://github.com/scriptscat/scriptcat/commit/50c7a3643400141e568d6bdc35506b93f7804635)]
+- 🌐 添加越南语 ([#314](https://github.com/scriptscat/scriptcat/pull/314)) by @RenjiYuusei [[50c7a36](https://github.com/scriptscat/scriptcat/commit/50c7a3643400141e568d6bdc35506b93f7804635)]
 
 <a name="0.16.5"></a>
 
@@ -1202,7 +1178,7 @@ Firefox 的 Manifest V3 版本还在筹备中。
 
 ## 0.16.2 (2024-04-22)
 
-> 后续主要精力将放在`Manifest V3`的支持上，本次版本主要是一些小的改进与修复，详细功能演示请看：[v0.16.2](./v0.16#v0162)
+> 后续主要精力将放在`Manifest V3`的支持上，本次版本主要是一些小的改进与修复
 
 ### Added
 
@@ -1241,7 +1217,7 @@ Firefox 的 Manifest V3 版本还在筹备中。
 - 🐛 修复 toString.call(window)返回内容不正确 [#260](https://github.com/scriptscat/scriptcat/issues/260) [[2288dae](https://github.com/scriptscat/scriptcat/commit/2288dae8d5589c97a8d2b1983fb9b97df05df04e)]
 - 🐛 修复并发 setValue 导致的数据错误 [#249](https://github.com/scriptscat/scriptcat/issues/249) [[0b4d241](https://github.com/scriptscat/scriptcat/commit/0b4d2413382d0b8c5671eb6685808c77deaf9117)]
 - 🐛 修复 vscode 同步时文件路径变更导致重复同步 [#247](https://github.com/scriptscat/scriptcat/issues/247) [[a6efaa7](https://github.com/scriptscat/scriptcat/commit/a6efaa77fe34d5f1b836e9e56e7e6c358af7e85d)]
-- 🐛 新增脚本支持顶级 await by @DreamNya [#258](https://github.com/scriptscat/scriptcat/issues/258) [[3a37af2](https://github.com/scriptscat/scriptcat/commit/3a37af2d885dc133d4ae3f82b7f9ca49d0279a5f)]
+- 🐛 新增脚本支持顶级 await by @DreamNya [#258](https://github.com/scriptscat/scriptcat/pull/258) [[3a37af2](https://github.com/scriptscat/scriptcat/commit/3a37af2d885dc133d4ae3f82b7f9ca49d0279a5f)]
 
 **Full Changelog**: [v0.16.0...v0.16.1](https://github.com/scriptscat/scriptcat/compare/v0.16.0...v0.16.1)
 
@@ -1280,7 +1256,7 @@ Firefox 的 Manifest V3 版本还在筹备中。
 - 🐛 修复 onedrive 空间问题 [#224](https://github.com/scriptscat/scriptcat/issues/224) [[0d10588](https://github.com/scriptscat/scriptcat/commit/0d1058818538a0764e9c55b3842480a202230231)]
 - 🐛 处理 onedrive e5 账号文件同步文件 [#224](https://github.com/scriptscat/scriptcat/issues/224) [[dc56ec6](https://github.com/scriptscat/scriptcat/commit/dc56ec623ad8b00976aef71df81fffdd41863180)]
 - 🐛 修复 gf logo 问题 [[092517e](https://github.com/scriptscat/scriptcat/commit/092517ebb84e9309c7577fac05ce84f6cb334d9c)]
-- 🐛 修复不同语言下 table 的宽度问题 ([#236](https://github.com/scriptscat/scriptcat/issues/236)) [[3eb84b5](https://github.com/scriptscat/scriptcat/commit/3eb84b51ad69ed5ed74181774b6a356b30fa8c36)] by [@duoluodexiaoxiaoyuan](https://github.com/duoluodexiaoxiaoyuan)
+- 🐛 修复不同语言下 table 的宽度问题 ([#236](https://github.com/scriptscat/scriptcat/pull/236)) [[3eb84b5](https://github.com/scriptscat/scriptcat/commit/3eb84b51ad69ed5ed74181774b6a356b30fa8c36)] by [@duoluodexiaoxiaoyuan](https://github.com/duoluodexiaoxiaoyuan)
 - 🐛 修复新的注入方式导致 dev 模式无法正常运行的问题 [[a96ab94](https://github.com/scriptscat/scriptcat/commit/a96ab947cfa1321adb7a560f922a1b5f85ffb21e)]
 - 🐛 优化脚本运行框架注入速度 [#232](https://github.com/scriptscat/scriptcat/issues/232) [[4cf6450](https://github.com/scriptscat/scriptcat/commit/4cf6450debe4b3a6b773459559da486f1863298f)]
 - 🐛 默认不传 origin header [#233](https://github.com/scriptscat/scriptcat/issues/233) [[9d4ebcc](https://github.com/scriptscat/scriptcat/commit/9d4ebcc7711475696613b1ed7b42256046371198)]
@@ -1326,8 +1302,8 @@ Firefox 的 Manifest V3 版本还在筹备中。
 
 ### Added
 
-- ✨ 脚本名支持 i18n ([#221](https://github.com/scriptscat/scriptcat/issues/221)) [[968122d](https://github.com/scriptscat/scriptcat/commit/968122df58592fd29b4a82b665104dd26eb8d319)] ([@LiWeny16](https://github.com/LiWeny16))
-- ✨ 脚本批量更新 ([#219](https://github.com/scriptscat/scriptcat/issues/219)) [[8d442ac](https://github.com/scriptscat/scriptcat/commit/8d442ac5c9de2ab7d6694d4b15afdf572291d75d)] ([@LiWeny16](https://github.com/LiWeny16))
+- ✨ 脚本名支持 i18n ([#221](https://github.com/scriptscat/scriptcat/pull/221)) [[968122d](https://github.com/scriptscat/scriptcat/commit/968122df58592fd29b4a82b665104dd26eb8d319)] ([@LiWeny16](https://github.com/LiWeny16))
+- ✨ 脚本批量更新 ([#219](https://github.com/scriptscat/scriptcat/pull/219)) [[8d442ac](https://github.com/scriptscat/scriptcat/commit/8d442ac5c9de2ab7d6694d4b15afdf572291d75d)] ([@LiWeny16](https://github.com/LiWeny16))
 
 ### Fixed
 
@@ -1354,7 +1330,7 @@ Firefox 的 Manifest V3 版本还在筹备中。
 
 ### Added
 
-- ✨ 将 UserConfig 暴露至 GM_info 对象中 ([#206](https://github.com/scriptscat/scriptcat/issues/206)) [[3de39e7](https://github.com/scriptscat/scriptcat/commit/3de39e78fefefafefdd4efb3e03917cb55f4e4cc)] ([@DreamNya](https://github.com/DreamNya))
+- ✨ 将 UserConfig 暴露至 GM_info 对象中 ([#206](https://github.com/scriptscat/scriptcat/pull/206)) [[3de39e7](https://github.com/scriptscat/scriptcat/commit/3de39e78fefefafefdd4efb3e03917cb55f4e4cc)] ([@DreamNya](https://github.com/DreamNya))
 
 ### Fixed
 
@@ -1375,7 +1351,7 @@ Firefox 的 Manifest V3 版本还在筹备中。
 
 ### Miscellaneous
 
-- 🌐 add english readme ([#204](https://github.com/scriptscat/scriptcat/issues/204)) [[e56d4fc](https://github.com/scriptscat/scriptcat/commit/e56d4fc6bf44cd59162e5adf9926459ec33f9217)]
+- 🌐 add english readme ([#204](https://github.com/scriptscat/scriptcat/pull/204)) [[e56d4fc](https://github.com/scriptscat/scriptcat/commit/e56d4fc6bf44cd59162e5adf9926459ec33f9217)]
 - 🌐 调整无数据的文案与 WebDAV 账号密码文案 [[9a82eac](https://github.com/scriptscat/scriptcat/commit/9a82eac94f921cc361cc9bb97431d5225599af0a)]
 
 <a name="0.14.0-beta.1"></a>
@@ -1394,7 +1370,7 @@ Firefox 的 Manifest V3 版本还在筹备中。
 
 ### Miscellaneous
 
-- 🌐 i18n 国际化 [#188](https://github.com/scriptscat/scriptcat/issues/188) ([#202](https://github.com/scriptscat/scriptcat/issues/202)) [[d0e6ef0](https://github.com/scriptscat/scriptcat/commit/d0e6ef07b33fe24416212079dfa51ed8a2cb6827)]
+- 🌐 i18n 国际化 [#188](https://github.com/scriptscat/scriptcat/issues/188) ([#202](https://github.com/scriptscat/scriptcat/pull/202)) [[d0e6ef0](https://github.com/scriptscat/scriptcat/commit/d0e6ef07b33fe24416212079dfa51ed8a2cb6827)]
 
 <a name="0.14.0-beta"></a>
 
@@ -1406,12 +1382,12 @@ Firefox 的 Manifest V3 版本还在筹备中。
 - ✨ UserConfig 支持 TextArea [[fc2134b](https://github.com/scriptscat/scriptcat/commit/fc2134bf981b69765cdc32afbf76a9909d1c6ebf)]
 - ✨ 支持暴力猴的导入格式 [[1398e59](https://github.com/scriptscat/scriptcat/commit/1398e5954c00db79c44ea5413dec9b05078971a3)]
 - ✨ match 和更新 URL 管理 [[a805dde](https://github.com/scriptscat/scriptcat/commit/a805ddebbee761ebcf21550b787ec68c737fc9fa)]
-- ✨ fileStorage API 改进 [#138](https://github.com/scriptscat/scriptcat/issues/138) ([#199](https://github.com/scriptscat/scriptcat/issues/199)) [[707d391](https://github.com/scriptscat/scriptcat/commit/707d3910a3b85d846dbcc5b27ffcec0bb117acc2)]
+- ✨ fileStorage API 改进 [#138](https://github.com/scriptscat/scriptcat/issues/138) ([#199](https://github.com/scriptscat/scriptcat/pull/199)) [[707d391](https://github.com/scriptscat/scriptcat/commit/707d3910a3b85d846dbcc5b27ffcec0bb117acc2)]
 - ✨ 脚本列表批量操作 [#164](https://github.com/scriptscat/scriptcat/issues/164) [#175](https://github.com/scriptscat/scriptcat/issues/175) [[af0ba88](https://github.com/scriptscat/scriptcat/commit/af0ba8878355d55bd1a1d4d83d9d7e2b23352fcc)]
 
 ### Fixed
 
-- 🐛 修复 tools 页面滚动条问题 ([#201](https://github.com/scriptscat/scriptcat/issues/201)) [[f3493ae](https://github.com/scriptscat/scriptcat/commit/f3493aed46166b6d0e541c7145fb6d8576968150)]
+- 🐛 修复 tools 页面滚动条问题 ([#201](https://github.com/scriptscat/scriptcat/pull/201)) [[f3493ae](https://github.com/scriptscat/scriptcat/commit/f3493aed46166b6d0e541c7145fb6d8576968150)]
 - 🐛 修复 GM_log 打印对象时报错 [[4a6516d](https://github.com/scriptscat/scriptcat/commit/4a6516df950caf024a624dea740c4595d0a93e4a)]
 - 🐛 修复 FormItem 错误导致的用户配置、储存管理等功能无法编辑的问题 [[243f90a](https://github.com/scriptscat/scriptcat/commit/243f90ac9b922183325dda0aa8b0c7df63fb8353)]
 - 🐛 修复某些.user.js url 加载错误 [[2596617](https://github.com/scriptscat/scriptcat/commit/2596617e34261e05aaa888e928c1a0f5bb0e3b12)]
