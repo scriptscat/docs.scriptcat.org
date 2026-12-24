@@ -18,7 +18,7 @@ export function Contributors({ authors }: { authors: Author[] }): JSX.Element {
         return (
           <li key={login}>
             {gone ? (
-              <span className={styles.person} role="img" aria-label={login} data-name={login}>
+              <span className={styles.person} role="img" tabIndex={0} aria-label={login} data-name={login}>
                 {face}
               </span>
             ) : (

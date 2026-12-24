@@ -146,11 +146,17 @@
   .barCompact .barText {
     flex-basis: auto;
   }
-  .barCompact .barSubtitle {
+  .barCompact :is(.barLogo, .barSubtitle) {
     display: none;
   }
   .barCompact .starBtnBar {
     width: auto;
     margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starBtn {
+    transition: none;
   }
 }

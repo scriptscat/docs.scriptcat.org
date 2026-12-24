@@ -884,7 +884,7 @@ v1.5 是一次大版本更新：界面全面重做，并专门针对移动端做
 - 🐛 BUG 问题修复
 - 🐛 兼容性问题修复
 
-更多更新内容请看：[0.17.0-alpha.3](https://docs.scriptcat.org/docs/change/#0170-alpha3-2025-04-25)
+更多更新内容请看：[0.17.0-alpha.3](https://docs.scriptcat.org/docs/change/#0.17.0-alpha.3)
 
 <a name="0.17.0-beta.4"></a>
 

@@ -16,14 +16,19 @@ export const describeAuthor = (login, known) => ({
 
 const CHANGE_DIRS = ["docs/change", "i18n/en/docusaurus-plugin-content-docs/current/change"];
 
-/** 各份日志里 `(by @a, @b)` 出现过的所有账号。 */
+// 与 parse.mjs 识别的写法一致：`(by @a, @b)`，以及早期的 `by @a`、跟在编号后面或单独一行的 `(@a)`，账号可以带链接
+const BY = /\(by ([^()\n]+)\)|\bby \[?(@[\w-]+)|(?:^|[)\]])\s*\(\[?(@[\w-]+)(?=\]|\))/gm;
+
+/** 一段 Markdown 原文里署名的账号，按出现顺序，可能重复。 */
+export const authorsIn = (markdown) =>
+  [...markdown.matchAll(BY)].flatMap((m) => [...(m[1] ?? m[2] ?? m[3]).matchAll(/@([\w-]+)/g)].map(([, login]) => login));
+
+/** 各份日志里出现过的所有账号。 */
 export function allAuthors(root) {
   const logins = new Set();
   for (const dir of CHANGE_DIRS) {
     for (const name of readdirSync(join(root, dir)).filter((n) => n.endsWith(".md"))) {
-      for (const [, by] of readFileSync(join(root, dir, name), "utf8").matchAll(/\(by ([^()\n]+)\)/g)) {
-        for (const [, login] of by.matchAll(/@([\w-]+)/g)) logins.add(login);
-      }
+      for (const login of authorsIn(readFileSync(join(root, dir, name), "utf8"))) logins.add(login);
     }
   }
   return [...logins].sort((a, b) => a.localeCompare(b, "en"));

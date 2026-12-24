@@ -5,12 +5,16 @@
   --cl-surface: #fff;
   /* 浅色下主色用深一档，小字才够 4.5:1 */
   --cl-accent: var(--ifm-color-primary-dark);
+  /* 主色文字放在主色浅底上时，要再深一些 */
+  --cl-accent-text: var(--ifm-color-primary-darkest);
+  --ifm-link-color: var(--cl-accent);
   --cl-top: calc(var(--ifm-navbar-height) + 1.25rem);
 }
 [data-theme="dark"] .page {
   --cl-soft: #a3abb5;
   --cl-surface: var(--ifm-background-color);
   --cl-accent: var(--ifm-color-primary);
+  --cl-accent-text: var(--ifm-color-primary);
 }
 .page a:hover {
   text-decoration: none;
@@ -344,13 +348,16 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+.refs > a[hidden] {
+  display: none;
+}
 .refs > button {
   padding: 0 0.4rem;
   background: var(--ifm-color-emphasis-100);
 }
 .refs > :is(a, button):hover {
   background: color-mix(in srgb, var(--cl-accent) 14%, transparent);
-  color: var(--cl-accent);
+  color: var(--cl-accent-text);
 }
 .refs > a::before {
   width: 0.85rem;
@@ -563,7 +570,7 @@ html:has(.lightbox[open]) {
   font-weight: 600;
 }
 [data-theme="dark"] .tablist button[aria-selected="true"] {
-  background: var(--ifm-color-emphasis-300);
+  background: var(--ifm-color-emphasis-200);
 }
 .tablist button:focus-visible {
   outline-offset: -2px;
@@ -603,7 +610,7 @@ html:has(.lightbox[open]) {
   border: 0;
   border-radius: 8px;
   background: color-mix(in srgb, var(--cl-accent) 9%, transparent);
-  color: var(--cl-accent);
+  color: var(--cl-accent-text);
   cursor: pointer;
   font: 600 0.85rem var(--ifm-font-family-base);
 }
@@ -724,9 +731,6 @@ html:has(.lightbox[open]) {
   }
   .neighbour {
     padding: 0.7rem;
-  }
-  .neighbour span {
-    display: none;
   }
 }
 @media (pointer: coarse) {

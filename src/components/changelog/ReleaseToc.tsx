@@ -6,7 +6,7 @@ import Translate, { translate } from "@docusaurus/Translate";
 import { sectionAnchor } from "@site/plugins/changelog/anchors.mjs";
 import { Icon } from "../Icon";
 import { HIGHLIGHTS, lookOf } from "./categories";
-import { expandAll } from "./expand";
+import { expandAll, isExpanded } from "./expand";
 import { Version } from "./Version";
 import { scrollToCenter } from "./scroll";
 import { useActiveSection } from "./useActiveSection";
@@ -63,7 +63,7 @@ export function ReleaseToc({ meta }: { meta: ChangelogMeta }): JSX.Element {
 }
 
 function ExpandAll({ release }: { release: ReleaseMeta }): JSX.Element | null {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(() => isExpanded(release.version));
   if (!release.folded) return null;
   const toggle = () => {
     expandAll(release.version, !open);

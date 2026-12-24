@@ -105,6 +105,21 @@ const refOf = (node) => {
   return null;
 };
 
+// `(by @a, @b)`；早期日志还有 `by @a`，以及跟在编号后面的 `(@a)`
+const BY_TEXT = /\s*\(by ([^()]+)\)\s*$|\s*\bby (@[\w-]+)\s*$|(?<=[)\]])\s*\((@[\w-]+)\)\s*$/;
+
+/** 早期日志里带链接的作者：`by [@a](…)` 或 `([@a](…))`。 */
+function takeLinkedAuthor(body) {
+  const closed = body.at(-1)?.type === "text" && /^\)\s*$/.test(body.at(-1).value);
+  const at = body.length - (closed ? 2 : 1);
+  const login = body[at]?.type === "link" && toText(body[at]).match(/^@([\w-]+)$/)?.[1];
+  const lead = body[at - 1]?.type === "text" && body[at - 1].value.match(closed ? /\s*\($/ : /\s*\bby $/);
+  if (!login || !lead) return null;
+  body.length = at;
+  setLastText(body, body[at - 1].value.slice(0, lead.index));
+  return login;
+}
+
 // 编号和作者写在条目末尾，从后往前逐个取；历史写法很杂，见 test/parse.test.mjs。
 function takeTail(body) {
   const refs = [];
@@ -112,18 +127,23 @@ function takeTail(body) {
   for (;;) {
     const last = body.at(-1);
     if (last?.type === "text") {
-      const by = last.value.match(/\s*\(by ([^()]+)\)\s*$/);
+      const by = last.value.match(BY_TEXT);
       if (by) {
-        authors.unshift(...by[1].split(/[,，、]/).map((name) => name.trim().replace(/^@/, "")).filter(Boolean));
+        authors.unshift(...by.slice(1).find(Boolean).split(/[,，、]/).map((name) => name.trim().replace(/^@/, "")).filter(Boolean));
         setLastText(body, last.value.slice(0, by.index));
         continue;
       }
-      const hash = last.value.match(/\s*\(([0-9a-f]{7,40})\)\s*$/);
+      const hash = last.value.match(/\s*[([]([0-9a-f]{7,40})[)\]]\s*$/);
       if (hash) {
         refs.unshift({ kind: "commit", label: hash[1].slice(0, 7), url: `${REPO}/commit/${hash[1]}` });
         setLastText(body, last.value.slice(0, hash.index));
         continue;
       }
+    }
+    const linked = takeLinkedAuthor(body);
+    if (linked) {
+      authors.unshift(linked);
+      continue;
     }
     const group = takeRefGroup(body);
     if (!group) break;

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { JSX } from "react";
 import { translate } from "@docusaurus/Translate";
 import type { Ref } from "./types";
@@ -13,13 +13,20 @@ const MAX_REFS = 3;
 
 export function Refs({ refs }: { refs: Ref[] }): JSX.Element {
   const [all, setAll] = useState(false);
-  const shown = all || refs.length <= MAX_REFS ? refs : refs.slice(0, MAX_REFS - 1);
-  const hidden = refs.length - shown.length;
+  const list = useRef<HTMLSpanElement>(null);
+  const shown = all || refs.length <= MAX_REFS ? refs.length : MAX_REFS - 1;
+  const hidden = refs.length - shown;
+
+  // 按钮展开后就消失，焦点接到第一个新出现的编号上
+  useEffect(() => {
+    if (all) (list.current!.children[MAX_REFS - 1] as HTMLElement).focus();
+  }, [all]);
+
   return (
-    <span className={styles.refs} translate="no">
-      {shown.map(({ kind, label, url }) => (
+    <span ref={list} className={styles.refs} translate="no">
+      {refs.map(({ kind, label, url }, i) => (
         // 一页有上千个编号，图标用 CSS 画，不在 HTML 里各放一份 SVG
-        <a key={url} className={styles[kind]} href={url} target="_blank" rel="noreferrer" title={REF_LABEL[kind](label)}>
+        <a key={url} className={styles[kind]} href={url} target="_blank" rel="noreferrer" title={REF_LABEL[kind](label)} hidden={i >= shown}>
           {label}
         </a>
       ))}

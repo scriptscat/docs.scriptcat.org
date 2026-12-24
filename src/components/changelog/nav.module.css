@@ -68,6 +68,9 @@
 .nav .current {
   background: var(--ifm-color-emphasis-200);
 }
+.nav .current time {
+  color: inherit;
+}
 .nav .current b {
   font-weight: 650;
 }

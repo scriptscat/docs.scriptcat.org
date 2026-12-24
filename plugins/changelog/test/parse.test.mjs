@@ -65,6 +65,29 @@ test("条目：提交号，带链接或纯文本", () => {
   ]);
 });
 
+test("条目：早期写法的作者（不带括号、不带 by、带链接）和方括号里的纯文本提交号", () => {
+  const sha = "https://github.com/scriptscat/scriptcat/commit/";
+  const pull = `([#411](${PR}411))`;
+  const cases = {
+    [`快捷输入 ${pull} by @DreamNya [[79cb27c](${sha}79cb27ca)]`]: ["快捷输入", ["411", "79cb27c"], ["DreamNya"]],
+    [`顶级 await by @DreamNya [#258](${PR}258) [[3a37af2](${sha}3a37af2d)]`]: ["顶级 await", ["258", "3a37af2"], ["DreamNya"]],
+    [`宽度问题 ${pull} [[3eb84b5](${sha}3eb84b51)] by [@duo](https://github.com/duo)`]: ["宽度问题", ["411", "3eb84b5"], ["duo"]],
+    [`支持 i18n ${pull} ([@LiWeny16](https://github.com/LiWeny16))`]: ["支持 i18n", ["411"], ["LiWeny16"]],
+    [`默认不带上\n  origin([\`70399b3\`](${sha}70399b3b))\n  (@CodFrm)`]: ["默认不带上\norigin", ["70399b3"], ["CodFrm"]],
+    [`只取一次 ${pull} [3a8a464]`]: ["只取一次", ["411", "3a8a464"], []],
+  };
+  for (const [line, [body, refs, authors]] of Object.entries(cases)) {
+    const entry = entryOf(`- ✨ ${line}`);
+    assert.deepEqual([text(entry.body), entry.refs.map((r) => r.label), entry.authors], [body, refs, authors], line);
+  }
+});
+
+test("条目：括号里的 @ 标签不是作者", () => {
+  const entry = entryOf("- ✨ 支持新的元数据 (@connect)");
+  assert.equal(text(entry.body), "支持新的元数据 (@connect)");
+  assert.deepEqual(entry.authors, []);
+});
+
 test("条目：编号范围不是两个编号，原样留在正文", () => {
   const entry = entryOf(`- 🐛 加固同步 ([#1374](${PR}1374) ~ [#1395](${PR}1395)) (by @a)`);
   assert.equal(text(entry.body), "加固同步 (#1374 ~ #1395)");
@@ -125,7 +148,7 @@ test("小节里列表以外的内容按原位置保留", () => {
 
 // 与真实日志对照：逐字比较，保证重新排版没有丢字
 const letters = (s) => s.replace(/[^\p{L}\p{N}]/gu, "");
-const BY = /\(by ([^()]+)\)/g;
+const BY = /\(by ([^()]+)\)|\bby (@[\w-]+)|(?<=[)\]]\s*)\((@[\w-]+)\)/g;
 // 提交号统一显示 7 位，比较时原文也截短
 const nodeText = (n) => {
   if (n.type === "image") return n.alt;
@@ -154,10 +177,10 @@ for (const name of Object.keys(LOGS)) {
     entries.forEach((e, i) => {
       const rendered = [e.title ?? "", ...[e.body, e.extra, e.images].flat().map(nodeText), ...e.refs.map((r) => r.label)].join("");
       const original = expected[i].replace(BY, "").replace(/\(([0-9a-f]{7})[0-9a-f]+\)/g, "$1");
-      const authors = [...expected[i].matchAll(BY)].flatMap((m) => m[1].split(/[,，]/).map((n) => n.trim().replace("@", "")));
+      const authors = [...expected[i].matchAll(BY)].flatMap((m) => (m[1] ?? m[2] ?? m[3]).split(/[,，]/).map((n) => n.trim().replace("@", "")));
       assert.equal(sorted(letters(rendered)), sorted(letters(original)), `第 ${i + 1} 条：${expected[i].slice(0, 80)}`);
       assert.deepEqual(e.authors, [...new Set(authors)], `第 ${i + 1} 条作者：${expected[i].slice(0, 80)}`);
-      assert.doesNotMatch(text(e.body), /\(by /, `作者未识别：${expected[i].slice(0, 80)}`);
+      assert.doesNotMatch(text(e.body), /\bby @|\(by |\n\(@/, `作者未识别：${expected[i].slice(0, 80)}`);
     });
   });
 }

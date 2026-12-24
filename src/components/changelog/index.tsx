@@ -7,7 +7,7 @@ import useBrokenLinks from "@docusaurus/useBrokenLinks";
 import { useHistory, useLocation } from "@docusaurus/router";
 import { Icon } from "../Icon";
 import { lookOf } from "./categories";
-import { onExpandAll } from "./expand";
+import { isExpanded, onExpandAll } from "./expand";
 import { CHANNEL_PATH } from "./ReleaseNav";
 import { SectionTabs } from "./ReleaseToc";
 import { Refs } from "./Refs";
@@ -55,7 +55,7 @@ export function ChangelogPage({ meta, children }: { meta: ChangelogMeta; childre
         </div>
         {/* 没有脚本时按钮不能用，直接把收起的内容都显示出来 */}
         <noscript>
-          <style>{`:is(.${styles.rest},.${styles.panel},.${styles.shot}){display:block!important}:is(.${styles.moreButton},.${styles.step},.${styles.tablist}){display:none!important}`}</style>
+          <style>{`.${styles.section} [hidden]{display:block!important}.${styles.refs} a[hidden]{display:inline-flex!important}:is(.${styles.moreButton},.${styles.refs} button,.${styles.step},.${styles.tablist}){display:none!important}`}</style>
         </noscript>
       </div>
     </PageContext.Provider>
@@ -294,7 +294,7 @@ export const EntryExtra = ({ children }: { children: ReactNode }): JSX.Element =
 
 export function MoreEntries({ count, children }: { count: number; children: ReactNode }): JSX.Element {
   const { version } = useContext(ReleaseContext)!;
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(() => isExpanded(version));
   const rest = useRef<HTMLDivElement>(null);
   const id = useId();
   const plural = usePlural();
@@ -317,7 +317,7 @@ export function MoreEntries({ count, children }: { count: number; children: Reac
   };
   return (
     <>
-      <div ref={rest} id={id} className={styles.rest} hidden>
+      <div ref={rest} id={id} hidden>
         {children}
       </div>
       <button type="button" className={styles.moreButton} aria-expanded={open} aria-controls={id} onClick={toggle}>

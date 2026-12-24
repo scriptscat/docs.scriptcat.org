@@ -1,5 +1,6 @@
 // 写法检查，供 scripts/check-changelog.mjs 使用。规则说明见 CONTRIBUTING.md。
 import { categoryOf } from "./categories.mjs";
+import { authorsIn } from "./contributors.mjs";
 import { parseVersionHeading, stripEmoji } from "./parse.mjs";
 import { contentLines } from "./versions.mjs";
 
@@ -24,7 +25,8 @@ export function lint(markdown, contributors) {
     if (line.startsWith("## ")) {
       const title = line.slice(3).trim();
       const heading = parseVersionHeading(title);
-      if (!heading) errors.push({ line: number, message: `版本标题「${title}」无法识别，应写成「## 1.5.2 (2026-11-16)」` });
+      // 「1.6.0-2026-12-24」这样的日期会被当成版本号的一部分
+      if (!heading || /\d{4}-\d{1,2}-\d{1,2}/.test(heading.version)) errors.push({ line: number, message: `版本标题「${title}」无法识别，应写成「## 1.5.2 (2026-11-16)」` });
       else if (heading.date && !isRealDate(heading.date)) errors.push({ line: number, message: `日期 ${heading.date} 不存在` });
       else if (versions.has(heading.version)) errors.push({ line: number, message: `版本 ${heading.version} 重复` });
       if (heading) versions.add(heading.version);
@@ -32,10 +34,8 @@ export function lint(markdown, contributors) {
       const title = stripEmoji(line.slice(4).trim());
       if (!categoryOf(title)) warnOnce(`section ${title}`, number, `小节「${title}」没有对应的分类，会原样显示、使用默认图标`);
     }
-    for (const [, by] of line.matchAll(/\(by ([^()]+)\)/g)) {
-      for (const [, login] of by.matchAll(/@([\w-]+)/g)) {
-        if (!(login in contributors)) warnOnce(`author ${login}`, number, `@${login} 还没有头像，会显示首字母；运行 pnpm run changelog:avatars 下载`);
-      }
+    for (const login of authorsIn(line)) {
+      if (!(login in contributors)) warnOnce(`author ${login}`, number, `@${login} 还没有头像，会显示首字母；运行 pnpm run changelog:avatars 下载`);
     }
   }
   return { errors, warnings };

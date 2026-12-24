@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { AVATAR_DIR, allAuthors, describeAuthor, downloadMissing, readContributors } from "../contributors.mjs";
-import { ROOT, compile, metaOf } from "./helpers.mjs";
+import { AVATAR_DIR, allAuthors, authorsIn, describeAuthor, downloadMissing, readContributors } from "../contributors.mjs";
+import { LOGS, ROOT, compile, metaOf, readLog } from "./helpers.mjs";
 
 test("作者信息：有头像、已注销、还没下载", () => {
   const known = { CodFrm: "CodFrm.png", rkscv: null };
@@ -37,6 +37,13 @@ test("返回的不是图片，或账号名不合法时，算下载失败", async
   assert.deepEqual(failed.map((f) => f.login), ["html", "../x"]);
 });
 
+test("从原文里找账号：正式写法和早期写法都算，@ 标签不算", () => {
+  const line = "a (by @a, @b) by @c [[1234567](x)] ([@d](https://github.com/d)) by [@e](https://github.com/e)";
+  assert.deepEqual(authorsIn(line), ["a", "b", "c", "d", "e"]);
+  assert.deepEqual(authorsIn("  (@CodFrm)"), ["CodFrm"]);
+  assert.deepEqual(authorsIn("- 支持 (@connect) 和 `@grant`"), []);
+});
+
 test("仓库里的清单与图片一一对应，日志里的每个账号都在清单里", () => {
   const known = readContributors();
   assert.deepEqual(readdirSync(join(ROOT, AVATAR_DIR)).sort(), Object.values(known).filter(Boolean).sort());
@@ -44,6 +51,14 @@ test("仓库里的清单与图片一一对应，日志里的每个账号都在�
   assert.ok(authors.length > 20);
   assert.deepEqual(authors.filter((login) => !(login in known)), []);
   assert.ok(existsSync(join(ROOT, AVATAR_DIR, known.CodFrm)));
+});
+
+test("页面上显示的每个作者，下载命令都找得到", () => {
+  const found = new Set(allAuthors(ROOT));
+  for (const [name, file] of Object.entries(LOGS)) {
+    const shown = metaOf(compile(readLog(name), join(ROOT, file))).releases.flatMap((r) => r.authors.map((a) => a.login));
+    assert.deepEqual(shown.filter((login) => !found.has(login)), [], name);
+  }
 });
 
 test("页面元数据里带上头像", () => {
