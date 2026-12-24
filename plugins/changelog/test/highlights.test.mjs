@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { parseIntroPage, readHighlights } from "../highlights.mjs";
+import { parseIntroPage, readHighlights, targetsIn } from "../highlights.mjs";
 import { ROOT, compile, find, attr, metaOf, readLog, LOGS, text, toTree } from "./helpers.mjs";
 
 const page = (markdown, name = "v1.5.md") => parseIntroPage(toTree(markdown).children, name).map((h) => [h.version, h.title, h.refs.map((r) => r.label)]);
@@ -24,6 +26,10 @@ test("只有列表的汇总小节和空小节不算亮点", () => {
 
 test("注释可以把小节指定给别的版本，指定后没有图片也算亮点", () => {
   assert.deepEqual(page("## Agent\n\n{/* changelog: 1.4.0-beta.1 */}\n\n说明\n\n## 乙\n\n说明\n", "v1.4.md"), [["1.4.0-beta.1", "Agent", []]]);
+});
+
+test("列出注释里指定的版本，其他注释不算", () => {
+  assert.deepEqual(targetsIn("## 甲\n\n{/* changelog: 1.4.0-beta.1 */}\n\n{/* 备注 */}\n\n正文提到 changelog: 1.0.0\n"), ["1.4.0-beta.1"]);
 });
 
 test("版本号标题只用来分组，它下面的三级标题是亮点；普通小节里的三级标题是正文", () => {
@@ -56,6 +62,23 @@ test("亮点里单独成段的图片可以放大，元数据里有亮点数量",
   assert.match(text(node.children), /控制权始终在浏览器里/);
   const { releases } = metaOf(tree);
   assert.deepEqual(releases.filter((r) => r.highlights).map((r) => [r.version, r.highlights]).slice(0, 2), [["1.5.0", 11], ["1.3.0", 4]]);
+});
+
+test("介绍页可以用站点支持的写法：标题 id、带标题的提示框、CRLF 换行", () => {
+  const dir = mkdtempSync(join(tmpdir(), "cl-"));
+  writeFileSync(join(dir, "v1.6.md"), `---\ntitle: v1.6\n---\n\n开头说明\n\n## 回收站 {#recycle-bin}\n\n:::tip 小提示\n\n说明\n\n:::\n\n${PIC}\n`.replaceAll("\n", "\r\n"));
+  let source;
+  const highlights = readHighlights(dir, (code) => toTree((source = code)).children);
+  assert.deepEqual([...highlights].map(([version, list]) => [version, list.map((h) => h.title)]), [["1.6.0", ["回收站"]]]);
+  assert.match(source, /^:::tip\[小提示\]$/m);
+});
+
+test("亮点里与图片同段的带链接图片不丢", () => {
+  const dir = mkdtempSync(join(tmpdir(), "cl-"));
+  mkdirSync(join(dir, "change"));
+  writeFileSync(join(dir, "change", "v1.0.md"), "## 甲\n\n![a](a.png) [![b](b.png)](https://example.com)\n");
+  const tree = compile("## 1.0.0\n\n- a\n", join(dir, "change", "index.md"));
+  assert.match(JSON.stringify(find(tree, "Highlight")[0]), /b\.png/);
 });
 
 test("没有介绍页的目录返回空", () => {

@@ -41,7 +41,7 @@ test("从原文里找账号：正式写法和早期写法都算，@ 标签不算
   const line = "a (by @a, @b) by @c [[1234567](x)] ([@d](https://github.com/d)) by [@e](https://github.com/e)";
   assert.deepEqual(authorsIn(line), ["a", "b", "c", "d", "e"]);
   assert.deepEqual(authorsIn("  (@CodFrm)"), ["CodFrm"]);
-  assert.deepEqual(authorsIn("- 支持 (@connect) 和 `@grant`"), []);
+  assert.deepEqual(authorsIn("- 支持 (@connect) 和 `@grant`，见 (by design, @connect)"), []);
 });
 
 test("仓库里的清单与图片一一对应，日志里的每个账号都在清单里", () => {

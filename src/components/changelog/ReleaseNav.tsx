@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { CSSProperties, JSX } from "react";
+import type { CSSProperties, JSX, ReactNode } from "react";
 import clsx from "clsx";
 import Link from "@docusaurus/Link";
 import Translate, { translate } from "@docusaurus/Translate";
@@ -38,7 +38,7 @@ export default function ReleaseNav({ channel, releases, onNavigate }: ReleaseNav
         {years.map((year) => {
           const list = releases.filter((r) => yearOf(r.date) === year);
           return (
-            <Year key={year} open={current ? list.includes(current) : year === years[0]}>
+            <Year key={year} open={current ? list.includes(current) : year === years[0]} current={current && list.includes(current) ? current.version : undefined}>
               <summary>
                 {year || <Translate id="changelog.earlier">更早</Translate>}
                 <span>{plural(list.length, translate({ id: "changelog.nav.count", message: "{count} 个版本" }, { count: list.length }))}</span>
@@ -68,13 +68,14 @@ export default function ReleaseNav({ channel, releases, onNavigate }: ReleaseNav
 }
 
 /** 只自动展开当前版本所在的年份；读者自己点开、收起的不受影响，直到切换到别的年份。 */
-function Year({ open, children }: { open: boolean; children: React.ReactNode }): JSX.Element {
+function Year({ open, current, children }: { open: boolean; current: string | undefined; children: ReactNode }): JSX.Element {
   const [isOpen, setOpen] = useState(open);
   const details = useRef<HTMLDetailsElement>(null);
   useEffect(() => setOpen(open), [open]);
+  // 等展开之后再滚：收起时里面的版本没有位置
   useEffect(() => {
-    if (open) details.current?.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" });
-  }, [open]);
+    if (current && isOpen) details.current!.querySelector("[aria-current]")!.scrollIntoView({ block: "nearest" });
+  }, [current, isOpen]);
   return (
     <details ref={details} open={isOpen} onToggle={(event) => setOpen(event.currentTarget.open)}>
       {children}

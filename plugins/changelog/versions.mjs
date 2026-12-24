@@ -19,7 +19,7 @@ export function listVersions(markdown) {
     if (line.startsWith("## ")) {
       const title = line.slice(3).trim();
       releases.push({ ...(parseVersionHeading(title) ?? { version: title, date: null }), count: 0 });
-    } else if (/^[-*] /.test(line) && releases.length) {
+    } else if (/^ ?[-*+]\s/.test(line) && releases.length) {
       releases.at(-1).count++;
     }
   }

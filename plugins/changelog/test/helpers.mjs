@@ -1,6 +1,6 @@
 import { createRequire } from "node:module";
 import { readFileSync, realpathSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { changelogRemark } from "../remark.mjs";
 
@@ -24,7 +24,6 @@ export const LOGS = {
   "en beta": "i18n/en/docusaurus-plugin-content-docs/current/change/beta-changelog.md",
 };
 export const readLog = (name) => readFileSync(join(ROOT, LOGS[name]), "utf8");
-export const dir = dirname(new URL(import.meta.url).pathname);
 
 export const text = (nodes) =>
   [nodes ?? []]

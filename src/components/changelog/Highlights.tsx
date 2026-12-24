@@ -35,6 +35,7 @@ export function ReleaseHighlights({ anchor, children }: { anchor: string; childr
   }, [selected]);
 
   const onKeyDown = (event: KeyboardEvent) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return; // 如 Alt+←：浏览器后退
     const target = { Home: 0, End: items.length - 1 }[event.key] ?? (event.key in STEP ? (selected + STEP[event.key] + items.length) % items.length : null);
     if (target === null) return;
     event.preventDefault();

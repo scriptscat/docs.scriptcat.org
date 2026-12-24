@@ -8,7 +8,7 @@ import { describeAuthor, readContributors } from "./contributors.mjs";
 import { compareVersions, formatDate } from "./format.mjs";
 import { readHighlights } from "./highlights.mjs";
 import { layoutSection } from "./layout.mjs";
-import { parseChangelog, toText } from "./parse.mjs";
+import { isBlank, parseChangelog, toText } from "./parse.mjs";
 import { listVersions } from "./versions.mjs";
 
 const CHANNELS = { "index.md": "stable", "beta-changelog.md": "beta" };
@@ -83,8 +83,8 @@ function describe(release, locale, contributors) {
 function summarize(release) {
   const first = release.sections.flatMap((s) => s.entries)[0];
   const source = release.intro.length ? toText(release.intro[0]) : first ? [first.title, first.body.map(toText).join("")].filter(Boolean).join("：") : "";
-  const line = source.replace(/\s+/g, " ").trim();
-  return line.length > SUMMARY_LENGTH ? `${line.slice(0, SUMMARY_LENGTH)}…` : line;
+  const line = [...source.replace(/\s+/g, " ").trim()]; // 按字符截断，不切断 emoji
+  return line.length > SUMMARY_LENGTH ? `${line.slice(0, SUMMARY_LENGTH).join("")}…` : line.join("");
 }
 
 const element = (name, children, attributes = {}, parse) => ({
@@ -137,5 +137,5 @@ function showable(node, shots) {
   if (node.type === "heading") return { ...node, depth: Math.min(node.depth + 2, 6) };
   if (node.type !== "paragraph") return node;
   const images = node.children.filter((child) => child.type === "image");
-  return images.length && node.children.every((child) => child.type === "image" || !toText(child).trim()) ? shots(images) : node;
+  return images.length && node.children.every((child) => child.type === "image" || isBlank(child)) ? shots(images) : node;
 }

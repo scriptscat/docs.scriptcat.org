@@ -1,9 +1,10 @@
 import { Children, createContext, isValidElement, useContext, useEffect, useId, useRef, useState } from "react";
-import type { JSX, ReactNode } from "react";
+import type { FocusEvent, JSX, ReactNode } from "react";
 import clsx from "clsx";
 import Link from "@docusaurus/Link";
 import Translate, { translate } from "@docusaurus/Translate";
 import useBrokenLinks from "@docusaurus/useBrokenLinks";
+import useIsBrowser from "@docusaurus/useIsBrowser";
 import { useHistory, useLocation } from "@docusaurus/router";
 import { Icon } from "../Icon";
 import { lookOf } from "./categories";
@@ -36,6 +37,7 @@ export function ChangelogPage({ meta, children }: { meta: ChangelogMeta; childre
   const current = useCurrentRelease(meta.releases);
   const body = useRef<HTMLDivElement>(null);
   useScrollToRelease(body, current);
+  const onFocus = useKeepFocus(body, current);
 
   const nodes = Children.toArray(children);
   const isRelease = (node: ReactNode) => isValidElement(node) && node.type === Release;
@@ -50,7 +52,7 @@ export function ChangelogPage({ meta, children }: { meta: ChangelogMeta; childre
         </header>
         {nodes.filter((node) => !isRelease(node))}
         {meta.channel === "beta" && <BetaNote stable={meta.stable} />}
-        <div ref={body} className={styles.releases}>
+        <div ref={body} className={styles.releases} onFocus={onFocus}>
           <LightboxProvider release={current}>{nodes.filter(isRelease)}</LightboxProvider>
         </div>
         {/* 没有脚本时按钮不能用，直接把收起的内容都显示出来 */}
@@ -62,10 +64,13 @@ export function ChangelogPage({ meta, children }: { meta: ChangelogMeta; childre
   );
 }
 
-/** 切换版本后回到该版本开头；读者还在开头以上时不动。带小节的锚点则滚到那个小节。 */
+/** 切换版本、从别的页面点进来时回到该版本开头；读者还在开头以上时不动。带小节的锚点则滚到那个小节。 */
 function useScrollToRelease(body: React.RefObject<HTMLDivElement>, current: number) {
   const { hash } = useLocation();
-  const previous = useRef(current);
+  const { action } = useHistory();
+  // 首次加载和后退、前进到本页时，滚动位置由浏览器恢复
+  const arrived = useIsBrowser() && action !== "POP";
+  const previous = useRef(arrived ? null : current);
   useEffect(() => {
     if (previous.current === current) return;
     previous.current = current;
@@ -73,6 +78,20 @@ function useScrollToRelease(body: React.RefObject<HTMLDivElement>, current: numb
     if (section) section.scrollIntoView();
     else if (body.current && body.current.getBoundingClientRect().top < 0) body.current.scrollIntoView();
   }, [body, current, hash]);
+}
+
+/** 翻页按钮在版本里面，换版本后就不在了：把键盘焦点接到新版本的同一个下拉框或标题上。 */
+function useKeepFocus(body: React.RefObject<HTMLDivElement>, current: number) {
+  const focused = useRef<Element | null>(null);
+  useEffect(() => {
+    const last = focused.current;
+    if (!last || last.isConnected || document.activeElement !== document.body) return;
+    focused.current = null;
+    body.current!.querySelector<HTMLElement>(`[data-version]:not([hidden]) ${last.tagName === "SELECT" ? "select" : "h2"}`)?.focus({ preventScroll: true });
+  }, [body, current]);
+  return (event: FocusEvent) => {
+    focused.current = event.target;
+  };
 }
 
 function ChannelSwitch({ channel }: { channel: ChangelogMeta["channel"] }): JSX.Element {
@@ -152,7 +171,7 @@ function ReleaseHeader({ index, children }: { index: number; children: ReactNode
   return (
     <header className={styles.hero}>
       <div className={styles.heroText}>
-        <h2 className={styles.version}>
+        <h2 className={styles.version} tabIndex={-1}>
           <Version>{release.version}</Version>
         </h2>
         <div className={styles.facts}>
@@ -228,7 +247,7 @@ function Stepper({ index }: { index: number }): JSX.Element {
 
 function Neighbours({ index }: { index: number }): JSX.Element {
   const { meta } = useContext(PageContext)!;
-  const card = (release: ReleaseMeta | undefined, className: string, label: ReactNode) =>
+  const card = (release: ReleaseMeta | undefined, label: ReactNode, className?: string) =>
     release && (
       <Link to={`#${release.version}`} className={clsx(styles.neighbour, className)}>
         <small>{label}</small>
@@ -240,8 +259,8 @@ function Neighbours({ index }: { index: number }): JSX.Element {
     );
   return (
     <nav className={styles.neighbours} aria-label={translate({ id: "changelog.neighbours", message: "相邻版本" })}>
-      {card(meta.releases[index - 1], styles.newer, <Translate id="changelog.newer">较新版本</Translate>)}
-      {card(meta.releases[index + 1], styles.older, <Translate id="changelog.older">较早版本</Translate>)}
+      {card(meta.releases[index - 1], <Translate id="changelog.newer">较新版本</Translate>)}
+      {card(meta.releases[index + 1], <Translate id="changelog.older">较早版本</Translate>, styles.older)}
     </nav>
   );
 }

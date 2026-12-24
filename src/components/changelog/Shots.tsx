@@ -40,7 +40,7 @@ export function EntryShots({ children }: { children: ReactNode }): JSX.Element {
     <div className={styles.shots}>
       {images.map((image, i) => (
         <button
-          key={shots[i].src}
+          key={i}
           type="button"
           className={styles.shot}
           style={sizeOf(shots[i])}
@@ -101,6 +101,7 @@ function Lightbox({ shots, index, onMove, onClose }: LightboxProps): JSX.Element
   }, []);
 
   const onKeyDown = (event: KeyboardEvent) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return; // 如 Alt+←：浏览器后退
     if (shots.length > 1 && /^Arrow(Left|Right)$/.test(event.key)) onMove(event.key === forward ? 1 : -1);
   };
   const onClick = (event: MouseEvent) => {
@@ -110,7 +111,7 @@ function Lightbox({ shots, index, onMove, onClose }: LightboxProps): JSX.Element
   return (
     <dialog ref={dialog} className={styles.lightbox} aria-label={translate({ id: "changelog.shot.dialog", message: "大图" })} onClose={onClose} onClick={onClick} onKeyDown={onKeyDown}>
       <img src={shot.src} alt={shot.alt ?? ""} style={sizeOf(shot)} />
-      <button type="button" className={styles.close} aria-label={translate({ id: "changelog.shot.close", message: "关闭" })}>
+      <button type="button" aria-label={translate({ id: "changelog.shot.close", message: "关闭" })}>
         <Icon icon="lucide:x" />
       </button>
       {shots.length > 1 && (

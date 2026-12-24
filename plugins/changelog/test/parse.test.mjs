@@ -88,6 +88,21 @@ test("条目：括号里的 @ 标签不是作者", () => {
   assert.deepEqual(entry.authors, []);
 });
 
+test("条目：(by …) 里不是 @账号 时是正文，不是作者", () => {
+  for (const line of ["Tab bar is hidden (by default)", "由服务端控制 (by design, 见 @connect)"]) {
+    const entry = entryOf(`- ✨ ${line}`);
+    assert.equal(text(entry.body), line);
+    assert.deepEqual(entry.authors, []);
+  }
+  assert.deepEqual(entryOf("- ✨ 甲 (by @a、@b @c)").authors, ["a", "b", "c"]);
+});
+
+test("条目：括号里还有别的文字时，编号留在原处，不拆散括号", () => {
+  const entry = entryOf(`- 🐛 兼容性（重做 [#704](${PR}704)） ([#925](${PR}925)) (by @a)`);
+  assert.equal(text(entry.body), "兼容性（重做 #704）");
+  assert.deepEqual(entry.refs.map((r) => r.label), ["925"]);
+});
+
 test("条目：编号范围不是两个编号，原样留在正文", () => {
   const entry = entryOf(`- 🐛 加固同步 ([#1374](${PR}1374) ~ [#1395](${PR}1395)) (by @a)`);
   assert.equal(text(entry.body), "加固同步 (#1374 ~ #1395)");
@@ -139,6 +154,18 @@ test("条目：紧跟在下一行的图片、嵌套列表也能识别", () => {
   assert.deepEqual(entry.authors, ["a"]);
   assert.equal(entry.images.length, 1);
   assert.equal(entry.extra[0].type, "list");
+});
+
+test("与图片同段的带链接图片不丢", () => {
+  const entry = entryOf("- ✨ 甲\n\n  ![a](a.png) [![b](b.png)](https://example.com)");
+  assert.equal(entry.images.length, 1);
+  assert.deepEqual(entry.extra[0].children.filter((n) => n.type === "link").map((n) => n.children[0].alt), ["b"]);
+});
+
+test("包着图片的 <a> 不是旧锚点，编号列表不拆成条目，都原样保留", () => {
+  const [release] = parse('## 1.0.0 (2026-01-02)\n\n<a href="https://example.com"><img src="a.png" /></a>\n\n### Added\n\n1. 一\n2. 二\n').releases;
+  assert.equal(release.intro.length, 1);
+  assert.deepEqual(release.sections[0].blocks.map((b) => [b.type, b.node?.ordered]), [["node", true]]);
 });
 
 test("小节里列表以外的内容按原位置保留", () => {

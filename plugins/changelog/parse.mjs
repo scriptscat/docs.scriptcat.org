@@ -9,8 +9,11 @@ const VERSION = /^v?(\d+\.\d+[\w.-]*?)\s*(?:\((\d{4}-\d{2}-\d{2})\))?$/;
 export const toText = (node) => node.value ?? (node.children ?? []).map(toText).join("");
 
 export const stripEmoji = (s) => s.replace(EMOJI, "");
+/** 段落里的空白和换行：取走图片后只剩这些，就不用留下空段落。 */
+export const isBlank = (node) => node.type === "break" || (node.type === "text" && !node.value.trim());
+
 const isLegacyAnchor = (node) =>
-  (node.name === "a" && !toText(node).trim()) ||
+  (node.name === "a" && !node.children.length) ||
   (node.type === "paragraph" && node.children.length > 0 && node.children.every(isLegacyAnchor));
 
 export function parseVersionHeading(title) {
@@ -35,7 +38,7 @@ export function parseChangelog(tree) {
       preamble.push(node);
     } else if (node.type === "heading" && node.depth === 3) {
       section = newSection(release, stripEmoji(toText(node).trim()));
-    } else if (node.type === "list") {
+    } else if (node.type === "list" && !node.ordered) {
       section ??= newSection(release, null);
       const entries = node.children.map(parseEntry);
       section.entries.push(...entries);
@@ -85,7 +88,7 @@ function takeImages(node, images) {
     return child.type !== "image";
   });
   if (children.length === node.children.length) return node;
-  return children.some((child) => toText(child).trim()) ? { ...node, children } : null;
+  return children.every(isBlank) ? null : { ...node, children };
 }
 
 function trimStart(body) {
@@ -105,8 +108,11 @@ const refOf = (node) => {
   return null;
 };
 
-// `(by @a, @b)`；早期日志还有 `by @a`，以及跟在编号后面的 `(@a)`
-const BY_TEXT = /\s*\(by ([^()]+)\)\s*$|\s*\bby (@[\w-]+)\s*$|(?<=[)\]])\s*\((@[\w-]+)\)\s*$/;
+/** `(by @a, @b)`，每一位都要带 @：`(by default)` 是正文。 */
+export const SIGNATURE = /\(by (@[\w-]+(?:[\s,，、]+@[\w-]+)*)\)/;
+
+// 早期日志还有 `by @a`，以及跟在编号后面的 `(@a)`
+const BY_TEXT = new RegExp(String.raw`\s*${SIGNATURE.source}\s*$|\s*\bby (@[\w-]+)\s*$|(?<=[)\]])\s*\((@[\w-]+)\)\s*$`);
 
 /** 早期日志里带链接的作者：`by [@a](…)` 或 `([@a](…))`。 */
 function takeLinkedAuthor(body) {
@@ -129,7 +135,7 @@ function takeTail(body) {
     if (last?.type === "text") {
       const by = last.value.match(BY_TEXT);
       if (by) {
-        authors.unshift(...by.slice(1).find(Boolean).split(/[,，、]/).map((name) => name.trim().replace(/^@/, "")).filter(Boolean));
+        authors.unshift(...by.slice(1).find(Boolean).match(/[\w-]+/g));
         setLastText(body, last.value.slice(0, by.index));
         continue;
       }
@@ -154,38 +160,39 @@ function takeTail(body) {
   return { refs, authors: [...new Set(authors)] };
 }
 
-// 取末尾连续的一组编号，如 `#1 (#2, #3)` 或 `[abc1234]`。中间夹着别的文字（如范围「#1 ~ #9」）时整组放弃。
+// 取末尾连续的一组编号，如 `#1 (#2, #3)` 或 `[abc1234]`。连同两边的括号、逗号一起去掉，只在括号成对时才算：
+// 范围「#1 ~ #9」、「（重做 #704）」这样括号里还有别的文字的，以及紧跟在文字后面的编号，都留在正文。
 function takeRefGroup(body) {
   let end = body.length;
-  const group = [];
-  let before = "";
+  let removed = ""; // 随编号一起去掉的文字
   if (body[end - 1]?.type === "text") {
     if (!/^[\s,，)）\]]*$/.test(body[end - 1].value)) return null;
-    end--;
+    removed = body[--end].value;
   }
-  for (;;) {
-    const ref = refOf(body[end - 1]);
-    if (!ref) break;
-    group.unshift(ref);
+  const refs = [];
+  let taken = null; // 到目前为止能完整取下的部分
+  for (let ref; (ref = refOf(body[end - 1])); ) {
+    refs.unshift(ref);
     end--;
-    before = "";
-    if (body[end - 1]?.type !== "text") continue;
-    const { value } = body[end - 1];
-    if (/^[\s,，()（）[\]]*$/.test(value)) {
-      end--;
-      continue;
+    const before = body[end - 1]?.type === "text" ? body[end - 1].value : "";
+    const kept = before.replace(/[\s,，(（[]+$/, "");
+    const attached = before !== "" && !/[\s(（[]$/.test(before);
+    if (!attached && !kept.endsWith("~") && isPaired(before.slice(kept.length) + removed)) {
+      taken = { refs: [...refs], end: before ? end - 1 : end, kept };
     }
-    before = value;
-    break;
+    if (!before) continue;
+    if (!/^[\s,，()（）[\]]*$/.test(before)) break;
+    removed = before + removed;
+    end--;
   }
-  if (!group.length || /~\s*$/.test(before)) return null;
-  // 前面不是括号或空白，说明编号是句子的一部分
-  if (before && !/[\s(（[]$/.test(before)) return null;
-  const tail = before.replace(/[\s,，(（[]+$/, "");
-  body.length = before ? end - 1 : end;
-  if (tail) body.push({ type: "text", value: tail });
-  return group;
+  if (!taken) return null;
+  body.length = taken.end;
+  if (taken.kept) body.push({ type: "text", value: taken.kept });
+  return taken.refs;
 }
+
+const countOf = (s, chars) => [...s].filter((c) => chars.includes(c)).length;
+const isPaired = (s) => countOf(s, ")）]") <= countOf(s, "(（[");
 
 // 「短标题：说明」。标题里有标点或代码、太长、没有说明时不拆。
 function takeTitle(body) {

@@ -2,6 +2,7 @@
 // 只有 `pnpm run changelog:avatars` 会下载。
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { SIGNATURE } from "./parse.mjs";
 
 export const AVATAR_DIR = "static/img/contributors";
 /** 账号 → 图片文件名；null 表示账号已注销。没有记录的账号还没下载过。 */
@@ -17,7 +18,7 @@ export const describeAuthor = (login, known) => ({
 const CHANGE_DIRS = ["docs/change", "i18n/en/docusaurus-plugin-content-docs/current/change"];
 
 // 与 parse.mjs 识别的写法一致：`(by @a, @b)`，以及早期的 `by @a`、跟在编号后面或单独一行的 `(@a)`，账号可以带链接
-const BY = /\(by ([^()\n]+)\)|\bby \[?(@[\w-]+)|(?:^|[)\]])\s*\(\[?(@[\w-]+)(?=\]|\))/gm;
+const BY = new RegExp(String.raw`${SIGNATURE.source}|\bby \[?(@[\w-]+)|(?:^|[)\]])\s*\(\[?(@[\w-]+)(?=\]|\))`, "gm");
 
 /** 一段 Markdown 原文里署名的账号，按出现顺序，可能重复。 */
 export const authorsIn = (markdown) =>

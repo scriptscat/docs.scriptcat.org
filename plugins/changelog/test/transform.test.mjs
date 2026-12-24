@@ -44,6 +44,17 @@ test("条目里的行内代码和链接仍是 Markdown 节点，交给站点原�
   assert.equal(text(body.children), "修复 GM_info，见 文档");
 });
 
+test("侧栏统计：`+` 和多缩进一格的条目算，编号列表不算，与页面一致", () => {
+  const markdown = "## 1.0.0 (2026-01-02)\n\n+ 一\n+ 二\n\n### Added\n\n- 三\n - 四\n   - 子项\n\n说明\n\n1. 步骤\n";
+  const [release] = metaOf(compile(markdown, "/x/docs/change/index.md")).releases;
+  assert.deepEqual([release.count, listVersions(markdown)[0].count], [4, 4]);
+});
+
+test("摘要截断时不切断 emoji", () => {
+  const tree = compile(`## 1.0.0 (2026-01-02)\n\n${"字".repeat(79)}🚀🚀\n\n- a\n`, "/x/docs/change/index.md");
+  assert.equal(metaOf(tree).releases[0].summary, `${"字".repeat(79)}🚀…`);
+});
+
 test("带图条目：单独一条时图片在说明之后；排成卡片时图片在最前", () => {
   const one = compile("## 1.0.0 (2026-01-02)\n\n### Added\n\n- 甲\n\n  ![图](a.png)\n", "/x/docs/change/index.md");
   assert.deepEqual(find(one, "Entry")[0].children.map((n) => n.name), ["EntryBody", "EntryShots"]);

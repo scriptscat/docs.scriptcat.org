@@ -6,6 +6,7 @@ const { dirname, join } = require("node:path");
 module.exports = function changelogDependencies(source) {
   this.addDependency(join(__dirname, "contributors.json"));
   const dir = dirname(this.resourcePath);
+  this.addContextDependency(dir); // 新增介绍页时也要重新生成
   for (const name of readdirSync(dir)) if (name.endsWith(".md")) this.addDependency(join(dir, name));
   return source;
 };

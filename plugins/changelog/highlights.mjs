@@ -4,18 +4,28 @@ import { join } from "node:path";
 import { parseHeading, parseVersionHeading, toText } from "./parse.mjs";
 
 const PAGE = /^v(\d+\.\d+)\.md$/;
-const FRONT_MATTER = /^---\n[\s\S]*?\n---\n/;
 // {/* changelog: 1.4.0-beta.1 */} 把所在小节归到指定版本
 const TARGET = /^\/\*\s*changelog:\s*(\S+)\s*\*\/$/;
 
+// Docusaurus 解析前会改写标题 id 和提示框标题，这里直接读原文，得自己处理：id 去掉，标题改成指令的写法
+const prepare = (markdown) =>
+  markdown
+    .replace(/\r\n/g, "\n")
+    .replace(/^---\n[\s\S]*?\n---\n/, "")
+    .replace(/^(#{2,6} .*?)[ \t]*\{#[^{}\n]+\}[ \t]*$/gm, "$1")
+    .replace(/^([ \t]*:{3,}\w+)[ \t]+([^[{\s].*)$/gm, "$1[$2]");
+
 const hasImage = (node) => node.type === "image" || (node.children ?? []).some(hasImage);
+
+/** 介绍页用注释指定的版本。写错时那个亮点哪里都不显示，由 scripts/check-changelog.mjs 检查。 */
+export const targetsIn = (markdown) => [...markdown.matchAll(/^\{(\/\*.*\*\/)\}\s*$/gm)].map((m) => m[1].match(TARGET)?.[1]).filter(Boolean);
 
 /** @returns {Map<string, {version: string, title: string, refs: object[], nodes: object[]}[]>} 版本 → 亮点 */
 export function readHighlights(dir, parse) {
   const byVersion = new Map();
   if (!existsSync(dir)) return byVersion;
   for (const name of readdirSync(dir).filter((n) => PAGE.test(n))) {
-    const nodes = parse(readFileSync(join(dir, name), "utf8").replace(FRONT_MATTER, ""));
+    const nodes = parse(prepare(readFileSync(join(dir, name), "utf8")));
     for (const highlight of parseIntroPage(nodes, name)) {
       byVersion.set(highlight.version, [...(byVersion.get(highlight.version) ?? []), highlight]);
     }

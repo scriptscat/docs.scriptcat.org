@@ -26,7 +26,7 @@ export function Refs({ refs }: { refs: Ref[] }): JSX.Element {
     <span ref={list} className={styles.refs} translate="no">
       {refs.map(({ kind, label, url }, i) => (
         // 一页有上千个编号，图标用 CSS 画，不在 HTML 里各放一份 SVG
-        <a key={url} className={styles[kind]} href={url} target="_blank" rel="noreferrer" title={REF_LABEL[kind](label)} hidden={i >= shown}>
+        <a key={i} className={styles[kind]} href={url} target="_blank" rel="noreferrer" title={REF_LABEL[kind](label)} hidden={i >= shown}>
           {label}
         </a>
       ))}
