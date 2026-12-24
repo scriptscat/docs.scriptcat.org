@@ -23,6 +23,12 @@
 .page :is(svg) {
   flex: none;
 }
+/* 多数语言的日志正文是英文。阿拉伯语、波斯语页面里仍靠右对齐，但标点和语序按文字自身的方向排。 */
+.page :is(p, li, h4, [role="tab"], .entryText, .entryBody),
+.neighbour span {
+  text-align: left;
+  unicode-bidi: plaintext;
+}
 
 /* ---- 页头 ---- */
 .head {
@@ -642,6 +648,9 @@ html:has(.lightbox[open]) {
 }
 .older {
   grid-column: 2;
+}
+.older,
+.older span {
   text-align: right;
 }
 

@@ -164,6 +164,10 @@
   .tabsMore {
     mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
   }
+  /* RTLCSS 不处理 mask */
+  :global([dir="rtl"]) .tabsMore {
+    mask-image: linear-gradient(-90deg, #000 calc(100% - 3rem), transparent);
+  }
   .tabs a {
     display: inline-flex;
     flex: none;
