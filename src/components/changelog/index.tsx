@@ -13,6 +13,7 @@ import { SectionTabs } from "./ReleaseToc";
 import { Refs } from "./Refs";
 import { CardContext, EntryShots, LightboxProvider } from "./Shots";
 import { Contributors } from "./Contributors";
+import { Version } from "./Version";
 import { usePlural } from "./usePlural";
 import { useCurrentRelease } from "./useCurrentRelease";
 import type { ChangelogMeta, Ref, ReleaseMeta } from "./types";
@@ -99,7 +100,7 @@ function BetaNote({ stable }: { stable: string | null }): JSX.Element {
             values={{
               link: (
                 <Link to={CHANNEL_PATH.stable}>
-                  <Translate id="changelog.beta.stableLink" values={{ version: stable }}>
+                  <Translate id="changelog.beta.stableLink" values={{ version: <Version>{stable}</Version> }}>
                     {"正式版 {version}"}
                   </Translate>
                 </Link>
@@ -151,7 +152,9 @@ function ReleaseHeader({ index, children }: { index: number; children: ReactNode
   return (
     <header className={styles.hero}>
       <div className={styles.heroText}>
-        <h2 className={styles.version}>{release.version}</h2>
+        <h2 className={styles.version}>
+          <Version>{release.version}</Version>
+        </h2>
         <div className={styles.facts}>
           {index === 0 && (
             <span className={styles.latest}>
@@ -203,6 +206,7 @@ function Stepper({ index }: { index: number }): JSX.Element {
     <div className={styles.step}>
       {step(meta.releases[index - 1], "lucide:chevron-left", newerLabel)}
       <select
+        dir="ltr"
         aria-label={translate({ id: "changelog.select", message: "选择版本" })}
         value={meta.releases[index].version}
         onChange={(event) => history.push(`${pathname}#${event.target.value}`)}
@@ -228,7 +232,9 @@ function Neighbours({ index }: { index: number }): JSX.Element {
     release && (
       <Link to={`#${release.version}`} className={clsx(styles.neighbour, className)}>
         <small>{label}</small>
-        <b>{release.version}</b>
+        <b>
+          <Version>{release.version}</Version>
+        </b>
         <span>{release.summary}</span>
       </Link>
     );

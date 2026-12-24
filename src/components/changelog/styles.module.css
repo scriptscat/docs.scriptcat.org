@@ -322,7 +322,6 @@
   flex-wrap: wrap;
   gap: 0.25rem;
   padding-top: 0.18rem;
-  direction: ltr;
 }
 .refs > :is(a, button) {
   display: inline-flex;
@@ -508,6 +507,12 @@ html:has(.lightbox[open]) {
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
   transform: translateX(-50%);
+}
+
+/* RTLCSS 只镜像位置，不镜像箭头图形 */
+:global([dir="rtl"]) :is(.step, .previous, .next) svg {
+  /* rtl:ignore */
+  transform: scaleX(-1);
 }
 
 /* ---- 功能亮点 ---- */

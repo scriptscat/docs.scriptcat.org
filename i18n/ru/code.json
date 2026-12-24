@@ -99,6 +99,190 @@
     "message": "Обновления полезны? Поддержите нас Star на GitHub",
     "description": "GitHub star bar subtitle on changelog page"
   },
+  "changelog.title": {
+    "message": "История изменений",
+    "description": "Changelog page title"
+  },
+  "changelog.channel.label": {
+    "message": "Канал выпуска",
+    "description": "Accessible name of the Stable / Beta switch"
+  },
+  "changelog.channel.stable": {
+    "message": "Стабильная",
+    "description": "Stable channel; the other option is Beta"
+  },
+  "changelog.beta.note": {
+    "message": "Новые функции сначала появляются в Beta-версии — она предназначена в основном для тестирования.",
+    "description": "Note at the top of the Beta changelog"
+  },
+  "changelog.beta.noteStable": {
+    "message": "Новые функции сначала появляются в Beta-версии — она предназначена в основном для тестирования. Сейчас {link} новее последней Beta.",
+    "description": "Same note when the newest stable release is newer than the newest Beta; {link} is changelog.beta.stableLink"
+  },
+  "changelog.beta.stableLink": {
+    "message": "стабильная {version}",
+    "description": "Link text inside changelog.beta.noteStable"
+  },
+  "changelog.latest": {
+    "message": "Новейшая",
+    "description": "Badge next to the newest version"
+  },
+  "changelog.count": {
+    "message": "{count} изменение|{count} изменения|{count} изменений",
+    "description": "Number of changes in a version. Plural forms separated by |"
+  },
+  "changelog.contributors": {
+    "message": "Участники",
+    "description": "Accessible name of the contributor avatars"
+  },
+  "changelog.newer.label": {
+    "message": "Более новая версия {version}",
+    "description": "Accessible name of the button that goes to a newer version"
+  },
+  "changelog.older.label": {
+    "message": "Более старая версия {version}",
+    "description": "Accessible name of the button that goes to an older version"
+  },
+  "changelog.newer": {
+    "message": "Более новая версия",
+    "description": "Card linking to the newer version"
+  },
+  "changelog.older": {
+    "message": "Более старая версия",
+    "description": "Card linking to the older version"
+  },
+  "changelog.select": {
+    "message": "Выбрать версию",
+    "description": "Accessible name of the version dropdown"
+  },
+  "changelog.earlier": {
+    "message": "Ранее",
+    "description": "Group for old versions without a date, listed after the years"
+  },
+  "changelog.neighbours": {
+    "message": "Соседние версии",
+    "description": "Accessible name of the newer / older version cards"
+  },
+  "changelog.nav": {
+    "message": "Список версий",
+    "description": "Accessible name of the version list in the sidebar"
+  },
+  "changelog.nav.count": {
+    "message": "{count} версия|{count} версии|{count} версий",
+    "description": "Number of versions in a year. Plural forms separated by |"
+  },
+  "changelog.toc": {
+    "message": "В этой версии",
+    "description": "Accessible name of the contents of the current version"
+  },
+  "changelog.toc.title": {
+    "message": "В версии {version}",
+    "description": "Title of the contents list; {version} is a version number"
+  },
+  "changelog.expand": {
+    "message": "Показать ещё {count}",
+    "description": "Button that shows the remaining changes. Plural forms separated by |"
+  },
+  "changelog.collapse": {
+    "message": "Свернуть",
+    "description": "Button that folds the changes again"
+  },
+  "changelog.expandAll": {
+    "message": "Развернуть всё",
+    "description": "Button that expands every folded list"
+  },
+  "changelog.collapseAll": {
+    "message": "Свернуть всё",
+    "description": "Button that folds every list again"
+  },
+  "changelog.ref.issue": {
+    "message": "Issue #{id}",
+    "description": "Tooltip of a GitHub issue link"
+  },
+  "changelog.ref.pull": {
+    "message": "Pull request #{id}",
+    "description": "Tooltip of a GitHub pull request link"
+  },
+  "changelog.ref.commit": {
+    "message": "Коммит {id}",
+    "description": "Tooltip of a commit link; {id} is a short hash"
+  },
+  "changelog.refs.more": {
+    "message": "Показать ещё ссылки: {count}",
+    "description": "Button that shows the remaining links"
+  },
+  "changelog.highlights": {
+    "message": "Главное",
+    "description": "Title of the feature highlights section"
+  },
+  "changelog.shot.open": {
+    "message": "Открыть в полном размере",
+    "description": "Accessible name of a screenshot thumbnail, followed by its alt text"
+  },
+  "changelog.shot.dialog": {
+    "message": "Изображение в полном размере",
+    "description": "Accessible name of the full-size screenshot dialog"
+  },
+  "changelog.shot.close": {
+    "message": "Закрыть",
+    "description": "Close the full-size screenshot"
+  },
+  "changelog.shot.previous": {
+    "message": "Предыдущее изображение",
+    "description": "Previous screenshot"
+  },
+  "changelog.shot.next": {
+    "message": "Следующее изображение",
+    "description": "Next screenshot"
+  },
+  "changelog.category.feature": {
+    "message": "Новые функции",
+    "description": "Changelog section"
+  },
+  "changelog.category.gmapi": {
+    "message": "GM API",
+    "description": "Changelog section: GM_* userscript APIs"
+  },
+  "changelog.category.editor": {
+    "message": "Редактор",
+    "description": "Changelog section: script editor"
+  },
+  "changelog.category.fix": {
+    "message": "Исправления",
+    "description": "Changelog section: bug fixes"
+  },
+  "changelog.category.perf": {
+    "message": "Производительность",
+    "description": "Changelog section"
+  },
+  "changelog.category.ui": {
+    "message": "Интерфейс",
+    "description": "Changelog section: user interface"
+  },
+  "changelog.category.security": {
+    "message": "Безопасность",
+    "description": "Changelog section"
+  },
+  "changelog.category.i18n": {
+    "message": "Локализация",
+    "description": "Changelog section"
+  },
+  "changelog.category.refactor": {
+    "message": "Рефакторинг и совместимость",
+    "description": "Changelog section"
+  },
+  "changelog.category.changed": {
+    "message": "Изменения",
+    "description": "Changelog section"
+  },
+  "changelog.category.removed": {
+    "message": "Удалено",
+    "description": "Changelog section"
+  },
+  "changelog.category.other": {
+    "message": "Прочее",
+    "description": "Changelog section"
+  },
   "homepage.meta.keywords": {
     "message": "ScriptCat,пользовательские скрипты,расширение браузера,userscript,Tampermonkey,Violentmonkey,фоновые скрипты,скрипты по расписанию,автоматизация браузера,блокировка рекламы,магазин скриптов",
     "description": "Homepage SEO keywords"

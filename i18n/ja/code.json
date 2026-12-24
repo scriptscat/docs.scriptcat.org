@@ -146,6 +146,190 @@
     "message": "このアップデートが役に立ちましたか？GitHub で Star を付けて私たちの活動を支援してください",
     "description": "GitHub star bar subtitle on changelog page"
   },
+  "changelog.title": {
+    "message": "変更履歴",
+    "description": "Changelog page title"
+  },
+  "changelog.channel.label": {
+    "message": "リリースチャンネル",
+    "description": "Accessible name of the Stable / Beta switch"
+  },
+  "changelog.channel.stable": {
+    "message": "安定版",
+    "description": "Stable channel; the other option is Beta"
+  },
+  "changelog.beta.note": {
+    "message": "Beta 版は新機能を先行して試せる、主にテスト向けのバージョンです。",
+    "description": "Note at the top of the Beta changelog"
+  },
+  "changelog.beta.noteStable": {
+    "message": "Beta 版は新機能を先行して試せる、主にテスト向けのバージョンです。現在は{link} のほうが最新の Beta より新しくなっています。",
+    "description": "Same note when the newest stable release is newer than the newest Beta; {link} is changelog.beta.stableLink"
+  },
+  "changelog.beta.stableLink": {
+    "message": "安定版 {version}",
+    "description": "Link text inside changelog.beta.noteStable"
+  },
+  "changelog.latest": {
+    "message": "最新",
+    "description": "Badge next to the newest version"
+  },
+  "changelog.count": {
+    "message": "{count} 件の更新",
+    "description": "Number of changes in a version. Plural forms separated by |"
+  },
+  "changelog.contributors": {
+    "message": "コントリビューター",
+    "description": "Accessible name of the contributor avatars"
+  },
+  "changelog.newer.label": {
+    "message": "新しいバージョン {version}",
+    "description": "Accessible name of the button that goes to a newer version"
+  },
+  "changelog.older.label": {
+    "message": "古いバージョン {version}",
+    "description": "Accessible name of the button that goes to an older version"
+  },
+  "changelog.newer": {
+    "message": "新しいバージョン",
+    "description": "Card linking to the newer version"
+  },
+  "changelog.older": {
+    "message": "古いバージョン",
+    "description": "Card linking to the older version"
+  },
+  "changelog.select": {
+    "message": "バージョンを選択",
+    "description": "Accessible name of the version dropdown"
+  },
+  "changelog.earlier": {
+    "message": "それ以前",
+    "description": "Group for old versions without a date, listed after the years"
+  },
+  "changelog.neighbours": {
+    "message": "前後のバージョン",
+    "description": "Accessible name of the newer / older version cards"
+  },
+  "changelog.nav": {
+    "message": "バージョン一覧",
+    "description": "Accessible name of the version list in the sidebar"
+  },
+  "changelog.nav.count": {
+    "message": "{count} バージョン",
+    "description": "Number of versions in a year. Plural forms separated by |"
+  },
+  "changelog.toc": {
+    "message": "このバージョンの内容",
+    "description": "Accessible name of the contents of the current version"
+  },
+  "changelog.toc.title": {
+    "message": "{version} の内容",
+    "description": "Title of the contents list; {version} is a version number"
+  },
+  "changelog.expand": {
+    "message": "残り {count} 件を表示",
+    "description": "Button that shows the remaining changes. Plural forms separated by |"
+  },
+  "changelog.collapse": {
+    "message": "折りたたむ",
+    "description": "Button that folds the changes again"
+  },
+  "changelog.expandAll": {
+    "message": "すべて展開",
+    "description": "Button that expands every folded list"
+  },
+  "changelog.collapseAll": {
+    "message": "すべて折りたたむ",
+    "description": "Button that folds every list again"
+  },
+  "changelog.ref.issue": {
+    "message": "Issue #{id}",
+    "description": "Tooltip of a GitHub issue link"
+  },
+  "changelog.ref.pull": {
+    "message": "プルリクエスト #{id}",
+    "description": "Tooltip of a GitHub pull request link"
+  },
+  "changelog.ref.commit": {
+    "message": "コミット {id}",
+    "description": "Tooltip of a commit link; {id} is a short hash"
+  },
+  "changelog.refs.more": {
+    "message": "残り {count} 件のリンクを表示",
+    "description": "Button that shows the remaining links"
+  },
+  "changelog.highlights": {
+    "message": "主な新機能",
+    "description": "Title of the feature highlights section"
+  },
+  "changelog.shot.open": {
+    "message": "拡大表示",
+    "description": "Accessible name of a screenshot thumbnail, followed by its alt text"
+  },
+  "changelog.shot.dialog": {
+    "message": "拡大画像",
+    "description": "Accessible name of the full-size screenshot dialog"
+  },
+  "changelog.shot.close": {
+    "message": "閉じる",
+    "description": "Close the full-size screenshot"
+  },
+  "changelog.shot.previous": {
+    "message": "前の画像",
+    "description": "Previous screenshot"
+  },
+  "changelog.shot.next": {
+    "message": "次の画像",
+    "description": "Next screenshot"
+  },
+  "changelog.category.feature": {
+    "message": "新機能",
+    "description": "Changelog section"
+  },
+  "changelog.category.gmapi": {
+    "message": "GM API",
+    "description": "Changelog section: GM_* userscript APIs"
+  },
+  "changelog.category.editor": {
+    "message": "エディター",
+    "description": "Changelog section: script editor"
+  },
+  "changelog.category.fix": {
+    "message": "修正",
+    "description": "Changelog section: bug fixes"
+  },
+  "changelog.category.perf": {
+    "message": "パフォーマンス",
+    "description": "Changelog section"
+  },
+  "changelog.category.ui": {
+    "message": "インターフェース",
+    "description": "Changelog section: user interface"
+  },
+  "changelog.category.security": {
+    "message": "セキュリティ",
+    "description": "Changelog section"
+  },
+  "changelog.category.i18n": {
+    "message": "多言語対応",
+    "description": "Changelog section"
+  },
+  "changelog.category.refactor": {
+    "message": "リファクタリングと互換性",
+    "description": "Changelog section"
+  },
+  "changelog.category.changed": {
+    "message": "変更",
+    "description": "Changelog section"
+  },
+  "changelog.category.removed": {
+    "message": "削除",
+    "description": "Changelog section"
+  },
+  "changelog.category.other": {
+    "message": "その他",
+    "description": "Changelog section"
+  },
   "githubStar.home.title": {
     "message": "ScriptCat は無料でオープンソースです",
     "description": "GitHub star bar title on homepage"
@@ -936,4 +1120,4 @@
     "message": "シャッフル",
     "description": "Button that loads another random batch"
   }
-}
+}

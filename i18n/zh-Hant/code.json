@@ -146,6 +146,190 @@
     "message": "覺得這些更新有用？到 GitHub 點個 Star，支持我們做得更好",
     "description": "GitHub star bar subtitle on changelog page"
   },
+  "changelog.title": {
+    "message": "更新記錄",
+    "description": "Changelog page title"
+  },
+  "changelog.channel.label": {
+    "message": "更新頻道",
+    "description": "Accessible name of the Stable / Beta switch"
+  },
+  "changelog.channel.stable": {
+    "message": "正式版",
+    "description": "Stable channel; the other option is Beta"
+  },
+  "changelog.beta.note": {
+    "message": "Beta 版會先拿到新功能，主要用於測試。",
+    "description": "Note at the top of the Beta changelog"
+  },
+  "changelog.beta.noteStable": {
+    "message": "Beta 版會先拿到新功能，主要用於測試。目前{link} 比最新的 Beta 更新。",
+    "description": "Same note when the newest stable release is newer than the newest Beta; {link} is changelog.beta.stableLink"
+  },
+  "changelog.beta.stableLink": {
+    "message": "正式版 {version}",
+    "description": "Link text inside changelog.beta.noteStable"
+  },
+  "changelog.latest": {
+    "message": "最新",
+    "description": "Badge next to the newest version"
+  },
+  "changelog.count": {
+    "message": "{count} 項更新",
+    "description": "Number of changes in a version. Plural forms separated by |"
+  },
+  "changelog.contributors": {
+    "message": "貢獻者",
+    "description": "Accessible name of the contributor avatars"
+  },
+  "changelog.newer.label": {
+    "message": "較新版本 {version}",
+    "description": "Accessible name of the button that goes to a newer version"
+  },
+  "changelog.older.label": {
+    "message": "較舊版本 {version}",
+    "description": "Accessible name of the button that goes to an older version"
+  },
+  "changelog.newer": {
+    "message": "較新版本",
+    "description": "Card linking to the newer version"
+  },
+  "changelog.older": {
+    "message": "較舊版本",
+    "description": "Card linking to the older version"
+  },
+  "changelog.select": {
+    "message": "選擇版本",
+    "description": "Accessible name of the version dropdown"
+  },
+  "changelog.earlier": {
+    "message": "更早",
+    "description": "Group for old versions without a date, listed after the years"
+  },
+  "changelog.neighbours": {
+    "message": "相鄰版本",
+    "description": "Accessible name of the newer / older version cards"
+  },
+  "changelog.nav": {
+    "message": "版本列表",
+    "description": "Accessible name of the version list in the sidebar"
+  },
+  "changelog.nav.count": {
+    "message": "{count} 個版本",
+    "description": "Number of versions in a year. Plural forms separated by |"
+  },
+  "changelog.toc": {
+    "message": "本版本內容",
+    "description": "Accessible name of the contents of the current version"
+  },
+  "changelog.toc.title": {
+    "message": "{version} 的內容",
+    "description": "Title of the contents list; {version} is a version number"
+  },
+  "changelog.expand": {
+    "message": "展開其餘 {count} 項",
+    "description": "Button that shows the remaining changes. Plural forms separated by |"
+  },
+  "changelog.collapse": {
+    "message": "收合",
+    "description": "Button that folds the changes again"
+  },
+  "changelog.expandAll": {
+    "message": "展開全部條目",
+    "description": "Button that expands every folded list"
+  },
+  "changelog.collapseAll": {
+    "message": "收合條目",
+    "description": "Button that folds every list again"
+  },
+  "changelog.ref.issue": {
+    "message": "問題回報 #{id}",
+    "description": "Tooltip of a GitHub issue link"
+  },
+  "changelog.ref.pull": {
+    "message": "合併請求 #{id}",
+    "description": "Tooltip of a GitHub pull request link"
+  },
+  "changelog.ref.commit": {
+    "message": "提交 {id}",
+    "description": "Tooltip of a commit link; {id} is a short hash"
+  },
+  "changelog.refs.more": {
+    "message": "顯示其餘 {count} 個連結",
+    "description": "Button that shows the remaining links"
+  },
+  "changelog.highlights": {
+    "message": "功能亮點",
+    "description": "Title of the feature highlights section"
+  },
+  "changelog.shot.open": {
+    "message": "檢視大圖",
+    "description": "Accessible name of a screenshot thumbnail, followed by its alt text"
+  },
+  "changelog.shot.dialog": {
+    "message": "大圖",
+    "description": "Accessible name of the full-size screenshot dialog"
+  },
+  "changelog.shot.close": {
+    "message": "關閉",
+    "description": "Close the full-size screenshot"
+  },
+  "changelog.shot.previous": {
+    "message": "上一張",
+    "description": "Previous screenshot"
+  },
+  "changelog.shot.next": {
+    "message": "下一張",
+    "description": "Next screenshot"
+  },
+  "changelog.category.feature": {
+    "message": "新功能",
+    "description": "Changelog section"
+  },
+  "changelog.category.gmapi": {
+    "message": "GM API",
+    "description": "Changelog section: GM_* userscript APIs"
+  },
+  "changelog.category.editor": {
+    "message": "編輯器",
+    "description": "Changelog section: script editor"
+  },
+  "changelog.category.fix": {
+    "message": "修復",
+    "description": "Changelog section: bug fixes"
+  },
+  "changelog.category.perf": {
+    "message": "效能最佳化",
+    "description": "Changelog section"
+  },
+  "changelog.category.ui": {
+    "message": "介面",
+    "description": "Changelog section: user interface"
+  },
+  "changelog.category.security": {
+    "message": "安全性",
+    "description": "Changelog section"
+  },
+  "changelog.category.i18n": {
+    "message": "國際化",
+    "description": "Changelog section"
+  },
+  "changelog.category.refactor": {
+    "message": "重構與相容性",
+    "description": "Changelog section"
+  },
+  "changelog.category.changed": {
+    "message": "變更",
+    "description": "Changelog section"
+  },
+  "changelog.category.removed": {
+    "message": "移除",
+    "description": "Changelog section"
+  },
+  "changelog.category.other": {
+    "message": "其他",
+    "description": "Changelog section"
+  },
   "githubStar.home.title": {
     "message": "ScriptCat 開源免費",
     "description": "GitHub star bar title on homepage"
@@ -936,4 +1120,4 @@
     "message": "換一批",
     "description": "Button that loads another random batch"
   }
-}
+}

@@ -9,8 +9,8 @@ export const ROOT = new URL("../../..", import.meta.url).pathname;
 // 用站点构建时的同一份 MDX 解析器，避免为测试另装依赖。它是 @docusaurus/mdx-loader 的依赖，
 // pnpm 不提升间接依赖，所以沿着依赖链找过去。
 const require = createRequire(import.meta.url);
-const core = createRequire(realpathSync(require.resolve("@docusaurus/core/package.json")));
-const loader = realpathSync(core.resolve("@docusaurus/mdx-loader"));
+export const coreRequire = createRequire(realpathSync(require.resolve("@docusaurus/core/package.json")));
+const loader = realpathSync(coreRequire.resolve("@docusaurus/mdx-loader"));
 const mdxEntry = join(loader.slice(0, loader.indexOf("/@docusaurus/mdx-loader/")), "@mdx-js/mdx/index.js");
 const { createProcessor } = await import(pathToFileURL(mdxEntry).href);
 const processor = createProcessor({ format: "mdx" });

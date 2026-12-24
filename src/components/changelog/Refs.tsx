@@ -29,7 +29,7 @@ export function Refs({ refs }: { refs: Ref[] }): JSX.Element {
           onClick={() => setAll(true)}
           aria-label={translate({ id: "changelog.refs.more", message: "显示其余 {count} 个链接" }, { count: hidden })}
         >
-          +{hidden}
+          <bdi dir="ltr">+{hidden}</bdi>
         </button>
       )}
     </span>

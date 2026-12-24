@@ -7,6 +7,7 @@ import { sectionAnchor } from "@site/plugins/changelog/anchors.mjs";
 import { Icon } from "../Icon";
 import { HIGHLIGHTS, lookOf } from "./categories";
 import { expandAll } from "./expand";
+import { Version } from "./Version";
 import { scrollToCenter } from "./scroll";
 import { useActiveSection } from "./useActiveSection";
 import { useCurrentRelease } from "./useCurrentRelease";
@@ -51,7 +52,7 @@ export function ReleaseToc({ meta }: { meta: ChangelogMeta }): JSX.Element {
   return (
     <nav className={clsx(styles.toc, "thin-scrollbar")} aria-label={translate({ id: "changelog.toc", message: "本版本内容" })}>
       <p>
-        <Translate id="changelog.toc.title" values={{ version: release.version }}>
+        <Translate id="changelog.toc.title" values={{ version: <Version>{release.version}</Version> }}>
           {"{version} 的内容"}
         </Translate>
       </p>

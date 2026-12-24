@@ -11,8 +11,10 @@
 
 // @ts-check
 
-const { changelogSidebarItems } = require("./plugins/changelog/sidebar.mjs");
-const { defaultLocale } = require("./scripts/check-config.json");
+// 必须用 import / export 写法：Docusaurus 只对 ESM 写法的文件每种语言重新求值，
+// module.exports 写法会被 Node 缓存，后面的语言都会拿到第一种语言的版本列表。
+import { changelogSidebarItems } from "./plugins/changelog/sidebar.mjs";
+import { defaultLocale } from "./scripts/check-config.json";
 
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 const sidebars = {
@@ -83,11 +85,11 @@ const sidebars = {
   change: [
     ...changelogSidebarItems(process.env.DOCUSAURUS_CURRENT_LOCALE ?? defaultLocale),
     ...["index", "beta-changelog", "v1.5", "v1.4", "v1.3", "v1.2", "v1.1", "v0.17", "v0.16"].map((name) => ({
-      type: "doc",
+      type: /** @type {const} */ ("doc"),
       id: `change/${name}`,
       className: "hidden",
     })),
   ],
 };
 
-module.exports = sidebars;
+export default sidebars;

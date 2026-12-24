@@ -5,6 +5,7 @@ import Link from "@docusaurus/Link";
 import Translate, { translate } from "@docusaurus/Translate";
 import { useLocation } from "@docusaurus/router";
 import useBaseUrl from "@docusaurus/useBaseUrl";
+import { Version } from "./Version";
 import { usePlural } from "./usePlural";
 import { useCurrentRelease } from "./useCurrentRelease";
 import styles from "./nav.module.css";
@@ -51,7 +52,9 @@ export default function ReleaseNav({ channel, releases, onNavigate }: ReleaseNav
                   title={plural(release.count, translate({ id: "changelog.count", message: "{count} 项更新" }, { count: release.count }))}
                   onClick={onNavigate}
                 >
-                  <b>{release.version}</b>
+                  <b>
+                    <Version>{release.version}</Version>
+                  </b>
                   <i style={{ "--cl-size": `${Math.max(4, Math.round((release.count / most) * 100))}%` } as CSSProperties} />
                   <time dateTime={release.date ?? undefined}>{release.date?.slice(5)}</time>
                 </Link>

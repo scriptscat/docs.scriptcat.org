@@ -87,6 +87,190 @@
     "message": "Vindt u deze updates nuttig? Geef ons een ster op GitHub om ons werk te steunen",
     "description": "GitHub star bar subtitle on changelog page"
   },
+  "changelog.title": {
+    "message": "Wijzigingslogboek",
+    "description": "Changelog page title"
+  },
+  "changelog.channel.label": {
+    "message": "Releasekanaal",
+    "description": "Accessible name of the Stable / Beta switch"
+  },
+  "changelog.channel.stable": {
+    "message": "Stabiel",
+    "description": "Stable channel; the other option is Beta"
+  },
+  "changelog.beta.note": {
+    "message": "De bètaversie krijgt nieuwe functies als eerste en is vooral bedoeld om te testen.",
+    "description": "Note at the top of the Beta changelog"
+  },
+  "changelog.beta.noteStable": {
+    "message": "De bètaversie krijgt nieuwe functies als eerste en is vooral bedoeld om te testen. Op dit moment is {link} nieuwer dan de nieuwste bèta.",
+    "description": "Same note when the newest stable release is newer than the newest Beta; {link} is changelog.beta.stableLink"
+  },
+  "changelog.beta.stableLink": {
+    "message": "stabiele versie {version}",
+    "description": "Link text inside changelog.beta.noteStable"
+  },
+  "changelog.latest": {
+    "message": "Nieuwste",
+    "description": "Badge next to the newest version"
+  },
+  "changelog.count": {
+    "message": "{count} wijziging|{count} wijzigingen",
+    "description": "Number of changes in a version. Plural forms separated by |"
+  },
+  "changelog.contributors": {
+    "message": "Bijdragers",
+    "description": "Accessible name of the contributor avatars"
+  },
+  "changelog.newer.label": {
+    "message": "Nieuwere versie {version}",
+    "description": "Accessible name of the button that goes to a newer version"
+  },
+  "changelog.older.label": {
+    "message": "Oudere versie {version}",
+    "description": "Accessible name of the button that goes to an older version"
+  },
+  "changelog.newer": {
+    "message": "Nieuwere versie",
+    "description": "Card linking to the newer version"
+  },
+  "changelog.older": {
+    "message": "Oudere versie",
+    "description": "Card linking to the older version"
+  },
+  "changelog.select": {
+    "message": "Versie kiezen",
+    "description": "Accessible name of the version dropdown"
+  },
+  "changelog.earlier": {
+    "message": "Eerder",
+    "description": "Group for old versions without a date, listed after the years"
+  },
+  "changelog.neighbours": {
+    "message": "Aangrenzende versies",
+    "description": "Accessible name of the newer / older version cards"
+  },
+  "changelog.nav": {
+    "message": "Versielijst",
+    "description": "Accessible name of the version list in the sidebar"
+  },
+  "changelog.nav.count": {
+    "message": "{count} versie|{count} versies",
+    "description": "Number of versions in a year. Plural forms separated by |"
+  },
+  "changelog.toc": {
+    "message": "In deze versie",
+    "description": "Accessible name of the contents of the current version"
+  },
+  "changelog.toc.title": {
+    "message": "In {version}",
+    "description": "Title of the contents list; {version} is a version number"
+  },
+  "changelog.expand": {
+    "message": "Nog {count} tonen",
+    "description": "Button that shows the remaining changes. Plural forms separated by |"
+  },
+  "changelog.collapse": {
+    "message": "Minder tonen",
+    "description": "Button that folds the changes again"
+  },
+  "changelog.expandAll": {
+    "message": "Alles uitklappen",
+    "description": "Button that expands every folded list"
+  },
+  "changelog.collapseAll": {
+    "message": "Alles inklappen",
+    "description": "Button that folds every list again"
+  },
+  "changelog.ref.issue": {
+    "message": "Issue #{id}",
+    "description": "Tooltip of a GitHub issue link"
+  },
+  "changelog.ref.pull": {
+    "message": "Pull request #{id}",
+    "description": "Tooltip of a GitHub pull request link"
+  },
+  "changelog.ref.commit": {
+    "message": "Commit {id}",
+    "description": "Tooltip of a commit link; {id} is a short hash"
+  },
+  "changelog.refs.more": {
+    "message": "Nog {count} links tonen",
+    "description": "Button that shows the remaining links"
+  },
+  "changelog.highlights": {
+    "message": "Hoogtepunten",
+    "description": "Title of the feature highlights section"
+  },
+  "changelog.shot.open": {
+    "message": "Op volledige grootte bekijken",
+    "description": "Accessible name of a screenshot thumbnail, followed by its alt text"
+  },
+  "changelog.shot.dialog": {
+    "message": "Afbeelding op volledige grootte",
+    "description": "Accessible name of the full-size screenshot dialog"
+  },
+  "changelog.shot.close": {
+    "message": "Sluiten",
+    "description": "Close the full-size screenshot"
+  },
+  "changelog.shot.previous": {
+    "message": "Vorige afbeelding",
+    "description": "Previous screenshot"
+  },
+  "changelog.shot.next": {
+    "message": "Volgende afbeelding",
+    "description": "Next screenshot"
+  },
+  "changelog.category.feature": {
+    "message": "Nieuwe functies",
+    "description": "Changelog section"
+  },
+  "changelog.category.gmapi": {
+    "message": "GM API",
+    "description": "Changelog section: GM_* userscript APIs"
+  },
+  "changelog.category.editor": {
+    "message": "Editor",
+    "description": "Changelog section: script editor"
+  },
+  "changelog.category.fix": {
+    "message": "Oplossingen",
+    "description": "Changelog section: bug fixes"
+  },
+  "changelog.category.perf": {
+    "message": "Prestaties",
+    "description": "Changelog section"
+  },
+  "changelog.category.ui": {
+    "message": "Interface",
+    "description": "Changelog section: user interface"
+  },
+  "changelog.category.security": {
+    "message": "Beveiliging",
+    "description": "Changelog section"
+  },
+  "changelog.category.i18n": {
+    "message": "Lokalisatie",
+    "description": "Changelog section"
+  },
+  "changelog.category.refactor": {
+    "message": "Refactoring en compatibiliteit",
+    "description": "Changelog section"
+  },
+  "changelog.category.changed": {
+    "message": "Wijzigingen",
+    "description": "Changelog section"
+  },
+  "changelog.category.removed": {
+    "message": "Verwijderd",
+    "description": "Changelog section"
+  },
+  "changelog.category.other": {
+    "message": "Overig",
+    "description": "Changelog section"
+  },
   "githubStar.changelog.title": {
     "message": "ScriptCat wordt steeds beter 🚀",
     "description": "GitHub star bar title on changelog page"
@@ -945,4 +1129,4 @@
     "message": "Schudden",
     "description": "Button that loads another random batch"
   }
-}
+}

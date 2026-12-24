@@ -87,6 +87,190 @@
     "message": "Pembaruan ini bermanfaat? Beri kami bintang di GitHub untuk mendukung karya kami",
     "description": "GitHub star bar subtitle on changelog page"
   },
+  "changelog.title": {
+    "message": "Riwayat Perubahan",
+    "description": "Changelog page title"
+  },
+  "changelog.channel.label": {
+    "message": "Saluran rilis",
+    "description": "Accessible name of the Stable / Beta switch"
+  },
+  "changelog.channel.stable": {
+    "message": "Stabil",
+    "description": "Stable channel; the other option is Beta"
+  },
+  "changelog.beta.note": {
+    "message": "Versi Beta mendapat fitur baru lebih dulu dan terutama ditujukan untuk pengujian.",
+    "description": "Note at the top of the Beta changelog"
+  },
+  "changelog.beta.noteStable": {
+    "message": "Versi Beta mendapat fitur baru lebih dulu dan terutama ditujukan untuk pengujian. Saat ini {link} lebih baru daripada Beta terbaru.",
+    "description": "Same note when the newest stable release is newer than the newest Beta; {link} is changelog.beta.stableLink"
+  },
+  "changelog.beta.stableLink": {
+    "message": "versi stabil {version}",
+    "description": "Link text inside changelog.beta.noteStable"
+  },
+  "changelog.latest": {
+    "message": "Terbaru",
+    "description": "Badge next to the newest version"
+  },
+  "changelog.count": {
+    "message": "{count} perubahan",
+    "description": "Number of changes in a version. Plural forms separated by |"
+  },
+  "changelog.contributors": {
+    "message": "Kontributor",
+    "description": "Accessible name of the contributor avatars"
+  },
+  "changelog.newer.label": {
+    "message": "Versi lebih baru {version}",
+    "description": "Accessible name of the button that goes to a newer version"
+  },
+  "changelog.older.label": {
+    "message": "Versi lebih lama {version}",
+    "description": "Accessible name of the button that goes to an older version"
+  },
+  "changelog.newer": {
+    "message": "Versi lebih baru",
+    "description": "Card linking to the newer version"
+  },
+  "changelog.older": {
+    "message": "Versi lebih lama",
+    "description": "Card linking to the older version"
+  },
+  "changelog.select": {
+    "message": "Pilih versi",
+    "description": "Accessible name of the version dropdown"
+  },
+  "changelog.earlier": {
+    "message": "Sebelumnya",
+    "description": "Group for old versions without a date, listed after the years"
+  },
+  "changelog.neighbours": {
+    "message": "Versi berdekatan",
+    "description": "Accessible name of the newer / older version cards"
+  },
+  "changelog.nav": {
+    "message": "Daftar versi",
+    "description": "Accessible name of the version list in the sidebar"
+  },
+  "changelog.nav.count": {
+    "message": "{count} versi",
+    "description": "Number of versions in a year. Plural forms separated by |"
+  },
+  "changelog.toc": {
+    "message": "Dalam versi ini",
+    "description": "Accessible name of the contents of the current version"
+  },
+  "changelog.toc.title": {
+    "message": "Isi {version}",
+    "description": "Title of the contents list; {version} is a version number"
+  },
+  "changelog.expand": {
+    "message": "Tampilkan {count} lagi",
+    "description": "Button that shows the remaining changes. Plural forms separated by |"
+  },
+  "changelog.collapse": {
+    "message": "Ciutkan",
+    "description": "Button that folds the changes again"
+  },
+  "changelog.expandAll": {
+    "message": "Bentangkan semua",
+    "description": "Button that expands every folded list"
+  },
+  "changelog.collapseAll": {
+    "message": "Ciutkan semua",
+    "description": "Button that folds every list again"
+  },
+  "changelog.ref.issue": {
+    "message": "Issue #{id}",
+    "description": "Tooltip of a GitHub issue link"
+  },
+  "changelog.ref.pull": {
+    "message": "Pull request #{id}",
+    "description": "Tooltip of a GitHub pull request link"
+  },
+  "changelog.ref.commit": {
+    "message": "Commit {id}",
+    "description": "Tooltip of a commit link; {id} is a short hash"
+  },
+  "changelog.refs.more": {
+    "message": "Tampilkan {count} tautan lagi",
+    "description": "Button that shows the remaining links"
+  },
+  "changelog.highlights": {
+    "message": "Sorotan",
+    "description": "Title of the feature highlights section"
+  },
+  "changelog.shot.open": {
+    "message": "Lihat ukuran penuh",
+    "description": "Accessible name of a screenshot thumbnail, followed by its alt text"
+  },
+  "changelog.shot.dialog": {
+    "message": "Gambar ukuran penuh",
+    "description": "Accessible name of the full-size screenshot dialog"
+  },
+  "changelog.shot.close": {
+    "message": "Tutup",
+    "description": "Close the full-size screenshot"
+  },
+  "changelog.shot.previous": {
+    "message": "Gambar sebelumnya",
+    "description": "Previous screenshot"
+  },
+  "changelog.shot.next": {
+    "message": "Gambar berikutnya",
+    "description": "Next screenshot"
+  },
+  "changelog.category.feature": {
+    "message": "Fitur baru",
+    "description": "Changelog section"
+  },
+  "changelog.category.gmapi": {
+    "message": "GM API",
+    "description": "Changelog section: GM_* userscript APIs"
+  },
+  "changelog.category.editor": {
+    "message": "Editor",
+    "description": "Changelog section: script editor"
+  },
+  "changelog.category.fix": {
+    "message": "Perbaikan",
+    "description": "Changelog section: bug fixes"
+  },
+  "changelog.category.perf": {
+    "message": "Performa",
+    "description": "Changelog section"
+  },
+  "changelog.category.ui": {
+    "message": "Antarmuka",
+    "description": "Changelog section: user interface"
+  },
+  "changelog.category.security": {
+    "message": "Keamanan",
+    "description": "Changelog section"
+  },
+  "changelog.category.i18n": {
+    "message": "Pelokalan",
+    "description": "Changelog section"
+  },
+  "changelog.category.refactor": {
+    "message": "Refaktor dan kompatibilitas",
+    "description": "Changelog section"
+  },
+  "changelog.category.changed": {
+    "message": "Perubahan",
+    "description": "Changelog section"
+  },
+  "changelog.category.removed": {
+    "message": "Dihapus",
+    "description": "Changelog section"
+  },
+  "changelog.category.other": {
+    "message": "Lainnya",
+    "description": "Changelog section"
+  },
   "githubStar.changelog.title": {
     "message": "ScriptCat terus menjadi lebih baik 🚀",
     "description": "GitHub star bar title on changelog page"
@@ -945,4 +1129,4 @@
     "message": "Acak",
     "description": "Button that loads another random batch"
   }
-}
+}
