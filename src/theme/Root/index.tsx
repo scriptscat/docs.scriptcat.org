@@ -1,14 +1,10 @@
 import React, { useEffect } from "react";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import type { I18n } from "@docusaurus/types";
+import { pickLocale } from "./pickLocale.mjs";
 
 // 浏览器语言匹配不到任何已配置 locale 时的兜底语言
 const FALLBACK_LOCALE = "en";
-
-// 取语言标签的主子标签用于匹配：zh-Hans -> zh、ru-RU -> ru
-function primarySubtag(tag: string) {
-  return tag.split("-")[0].toLowerCase();
-}
 
 // 每个 locale 在 URL 上的前缀。默认 locale 挂在站点根路径上，没有前缀。
 function localePrefix(i18n: I18n, locale: string) {
@@ -16,29 +12,14 @@ function localePrefix(i18n: I18n, locale: string) {
 }
 
 // 按 navigator.languages 的优先级顺序，挑出站点支持的 locale
-function pickLocale(i18n: I18n) {
-  const byPrimary = new Map<string, string>();
-  for (const locale of i18n.locales) {
-    const key = primarySubtag(locale);
-    // 同一主子标签下先配置的优先（如 zh-Hans 之后再加 zh-Hant 时不会被覆盖）
-    if (!byPrimary.has(key)) {
-      byPrimary.set(key, locale);
-    }
-  }
-
+function browserLocale(i18n: I18n) {
   const preferred = navigator.languages?.length
     ? navigator.languages
     : [navigator.language];
-  for (const lang of preferred) {
-    const hit = lang && byPrimary.get(primarySubtag(lang));
-    if (hit) {
-      return hit;
-    }
-  }
-
-  return i18n.locales.includes(FALLBACK_LOCALE)
-    ? FALLBACK_LOCALE
-    : i18n.defaultLocale;
+  return (
+    pickLocale(i18n.locales, preferred.filter(Boolean)) ??
+    (i18n.locales.includes(FALLBACK_LOCALE) ? FALLBACK_LOCALE : i18n.defaultLocale)
+  );
 }
 
 // 拆出路径里的 locale 前缀。默认 locale 没有前缀，所以匹配不到就是默认 locale。
@@ -70,7 +51,7 @@ function detectAndRedirectLanguage(i18n: I18n) {
     return;
   }
 
-  const target = pickLocale(i18n);
+  const target = browserLocale(i18n);
   const { locale: current, rest } = splitLocale(i18n, window.location.pathname);
   if (current === target) {
     return;
