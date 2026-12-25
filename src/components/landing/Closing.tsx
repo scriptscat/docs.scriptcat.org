@@ -128,7 +128,7 @@ export function FinalCTA() {
           <div className={c.left}>
             <span className={c.eyebrow}>
               <Icon icon="lucide:badge-check" />
-              <Translate id="home.cta.eyebrow">完全免费 · 开源 · 无广告</Translate>
+              <Translate id="home.cta.eyebrow">完全免费 · 开源</Translate>
             </span>
             <h2 className={c.headline}>
               <Translate id="home.cta.h1">准备好给浏览器</Translate>

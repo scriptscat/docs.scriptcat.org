@@ -5,7 +5,14 @@ description: Soutenez ScriptCat, un gestionnaire de scripts utilisateur open sou
 icon: heart
 ---
 
+import { PlacementTable } from "@site/src/components/sponsors/PlacementTable";
+import { SponsorList } from "@site/src/components/sponsors/SponsorList";
+
 ScriptCat est un projet open source maintenu par des bénévoles, sans le soutien d'une entreprise commerciale. Les serveurs, les noms de domaine et le temps considérable consacré au développement et à la maintenance ne tiennent que grâce au soutien de la communauté. Chaque contribution aide ScriptCat à aller plus loin.
+
+## Sponsors actuels {#current-sponsors}
+
+<SponsorList />
 
 ## À quoi servent vos dons
 
@@ -15,21 +22,24 @@ Les revenus des dons servent principalement à :
 - **Récompenser les mainteneurs et contributeurs** — pour que les personnes qui s'investissent durablement, ainsi que celles qui contribuent au code, à la traduction ou à la documentation, reçoivent la reconnaissance qu'elles méritent.
 - **Poursuivre le développement de nouvelles fonctionnalités** — consacrer plus de temps à peaufiner l'expérience et développer de nouvelles capacités.
 
-## Comment faire un don
+## Niveaux et emplacements {#tiers}
+
+Il existe trois niveaux de sponsoring. Plus le niveau est élevé, plus les emplacements sont nombreux et visibles :
+
+- **Or** : présent à tous les emplacements du tableau ci-dessous. Sur le journal des modifications et la page de fin d'installation, il apparaît sur le premier écran sous forme de carte avec une courte présentation.
+- **Argent** : logo et nom sur le premier écran du journal des modifications et de la page de fin d'installation, sous les sponsors Or. La page À propos de l'extension et cette page affichent aussi une courte présentation.
+- **Bronze** : logo et nom sur la page À propos de l'extension et sur cette page.
+
+<PlacementTable />
+
+Tous les emplacements portent la mention du sponsoring. L'extension ne mesure ni les affichages ni les clics et ne transmet aux sponsors aucune donnée de navigation ou de script. Les utilisateurs peuvent désactiver le sponsor dans la barre latérale de la page de gestion.
+
+## Comment faire un don {#donate}
 
 Que vous soyez un particulier ou une entreprise, quel que soit le montant, chaque contribution compte.
 
 Nous recevons les dons via [OpenCollective](https://opencollective.com/scriptcat), qui prend en charge les dons ponctuels comme les abonnements mensuels. Après un don, votre nom apparaît dans la liste des donateurs.
 
-Si vous souhaitez obtenir un **emplacement sponsor** (logo et présentation dans le README, sur le site officiel ou dans la documentation), contactez-nous par e-mail à [codfrm@gmail.com](mailto:codfrm@gmail.com).
+### Devenir sponsor {#become-a-sponsor}
 
-## Emplacements sponsors
-
-Le logo et la présentation d'un sponsor peuvent apparaître aux emplacements suivants, à convenir par e-mail :
-
-| Emplacement | Format d'affichage |
-| --- | --- |
-| En haut du README GitHub | Grande bannière |
-| Section sponsors du README GitHub | Logo + courte présentation |
-| Page sponsors du site officiel (cette page) | Logo + présentation |
-| Pages de documentation du site officiel (ex. changelog) | Affichage du logo |
+Pour devenir **sponsor Or, Argent ou Bronze**, écrivez à [codfrm@gmail.com](mailto:codfrm@gmail.com) en indiquant le niveau et la période souhaités. Nous vous répondrons avec le tarif et les modalités.

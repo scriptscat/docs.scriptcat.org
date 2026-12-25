@@ -3,6 +3,10 @@
     "message": "تماس با تیم",
     "description": "Footer community contact team link"
   },
+  "footer.community.sponsor": {
+    "message": "حمایت از ScriptCat",
+    "description": "Footer community sponsor page link"
+  },
   "footer.community.contributing": {
     "message": "راهنمای مشارکت",
     "description": "Footer community contributing guide link"
@@ -310,7 +314,7 @@
     "message": "نصب‌شده و فعال"
   },
   "home.cta.eyebrow": {
-    "message": "رایگان · متن‌باز · بدون تبلیغ"
+    "message": "رایگان · متن‌باز"
   },
   "home.cta.h1": {
     "message": "آماده‌اید به مرورگرتان"
@@ -1128,5 +1132,91 @@
   "installComplete.random.shuffle": {
     "message": "تعویض",
     "description": "Button that loads another random batch"
+  },
+  "sponsors.tag": {
+    "message": "حامی مالی",
+    "description": "Label marking sponsored content"
+  },
+  "sponsors.thanks": {
+    "message": "با سپاس از حامیان مالی ScriptCat",
+    "description": "Heading above the sponsors of a page"
+  },
+  "sponsors.become": {
+    "message": "حامی مالی شوید"
+  },
+  "sponsors.empty": {
+    "message": "هنوز حامی مالی نداریم. {link}."
+  },
+  "sponsors.emptyLink": {
+    "message": "نخستین حامی مالی باشید"
+  },
+  "sponsors.table.placement": {
+    "message": "محل نمایش"
+  },
+  "sponsors.table.gold": {
+    "message": "طلایی"
+  },
+  "sponsors.table.silver": {
+    "message": "نقره‌ای"
+  },
+  "sponsors.table.bronze": {
+    "message": "برنزی"
+  },
+  "sponsors.table.extension": {
+    "message": "افزونه"
+  },
+  "sponsors.table.docs": {
+    "message": "وب‌سایت مستندات"
+  },
+  "sponsors.table.welcome": {
+    "message": "پنجرهٔ خوشامدگویی"
+  },
+  "sponsors.table.welcomeHint": {
+    "message": "وقتی کاربر جدید برای نخستین بار ScriptCat را باز می‌کند"
+  },
+  "sponsors.table.sidebar": {
+    "message": "نوار کناری صفحهٔ مدیریت"
+  },
+  "sponsors.table.sidebarHint": {
+    "message": "هر بار یک حامی به‌صورت تصادفی"
+  },
+  "sponsors.table.about": {
+    "message": "تنظیمات › درباره"
+  },
+  "sponsors.table.byTier": {
+    "message": "به ترتیب از بالاترین سطح"
+  },
+  "sponsors.table.home": {
+    "message": "صفحهٔ اصلی"
+  },
+  "sponsors.table.homeHint": {
+    "message": "درست زیر صفحهٔ نخست"
+  },
+  "sponsors.table.changelogHint": {
+    "message": "پس از به‌روزرسانی بزرگ به‌طور خودکار باز می‌شود"
+  },
+  "sponsors.table.install": {
+    "message": "صفحهٔ پایان نصب"
+  },
+  "sponsors.table.installHint": {
+    "message": "پس از نصب اسکریپت جدید باز می‌شود"
+  },
+  "sponsors.table.page": {
+    "message": "صفحهٔ حامیان (همین صفحه)"
+  },
+  "sponsors.table.cards": {
+    "message": "کارت در صفحهٔ نخست"
+  },
+  "sponsors.table.row": {
+    "message": "یک ردیف در صفحهٔ نخست"
+  },
+  "sponsors.table.shown": {
+    "message": "نمایش داده می‌شود"
+  },
+  "sponsors.table.hidden": {
+    "message": "نمایش داده نمی‌شود"
+  },
+  "sponsors.table.changelog": {
+    "message": "تغییرات"
   }
 }

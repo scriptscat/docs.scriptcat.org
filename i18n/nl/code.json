@@ -3,6 +3,10 @@
     "message": "Contact opnemen met team",
     "description": "Footer community contact team link"
   },
+  "footer.community.sponsor": {
+    "message": "ScriptCat sponsoren",
+    "description": "Footer community sponsor page link"
+  },
   "footer.community.contributing": {
     "message": "Bijdragehandleiding",
     "description": "Footer community contributing guide link"
@@ -310,7 +314,7 @@
     "message": "Geïnstalleerd & actief"
   },
   "home.cta.eyebrow": {
-    "message": "Gratis · Open source · Geen advertenties"
+    "message": "Gratis · Open source"
   },
   "home.cta.h1": {
     "message": "Klaar om uw browser"
@@ -1128,5 +1132,91 @@
   "installComplete.random.shuffle": {
     "message": "Schudden",
     "description": "Button that loads another random batch"
+  },
+  "sponsors.tag": {
+    "message": "Sponsor",
+    "description": "Label marking sponsored content"
+  },
+  "sponsors.thanks": {
+    "message": "Dank aan de sponsors die ScriptCat steunen",
+    "description": "Heading above the sponsors of a page"
+  },
+  "sponsors.become": {
+    "message": "Word sponsor"
+  },
+  "sponsors.empty": {
+    "message": "Nog geen sponsors. {link}."
+  },
+  "sponsors.emptyLink": {
+    "message": "Word de eerste sponsor"
+  },
+  "sponsors.table.placement": {
+    "message": "Plaatsing"
+  },
+  "sponsors.table.gold": {
+    "message": "Goud"
+  },
+  "sponsors.table.silver": {
+    "message": "Zilver"
+  },
+  "sponsors.table.bronze": {
+    "message": "Brons"
+  },
+  "sponsors.table.extension": {
+    "message": "Extensie"
+  },
+  "sponsors.table.docs": {
+    "message": "Documentatiesite"
+  },
+  "sponsors.table.welcome": {
+    "message": "Welkomstvenster"
+  },
+  "sponsors.table.welcomeHint": {
+    "message": "Wanneer een nieuwe gebruiker ScriptCat voor het eerst opent"
+  },
+  "sponsors.table.sidebar": {
+    "message": "Zijbalk van de beheerpagina"
+  },
+  "sponsors.table.sidebarHint": {
+    "message": "Elke keer één willekeurige sponsor"
+  },
+  "sponsors.table.about": {
+    "message": "Instellingen › Over"
+  },
+  "sponsors.table.byTier": {
+    "message": "Van het hoogste naar het laagste niveau"
+  },
+  "sponsors.table.home": {
+    "message": "Startpagina"
+  },
+  "sponsors.table.homeHint": {
+    "message": "Direct onder het eerste scherm"
+  },
+  "sponsors.table.changelogHint": {
+    "message": "Opent automatisch na een grote update"
+  },
+  "sponsors.table.install": {
+    "message": "Pagina Installatie voltooid"
+  },
+  "sponsors.table.installHint": {
+    "message": "Opent na installatie van een nieuw script"
+  },
+  "sponsors.table.page": {
+    "message": "Sponsorpagina (deze pagina)"
+  },
+  "sponsors.table.cards": {
+    "message": "Kaart op het eerste scherm"
+  },
+  "sponsors.table.row": {
+    "message": "Rij op het eerste scherm"
+  },
+  "sponsors.table.shown": {
+    "message": "Wordt getoond"
+  },
+  "sponsors.table.hidden": {
+    "message": "Wordt niet getoond"
+  },
+  "sponsors.table.changelog": {
+    "message": "Wijzigingslogboek"
   }
 }

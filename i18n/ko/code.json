@@ -3,6 +3,10 @@
     "message": "팀에 문의하기",
     "description": "Footer community contact team link"
   },
+  "footer.community.sponsor": {
+    "message": "ScriptCat 후원",
+    "description": "Footer community sponsor page link"
+  },
   "footer.community.contributing": {
     "message": "기여 가이드",
     "description": "Footer community contributing guide link"
@@ -310,7 +314,7 @@
     "message": "설치됨 및 실행 중"
   },
   "home.cta.eyebrow": {
-    "message": "무료 · 오픈소스 · 광고 없음"
+    "message": "무료 · 오픈소스"
   },
   "home.cta.h1": {
     "message": "브라우저에"
@@ -1128,5 +1132,91 @@
   "installComplete.random.shuffle": {
     "message": "다른 추천",
     "description": "Button that loads another random batch"
+  },
+  "sponsors.tag": {
+    "message": "스폰서",
+    "description": "Label marking sponsored content"
+  },
+  "sponsors.thanks": {
+    "message": "ScriptCat을 후원해 주시는 분들께 감사드립니다",
+    "description": "Heading above the sponsors of a page"
+  },
+  "sponsors.become": {
+    "message": "스폰서 되기"
+  },
+  "sponsors.empty": {
+    "message": "아직 스폰서가 없습니다. {link}."
+  },
+  "sponsors.emptyLink": {
+    "message": "첫 번째 스폰서가 되어 주세요"
+  },
+  "sponsors.table.placement": {
+    "message": "노출 위치"
+  },
+  "sponsors.table.gold": {
+    "message": "골드"
+  },
+  "sponsors.table.silver": {
+    "message": "실버"
+  },
+  "sponsors.table.bronze": {
+    "message": "브론즈"
+  },
+  "sponsors.table.extension": {
+    "message": "확장 프로그램"
+  },
+  "sponsors.table.docs": {
+    "message": "문서 사이트"
+  },
+  "sponsors.table.welcome": {
+    "message": "환영 대화 상자"
+  },
+  "sponsors.table.welcomeHint": {
+    "message": "새 사용자가 처음 열 때"
+  },
+  "sponsors.table.sidebar": {
+    "message": "관리 페이지 사이드바"
+  },
+  "sponsors.table.sidebarHint": {
+    "message": "매번 무작위로 한 곳 표시"
+  },
+  "sponsors.table.about": {
+    "message": "설정 › 정보"
+  },
+  "sponsors.table.byTier": {
+    "message": "등급이 높은 순으로 표시"
+  },
+  "sponsors.table.home": {
+    "message": "홈페이지"
+  },
+  "sponsors.table.homeHint": {
+    "message": "첫 화면 바로 아래"
+  },
+  "sponsors.table.changelogHint": {
+    "message": "주요 업데이트 후 자동으로 열림"
+  },
+  "sponsors.table.install": {
+    "message": "설치 완료 페이지"
+  },
+  "sponsors.table.installHint": {
+    "message": "새 스크립트 설치 후 열림"
+  },
+  "sponsors.table.page": {
+    "message": "스폰서 페이지(이 페이지)"
+  },
+  "sponsors.table.cards": {
+    "message": "첫 화면 카드"
+  },
+  "sponsors.table.row": {
+    "message": "첫 화면 한 줄"
+  },
+  "sponsors.table.shown": {
+    "message": "표시"
+  },
+  "sponsors.table.hidden": {
+    "message": "표시 안 함"
+  },
+  "sponsors.table.changelog": {
+    "message": "변경 로그"
   }
 }

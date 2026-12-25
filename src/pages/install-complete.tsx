@@ -7,6 +7,7 @@ import Head from "@docusaurus/Head";
 import Translate, { translate } from "@docusaurus/Translate";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import { Icon } from "../components/Icon";
+import { SponsorPanel } from "../components/sponsors/SponsorPanel";
 import { Btn, Card, UiRoot } from "../components/uninstall/ui";
 import { listScripts, type ScriptListItem } from "../service/script";
 import styles from "../components/install-complete/styles.module.css";
@@ -487,6 +488,8 @@ function InstallCompleteContent() {
             </div>
           </div>
         </Card>
+
+        <SponsorPanel placement="install" className="mt-4" />
 
         {relatedDomain && consent === "ask" && (
           <div className="mt-8 flex flex-wrap items-center gap-3 rounded-xl px-4 py-3 bg-gray-50 dark:bg-[#242526] border border-solid border-gray-200 dark:border-gray-700">

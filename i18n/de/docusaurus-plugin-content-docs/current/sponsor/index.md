@@ -5,7 +5,14 @@ description: ScriptCat unterstützen — ein von Freiwilligen gepflegtes Open-So
 icon: heart
 ---
 
+import { PlacementTable } from "@site/src/components/sponsors/PlacementTable";
+import { SponsorList } from "@site/src/components/sponsors/SponsorList";
+
 ScriptCat ist ein Open-Source-Projekt, das von Freiwilligen gepflegt wird, ohne Firmenunterstützung. Server, Domains und andere Infrastruktur sowie viel Entwicklungs- und Wartungszeit werden durch Community-Unterstützung finanziert. Jeder Beitrag hilft ScriptCat, weiterzumachen.
+
+## Aktuelle Sponsoren {#current-sponsors}
+
+<SponsorList />
 
 ## Wohin geht Ihre Spende
 
@@ -15,21 +22,24 @@ Spendeneinnahmen fließen hauptsächlich in:
 - **Belohnung von Maintainer & Mitwirkenden** — damit langfristige Maintainer und alle, die Code, Übersetzungen und Dokumentation beitragen, die verdiente Belohnung erhalten.
 - **Aufbau neuer Funktionen** — mehr Zeit, um die Erfahrung zu verfeinern und neue Fähigkeiten zu entwickeln.
 
-## Wie Sie spenden können
+## Stufen und Platzierungen {#tiers}
+
+Es gibt drei Sponsorenstufen. Je höher die Stufe, desto mehr und desto auffälligere Platzierungen gehören dazu:
+
+- **Gold**: erscheint an allen unten aufgeführten Stellen. Im Änderungsprotokoll und auf der Seite „Installation abgeschlossen“ als Karte mit kurzer Vorstellung auf dem ersten Bildschirm.
+- **Silber**: Logo und Name auf dem ersten Bildschirm des Änderungsprotokolls und der Seite „Installation abgeschlossen“, unterhalb von Gold. Auf der Seite „Über“ der Erweiterung und auf dieser Seite zusätzlich mit kurzer Vorstellung.
+- **Bronze**: Logo und Name auf der Seite „Über“ der Erweiterung und auf dieser Seite.
+
+<PlacementTable />
+
+Alle Platzierungen sind als Sponsoring gekennzeichnet. Die Erweiterung zählt weder Einblendungen noch Klicks und gibt keine Daten über das Surfverhalten oder die Skripte der Nutzer an Sponsoren weiter. Nutzer können die Anzeige in der Seitenleiste der Verwaltungsseite ausschalten.
+
+## Wie Sie spenden können {#donate}
 
 Ob als Einzelperson oder Unternehmen, und egal wie groß — jeder Beitrag zählt.
 
 Wir sammeln Spenden über [OpenCollective](https://opencollective.com/scriptcat), mit einmaligen oder monatlichen Beiträgen; Ihr Name erscheint nach der Spende auf der Unterstützerliste.
 
-Wenn Sie eine **Sponsorenplatzierung** möchten — Ihr Logo und Ihre Vorstellung im README, auf der Website oder in der Dokumentation — senden Sie uns eine E-Mail an [codfrm@gmail.com](mailto:codfrm@gmail.com).
+### Sponsor werden {#become-a-sponsor}
 
-## Sponsorenplatzierungen
-
-Das Logo und die Beschreibung eines Sponsors können an folgenden Stellen angezeigt werden:
-
-| Platzierung | Format |
-| --- | --- |
-| Oben im GitHub README | Großes Banner |
-| GitHub README Sponsorenbereich | Logo + einzeilige Vorstellung |
-| Website Sponsorenseite (diese Seite) | Logo + Vorstellung |
-| Website Dokumentationsseiten | Logo-Anzeige |
+Wenn Sie **Gold-, Silber- oder Bronzesponsor** werden möchten, schreiben Sie an [codfrm@gmail.com](mailto:codfrm@gmail.com) und nennen Sie die gewünschte Stufe und den Zeitraum. Wir antworten mit Preisen und Einzelheiten.

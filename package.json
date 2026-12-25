@@ -18,7 +18,7 @@
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
     "typecheck": "tsc",
-    "test": "node --test \"plugins/**/*.test.mjs\"",
+    "test": "node --test \"plugins/**/*.test.mjs\" \"scripts/**/*.test.mjs\"",
     "changelog:avatars": "node scripts/fetch-changelog-avatars.mjs",
     "check:urls": "node scripts/check-url-inventory.mjs",
     "check:fallbacks": "node scripts/check-i18n-fallbacks.mjs",

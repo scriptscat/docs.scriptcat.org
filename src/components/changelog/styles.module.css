@@ -744,3 +744,7 @@ html:has(.lightbox[open]) {
     transition: none;
   }
 }
+
+.sponsors {
+  margin: 1.1rem 0 1.25rem;
+}

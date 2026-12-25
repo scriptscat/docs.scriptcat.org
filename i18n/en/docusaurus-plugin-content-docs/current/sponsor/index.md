@@ -5,7 +5,14 @@ description: Support ScriptCat — an open-source userscript manager maintained 
 icon: heart
 ---
 
+import { PlacementTable } from "@site/src/components/sponsors/PlacementTable";
+import { SponsorList } from "@site/src/components/sponsors/SponsorList";
+
 ScriptCat is an open-source project maintained by volunteers, with no company backing it. Servers, domains and other infrastructure, along with a great deal of development and maintenance time, are all sustained by community support. Every contribution helps ScriptCat go further.
+
+## Current sponsors {#current-sponsors}
+
+<SponsorList />
 
 ## Where your sponsorship goes
 
@@ -15,21 +22,24 @@ Sponsorship income mainly goes toward:
 - **Rewarding maintainers & contributors** — so long-term maintainers, and everyone who sends code, translations and docs, get the reward they deserve.
 - **Building new features** — more time to polish the experience and develop new capabilities.
 
-## How to sponsor
+## Tiers and placements {#tiers}
+
+There are three sponsor tiers. The higher the tier, the more placements it has and the more prominent they are:
+
+- **Gold**: appears in every placement listed below. On the changelog and installation complete pages it is shown as a card on the first screen, with a one-line introduction.
+- **Silver**: logo and name on the first screen of the changelog and installation complete pages, below Gold. The extension's About page and this page also show a one-line introduction.
+- **Bronze**: logo and name on the extension's About page and on this page.
+
+<PlacementTable />
+
+Every placement is labeled as sponsored. The extension does not track impressions or clicks, and never shares users' browsing or script data with sponsors. Users can turn off the sponsor in the management page sidebar.
+
+## How to sponsor {#donate}
 
 Whether you're an individual or a company, and no matter the size, every bit of support counts.
 
 We collect sponsorships through [OpenCollective](https://opencollective.com/scriptcat), with one-time or monthly contributions; your name will appear on the backers list after you donate.
 
-If you'd like a **sponsor placement** — your logo and intro shown in the README, on the website or in the docs — email us at [codfrm@gmail.com](mailto:codfrm@gmail.com).
+### Become a sponsor {#become-a-sponsor}
 
-## Sponsor placements
-
-A sponsor's logo and description can be shown in the following places, arranged via email:
-
-| Placement | Format |
-| --- | --- |
-| Top of the GitHub README | Large banner |
-| GitHub README sponsors area | Logo + one-line intro |
-| Website sponsor page (this page) | Logo + intro |
-| Website docs pages (e.g. changelog) | Logo display |
+To become a **Gold, Silver or Bronze sponsor**, email [codfrm@gmail.com](mailto:codfrm@gmail.com) with the tier and period you have in mind. We will reply with pricing and the details.

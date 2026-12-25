@@ -5,7 +5,14 @@ description: ScriptCat'i destekleyin — gönüllüler tarafından bakımı yap�
 icon: heart
 ---
 
+import { PlacementTable } from "@site/src/components/sponsors/PlacementTable";
+import { SponsorList } from "@site/src/components/sponsors/SponsorList";
+
 ScriptCat, arkasında hiçbir şirket olmayan, gönüllüler tarafından bakımı yapılan açık kaynaklı bir projedir. Sunucular, alan adları ve diğer altyapı ile birlikte çok sayıda geliştirme ve bakım zamanı, topluluk desteğiyle sürdürülür. Her katkı ScriptCat'in daha da ileri gitmesine yardımcı olur.
+
+## Mevcut sponsorlar {#current-sponsors}
+
+<SponsorList />
 
 ## Sponsorluğunuz nereye gidiyor
 
@@ -15,21 +22,24 @@ Sponsorluk geliri temel olarak şunlara harcanır:
 - **Bakımcıları ve katkıda bulunanları ödüllendirme** — böylece uzun süredir görev yapan bakımcılar ve kod, çeviri ve belge gönderen herkes hak ettiği ödülü alır.
 - **Yeni özellikler geliştirme** — deneyimi iyileştirmek ve yeni yetenekler geliştirmek için daha fazla zaman.
 
-## Nasıl sponsor olunur
+## Seviyeler ve yerleşimler {#tiers}
+
+Üç sponsorluk seviyesi vardır. Seviye yükseldikçe yerleşim sayısı ve görünürlük artar:
+
+- **Altın**: aşağıdaki tablodaki tüm yerlerde görünür. Değişiklik günlüğünde ve kurulum tamamlandı sayfasında, ilk ekranda kısa bir tanıtımla kart olarak gösterilir.
+- **Gümüş**: logo ve ad, değişiklik günlüğünün ve kurulum tamamlandı sayfasının ilk ekranında Altın sponsorların altında gösterilir. Uzantının Hakkında sayfasında ve bu sayfada kısa bir tanıtım da yer alır.
+- **Bronz**: logo ve ad, uzantının Hakkında sayfasında ve bu sayfada gösterilir.
+
+<PlacementTable />
+
+Tüm yerleşimler sponsorlu olarak işaretlenir. Uzantı gösterim veya tıklama saymaz ve kullanıcıların gezinme ya da betik verilerini sponsorlarla paylaşmaz. Kullanıcılar yönetim sayfası kenar çubuğundaki sponsoru kapatabilir.
+
+## Nasıl sponsor olunur {#donate}
 
 Birey ya da şirket olmanız ve miktarın büyüklüğü fark etmeksizin, her destek önemlidir.
 
 Sponsorlukları [OpenCollective](https://opencollective.com/scriptcat) üzerinden topluyoruz; tek seferlik veya aylık katkılarla, bağış yaptıktan sonra adınız destekçiler listesinde görünecektir.
 
-Bir **sponsor yerleşimi** istiyorsanız — logonuzun ve tanıtımınızın README'de, web sitesinde veya belgelerde gösterilmesi — bize [codfrm@gmail.com](mailto:codfrm@gmail.com) adresinden e-posta gönderin.
+### Sponsor olun {#become-a-sponsor}
 
-## Sponsor yerleşimleri
-
-Bir sponsorun logosu ve açıklaması, e-posta ile ayarlanarak aşağıdaki yerlerde gösterilebilir:
-
-| Yerleşim | Biçim |
-| --- | --- |
-| GitHub README'nin üst kısmı | Büyük afiş |
-| GitHub README sponsorlar alanı | Logo + tek satır tanıtım |
-| Web sitesi sponsor sayfası (bu sayfa) | Logo + tanıtım |
-| Web sitesi belge sayfaları (örn. değişiklik günlüğü) | Logo gösterimi |
+**Altın, Gümüş veya Bronz sponsor** olmak için istediğiniz seviyeyi ve süreyi [codfrm@gmail.com](mailto:codfrm@gmail.com) adresine yazın. Fiyat ve ayrıntılarla yanıt veririz.

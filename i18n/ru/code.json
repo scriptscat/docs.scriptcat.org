@@ -359,6 +359,10 @@
     "message": "Связаться с командой",
     "description": "Footer community contact team link"
   },
+  "footer.community.sponsor": {
+    "message": "Поддержать ScriptCat",
+    "description": "Footer community sponsor page link"
+  },
   "footer.copyright.allRightsReserved": {
     "message": "Все права защищены.",
     "description": "Footer copyright all rights reserved text"
@@ -817,7 +821,7 @@
     "message": "Внести вклад на GitHub"
   },
   "home.cta.eyebrow": {
-    "message": "Бесплатно · Open source · Без рекламы"
+    "message": "Бесплатно · Open source"
   },
   "home.cta.h1": {
     "message": "Готовы дать браузеру"
@@ -1128,5 +1132,91 @@
   "installComplete.random.shuffle": {
     "message": "Перемешать",
     "description": "Button that loads another random batch"
+  },
+  "sponsors.tag": {
+    "message": "Спонсор",
+    "description": "Label marking sponsored content"
+  },
+  "sponsors.thanks": {
+    "message": "Спасибо спонсорам, которые поддерживают ScriptCat",
+    "description": "Heading above the sponsors of a page"
+  },
+  "sponsors.become": {
+    "message": "Стать спонсором"
+  },
+  "sponsors.empty": {
+    "message": "Спонсоров пока нет. {link}."
+  },
+  "sponsors.emptyLink": {
+    "message": "Станьте первым спонсором"
+  },
+  "sponsors.table.placement": {
+    "message": "Место показа"
+  },
+  "sponsors.table.gold": {
+    "message": "Золото"
+  },
+  "sponsors.table.silver": {
+    "message": "Серебро"
+  },
+  "sponsors.table.bronze": {
+    "message": "Бронза"
+  },
+  "sponsors.table.extension": {
+    "message": "Расширение"
+  },
+  "sponsors.table.docs": {
+    "message": "Сайт документации"
+  },
+  "sponsors.table.welcome": {
+    "message": "Окно приветствия"
+  },
+  "sponsors.table.welcomeHint": {
+    "message": "При первом запуске у нового пользователя"
+  },
+  "sponsors.table.sidebar": {
+    "message": "Боковая панель страницы управления"
+  },
+  "sponsors.table.sidebarHint": {
+    "message": "Каждый раз один случайный спонсор"
+  },
+  "sponsors.table.about": {
+    "message": "Настройки › О программе"
+  },
+  "sponsors.table.byTier": {
+    "message": "По убыванию уровня"
+  },
+  "sponsors.table.home": {
+    "message": "Главная страница"
+  },
+  "sponsors.table.homeHint": {
+    "message": "Сразу под первым экраном"
+  },
+  "sponsors.table.changelogHint": {
+    "message": "Открывается автоматически после крупного обновления"
+  },
+  "sponsors.table.install": {
+    "message": "Страница завершения установки"
+  },
+  "sponsors.table.installHint": {
+    "message": "Открывается после установки нового скрипта"
+  },
+  "sponsors.table.page": {
+    "message": "Страница спонсоров (эта страница)"
+  },
+  "sponsors.table.cards": {
+    "message": "Карточка на первом экране"
+  },
+  "sponsors.table.row": {
+    "message": "Строка на первом экране"
+  },
+  "sponsors.table.shown": {
+    "message": "Показывается"
+  },
+  "sponsors.table.hidden": {
+    "message": "Не показывается"
+  },
+  "sponsors.table.changelog": {
+    "message": "История изменений"
   }
 }

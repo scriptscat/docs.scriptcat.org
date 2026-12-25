@@ -359,6 +359,10 @@
     "message": "Contact Team",
     "description": "Footer community contact team link"
   },
+  "footer.community.sponsor": {
+    "message": "Sponsor ScriptCat",
+    "description": "Footer community sponsor page link"
+  },
   "footer.copyright.allRightsReserved": {
     "message": "All rights reserved.",
     "description": "Footer copyright all rights reserved text"
@@ -817,7 +821,7 @@
     "message": "Contribute on GitHub"
   },
   "home.cta.eyebrow": {
-    "message": "Free · Open source · No ads"
+    "message": "Free · Open source"
   },
   "home.cta.h1": {
     "message": "Ready to give your browser"
@@ -1128,5 +1132,91 @@
   "installComplete.random.shuffle": {
     "message": "Shuffle",
     "description": "Button that loads another random batch"
+  },
+  "sponsors.tag": {
+    "message": "Sponsor",
+    "description": "Label marking sponsored content"
+  },
+  "sponsors.thanks": {
+    "message": "Thanks to the sponsors supporting ScriptCat",
+    "description": "Heading above the sponsors of a page"
+  },
+  "sponsors.become": {
+    "message": "Become a sponsor"
+  },
+  "sponsors.empty": {
+    "message": "No sponsors yet. {link}."
+  },
+  "sponsors.emptyLink": {
+    "message": "Be the first sponsor"
+  },
+  "sponsors.table.placement": {
+    "message": "Placement"
+  },
+  "sponsors.table.gold": {
+    "message": "Gold"
+  },
+  "sponsors.table.silver": {
+    "message": "Silver"
+  },
+  "sponsors.table.bronze": {
+    "message": "Bronze"
+  },
+  "sponsors.table.extension": {
+    "message": "Extension"
+  },
+  "sponsors.table.docs": {
+    "message": "Documentation site"
+  },
+  "sponsors.table.welcome": {
+    "message": "Welcome dialog"
+  },
+  "sponsors.table.welcomeHint": {
+    "message": "When a new user first opens ScriptCat"
+  },
+  "sponsors.table.sidebar": {
+    "message": "Management page sidebar"
+  },
+  "sponsors.table.sidebarHint": {
+    "message": "One sponsor at random each time"
+  },
+  "sponsors.table.about": {
+    "message": "Settings › About"
+  },
+  "sponsors.table.byTier": {
+    "message": "Listed from the highest tier down"
+  },
+  "sponsors.table.home": {
+    "message": "Homepage"
+  },
+  "sponsors.table.homeHint": {
+    "message": "Right below the first screen"
+  },
+  "sponsors.table.changelogHint": {
+    "message": "Opens automatically after a major update"
+  },
+  "sponsors.table.install": {
+    "message": "Installation complete page"
+  },
+  "sponsors.table.installHint": {
+    "message": "Opens after a new script is installed"
+  },
+  "sponsors.table.page": {
+    "message": "Sponsor page (this page)"
+  },
+  "sponsors.table.cards": {
+    "message": "Card on the first screen"
+  },
+  "sponsors.table.row": {
+    "message": "Row on the first screen"
+  },
+  "sponsors.table.shown": {
+    "message": "Shown"
+  },
+  "sponsors.table.hidden": {
+    "message": "Not shown"
+  },
+  "sponsors.table.changelog": {
+    "message": "Changelog"
   }
 }

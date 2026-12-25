@@ -7,6 +7,7 @@ import useBrokenLinks from "@docusaurus/useBrokenLinks";
 import useIsBrowser from "@docusaurus/useIsBrowser";
 import { useHistory, useLocation } from "@docusaurus/router";
 import { Icon } from "../Icon";
+import { SponsorPanel } from "../sponsors/SponsorPanel";
 import { lookOf } from "./categories";
 import { isExpanded, onExpandAll } from "./expand";
 import { CHANNEL_PATH } from "./ReleaseNav";
@@ -155,6 +156,7 @@ export function Release({ version, children }: { version: string; children: Reac
     <ReleaseContext.Provider value={release}>
       <article hidden={index !== current} aria-label={version} data-version={version}>
         <ReleaseHeader index={index}>{index === current && <Stepper index={index} />}</ReleaseHeader>
+        {index === current && <SponsorPanel placement="changelog" className={styles.sponsors} />}
         {nodes.filter(isIntro)}
         {index === current && <SectionTabs release={release} />}
         {nodes.filter((node) => !isIntro(node))}

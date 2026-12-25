@@ -1,0 +1,44 @@
+/* Sits inside the landing page hero and uses its --lp-* tokens. */
+.row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 26px;
+  max-width: 1200px;
+  margin: 48px auto -40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--lp-border);
+  font-size: 14px;
+}
+.label {
+  color: var(--lp-muted);
+}
+.sponsor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  color: var(--lp-ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.sponsor:hover {
+  color: var(--lp-brand-deep);
+}
+.become {
+  margin-left: auto;
+  color: var(--lp-brand-deep);
+}
+@media (max-width: 720px) {
+  .row {
+    gap: 12px 18px;
+  }
+  .label {
+    width: 100%;
+  }
+  .become {
+    width: 100%;
+    margin-left: 0;
+  }
+}

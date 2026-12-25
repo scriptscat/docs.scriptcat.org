@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Collects the data the site bakes at build time. Two outputs, deliberately
+// Collects the data the site bakes at build time. Three outputs, deliberately
 // different in kind:
 //
 //   * src/data/landing-stats.json — the four landing-page vanity metrics
@@ -10,36 +10,42 @@
 //     `---- docs site ads ----` section. The docs site is a static Docusaurus
 //     build with no server, so the creative is chosen once per build, by asking
 //     the scriptlist advertise API once per locale. **Generated, gitignored.**
+//   * src/data/sponsors.json — sponsors managed in scriptcat-server, from the
+//     `---- sponsors ----` section. **Generated, gitignored.**
 //
-// Both are needed before `docusaurus build` can resolve its imports, but CI
-// must stay off the network: `--offline` writes an empty ads file if (and only
-// if) one is missing, without touching the network or the committed metrics.
+// All are needed before `docusaurus build` can resolve its imports, but CI
+// must stay off the network: `--offline` writes empty ads and sponsor files if
+// (and only if) they are missing, without touching the network or the committed metrics.
 // Same for `pnpm start` (see the `prestart` script).
 //
 // Robustness contract: the metrics must NEVER regress to 0. The script reads the
 // previously committed src/data/landing-stats.json first; if any single metric
 // fails, times out, or returns an implausible value, the previous committed
-// value for that metric is kept. The ads follow the same rule against the
-// previous src/data/docs-ads.json. The script exits 0 unless it cannot write.
+// value for that metric is kept. The ads and sponsors follow the same rule
+// against their previous files. The script exits 0 unless it cannot write.
 //
 // Usage:
-//   node scripts/fetch-build-data.mjs            # prebuild: metrics + ads
-//   node scripts/fetch-build-data.mjs --offline  # CI / prestart: empty ads file only
+//   node scripts/fetch-build-data.mjs            # prebuild: metrics + ads + sponsors
+//   node scripts/fetch-build-data.mjs --offline  # CI / prestart: empty ads and sponsor files only
 //   GITHUB_TOKEN=<pat> node scripts/fetch-build-data.mjs   # avoids the 60/hr
 //                                                             # unauthenticated
 //                                                             # GitHub rate limit
 //   DOCS_ADS_API=http://localhost:8080/api/v2 node scripts/fetch-build-data.mjs
 //                                                             # point the ad
 //                                                             # bake at a local API
+//   SPONSORS_API=http://localhost:18080/api/v1 node scripts/fetch-build-data.mjs
+//                                                             # same for sponsors
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
+import { EMPTY_SPONSORS, parseSponsors } from "./lib/sponsors.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const OUT_FILE = join(ROOT, "src", "data", "landing-stats.json");
 // 生成物，不入库：文档站广告随每次构建刷新，提交它只会制造 diff 噪音。
 const ADS_FILE = join(ROOT, "src", "data", "docs-ads.json");
-// `--offline`：只补一个空的广告数据文件（CI / pnpm start 需要 import 能解析），
+const SPONSORS_FILE = join(ROOT, "src", "data", "sponsors.json");
+// `--offline`：只补空的广告与赞助商数据文件（CI / pnpm start 需要 import 能解析），
 // 不联网、不动已提交的首页统计。
 const OFFLINE = process.argv.includes("--offline");
 
@@ -478,16 +484,36 @@ async function fetchDocsAds(previous) {
   return { ...previous, [ADS_SLOT]: next };
 }
 
-// 读上一次生成的广告数据；文件不存在（全新 clone / CI）时为空。
-function loadPreviousAds() {
-  if (!existsSync(ADS_FILE)) return {};
+// ---- sponsors ---------------------------------------------------------------
+//
+// Sponsors are managed in scriptcat-server's admin and shared with the
+// extension. The response also contains seats that have not started yet; pages
+// decide by time in the browser, so a seat opens and closes without a rebuild.
+
+const SPONSORS_API = (process.env.SPONSORS_API || "https://ext.scriptcat.org/api/v1").replace(/\/+$/, "");
+
+async function fetchSponsors(previous) {
   try {
-    return JSON.parse(readFileSync(ADS_FILE, "utf8")).slots ?? {};
+    const res = await fetchWithTimeout(`${SPONSORS_API}/system/sponsors`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const sponsors = parseSponsors((await res.json())?.data, new URL(SPONSORS_API).origin);
+    const count = sponsors.tiers.reduce((sum, tier) => sum + tier.sponsors.length, 0);
+    console.log(`[sponsors] fetched ${count}`);
+    return sponsors;
   } catch (err) {
-    console.warn(
-      `[ads] could not parse existing ${relative(ROOT, ADS_FILE)} (${err.message}); starting empty`
-    );
-    return {};
+    console.warn(`[sponsors] failed (${err.message}); keeping previous`);
+    return previous;
+  }
+}
+
+// 读上一次生成的数据；文件不存在（全新 clone / CI）时用 empty。
+function loadGenerated(file, empty) {
+  if (!existsSync(file)) return empty;
+  try {
+    return JSON.parse(readFileSync(file, "utf8"));
+  } catch (err) {
+    console.warn(`[init] could not parse existing ${relative(ROOT, file)} (${err.message}); starting empty`);
+    return empty;
   }
 }
 
@@ -496,14 +522,14 @@ function writeJSON(file, data) {
   writeFileSync(file, JSON.stringify(data, null, 2) + "\n");
 }
 
-// `--offline`：文件已存在（本地跑过真实抓取）就原样保留，免得把真实广告洗掉。
-function ensureAdsFileOffline() {
-  if (existsSync(ADS_FILE)) {
-    console.log(`[ads] offline: keeping ${relative(ROOT, ADS_FILE)}`);
+// `--offline`：文件已存在（本地跑过真实抓取）就原样保留，免得把真实数据洗掉。
+function ensureFileOffline(file, empty) {
+  if (existsSync(file)) {
+    console.log(`[offline] keeping ${relative(ROOT, file)}`);
     return;
   }
-  writeJSON(ADS_FILE, { updatedAt: new Date().toISOString(), slots: {} });
-  console.log(`[ads] offline: wrote empty ${relative(ROOT, ADS_FILE)}`);
+  writeJSON(file, { updatedAt: new Date().toISOString(), ...empty });
+  console.log(`[offline] wrote empty ${relative(ROOT, file)}`);
 }
 
 // ---- main -------------------------------------------------------------------
@@ -525,7 +551,8 @@ function loadPrevious() {
 
 async function main() {
   if (OFFLINE) {
-    ensureAdsFileOffline();
+    ensureFileOffline(ADS_FILE, { slots: {} });
+    ensureFileOffline(SPONSORS_FILE, EMPTY_SPONSORS);
     return;
   }
 
@@ -537,9 +564,10 @@ async function main() {
   };
   const prevContributors = previous.contributors ?? { count: 0, list: [] };
 
-  const previousAds = loadPreviousAds();
+  const previousAds = loadGenerated(ADS_FILE, {}).slots ?? {};
+  const { placements, tiers } = loadGenerated(SPONSORS_FILE, EMPTY_SPONSORS);
 
-  const [stars, scripts, usersResult, contributors, ads] = await Promise.all([
+  const [stars, scripts, usersResult, contributors, ads, sponsors] = await Promise.all([
     fetchStars(previous.stars ?? DEFAULT_STATS.stars),
     fetchScripts(previous.scripts ?? DEFAULT_STATS.scripts),
     fetchUsers(prevUsersByStore),
@@ -549,6 +577,7 @@ async function main() {
       console.warn(`[ads] failed (${err.message}); keeping previous`);
       return previousAds;
     }),
+    fetchSponsors({ placements, tiers }),
   ]);
 
   const updatedAt = new Date().toISOString();
@@ -564,9 +593,8 @@ async function main() {
   try {
     writeJSON(OUT_FILE, stats);
     writeJSON(ADS_FILE, { updatedAt, slots: ads });
-    console.log(
-      `\n[done] wrote ${relative(ROOT, OUT_FILE)} and ${relative(ROOT, ADS_FILE)}`
-    );
+    writeJSON(SPONSORS_FILE, { updatedAt, ...sponsors });
+    console.log(`\n[done] wrote ${[OUT_FILE, ADS_FILE, SPONSORS_FILE].map((f) => relative(ROOT, f)).join(", ")}`);
   } catch (err) {
     console.error(`[fatal] could not write build data: ${err.message}`);
     process.exit(1);

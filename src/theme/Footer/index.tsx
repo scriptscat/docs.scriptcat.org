@@ -239,6 +239,16 @@ function CustomFooter() {
                   </Translate>
                 </a>
               </li>
+              <li>
+                <a href={withBaseUrl("/docs/sponsor/")} className={styles.footerColumnLink}>
+                  <Translate
+                    id="footer.community.sponsor"
+                    description="Footer community sponsor page link"
+                  >
+                    赞助脚本猫
+                  </Translate>
+                </a>
+              </li>
             </ul>
           </div>
         </div>

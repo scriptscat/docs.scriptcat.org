@@ -5,7 +5,14 @@ description: Apoie o ScriptCat — um gerenciador de userscripts open-source man
 icon: heart
 ---
 
+import { PlacementTable } from "@site/src/components/sponsors/PlacementTable";
+import { SponsorList } from "@site/src/components/sponsors/SponsorList";
+
 ScriptCat é um projeto open-source mantido por voluntários, sem apoio de empresas. Servidores, domínios e outra infraestrutura, junto com uma grande quantidade de tempo de desenvolvimento e manutenção, são sustentados pelo apoio da comunidade. Cada contribuição ajuda o ScriptCat a ir mais longe.
+
+## Patrocinadores atuais {#current-sponsors}
+
+<SponsorList />
 
 ## Para onde vai seu patrocínio
 
@@ -15,19 +22,24 @@ As receitas de patrocínio vão principalmente para:
 - **Recompensar mantenedores e colaboradores** — para que mantenedores de longo prazo e todos que enviam código, traduções e documentação recebam a recompensa que merecem.
 - **Construir novos recursos** — mais tempo para aprimorar a experiência e desenvolver novas capacidades.
 
-## Como patrocinar
+## Níveis e locais de exibição {#tiers}
+
+Há três níveis de patrocínio. Quanto mais alto o nível, mais locais de exibição e maior o destaque:
+
+- **Ouro**: aparece em todos os locais da tabela abaixo. No registro de alterações e na página de instalação concluída, é exibido como cartão na primeira tela, com uma breve apresentação.
+- **Prata**: logo e nome na primeira tela do registro de alterações e da página de instalação concluída, abaixo do nível Ouro. Na página Sobre da extensão e nesta página, também com uma breve apresentação.
+- **Bronze**: logo e nome na página Sobre da extensão e nesta página.
+
+<PlacementTable />
+
+Todos os locais são identificados como patrocínio. A extensão não contabiliza exibições nem cliques e não fornece aos patrocinadores dados de navegação ou de scripts dos usuários. Os usuários podem desativar o patrocinador na barra lateral da página de gerenciamento.
+
+## Como patrocinar {#donate}
 
 Seja você uma pessoa ou uma empresa, e não importa o tamanho, todo apoio conta.
 
 Coletamos patrocínios através do [OpenCollective](https://opencollective.com/scriptcat), com contribuições únicas ou mensais; seu nome aparecerá na lista de apoiadores após a doação.
 
-Se você deseja uma **colocação de patrocinador** — seu logo e apresentação exibidos no README, no site ou na documentação — envie-nos um e-mail para [codfrm@gmail.com](mailto:codfrm@gmail.com).
+### Seja um patrocinador {#become-a-sponsor}
 
-## Colocações de patrocinador
-
-| Colocação | Formato |
-| --- | --- |
-| Topo do README do GitHub | Banner grande |
-| Área de patrocinadores do README do GitHub | Logo + apresentação de uma linha |
-| Página de patrocinadores do site | Logo + apresentação |
-| Páginas de documentação do site | Exibição de logo |
+Para ser **patrocinador Ouro, Prata ou Bronze**, escreva para [codfrm@gmail.com](mailto:codfrm@gmail.com) informando o nível e o período desejados. Responderemos com o preço e os detalhes.

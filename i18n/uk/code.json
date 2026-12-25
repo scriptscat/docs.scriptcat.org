@@ -3,6 +3,10 @@
     "message": "Зв'язатися з командою",
     "description": "Footer community contact team link"
   },
+  "footer.community.sponsor": {
+    "message": "Підтримати ScriptCat",
+    "description": "Footer community sponsor page link"
+  },
   "footer.community.contributing": {
     "message": "Посібник із внеску",
     "description": "Footer community contributing guide link"
@@ -310,7 +314,7 @@
     "message": "Встановлено та працює"
   },
   "home.cta.eyebrow": {
-    "message": "Безкоштовно · Відкритий код · Без реклами"
+    "message": "Безкоштовно · Відкритий код"
   },
   "home.cta.h1": {
     "message": "Готові дати вашому браузеру"
@@ -1128,5 +1132,91 @@
   "installComplete.random.shuffle": {
     "message": "Перемішати",
     "description": "Button that loads another random batch"
+  },
+  "sponsors.tag": {
+    "message": "Спонсор",
+    "description": "Label marking sponsored content"
+  },
+  "sponsors.thanks": {
+    "message": "Дякуємо спонсорам, які підтримують ScriptCat",
+    "description": "Heading above the sponsors of a page"
+  },
+  "sponsors.become": {
+    "message": "Стати спонсором"
+  },
+  "sponsors.empty": {
+    "message": "Спонсорів поки немає. {link}."
+  },
+  "sponsors.emptyLink": {
+    "message": "Станьте першим спонсором"
+  },
+  "sponsors.table.placement": {
+    "message": "Місце показу"
+  },
+  "sponsors.table.gold": {
+    "message": "Золото"
+  },
+  "sponsors.table.silver": {
+    "message": "Срібло"
+  },
+  "sponsors.table.bronze": {
+    "message": "Бронза"
+  },
+  "sponsors.table.extension": {
+    "message": "Розширення"
+  },
+  "sponsors.table.docs": {
+    "message": "Сайт документації"
+  },
+  "sponsors.table.welcome": {
+    "message": "Вікно привітання"
+  },
+  "sponsors.table.welcomeHint": {
+    "message": "Під час першого запуску в нового користувача"
+  },
+  "sponsors.table.sidebar": {
+    "message": "Бічна панель сторінки керування"
+  },
+  "sponsors.table.sidebarHint": {
+    "message": "Щоразу один випадковий спонсор"
+  },
+  "sponsors.table.about": {
+    "message": "Налаштування › Про програму"
+  },
+  "sponsors.table.byTier": {
+    "message": "Від найвищого рівня до найнижчого"
+  },
+  "sponsors.table.home": {
+    "message": "Головна сторінка"
+  },
+  "sponsors.table.homeHint": {
+    "message": "Одразу під першим екраном"
+  },
+  "sponsors.table.changelogHint": {
+    "message": "Відкривається автоматично після великого оновлення"
+  },
+  "sponsors.table.install": {
+    "message": "Сторінка завершення встановлення"
+  },
+  "sponsors.table.installHint": {
+    "message": "Відкривається після встановлення нового скрипту"
+  },
+  "sponsors.table.page": {
+    "message": "Сторінка спонсорів (ця сторінка)"
+  },
+  "sponsors.table.cards": {
+    "message": "Картка на першому екрані"
+  },
+  "sponsors.table.row": {
+    "message": "Рядок на першому екрані"
+  },
+  "sponsors.table.shown": {
+    "message": "Показується"
+  },
+  "sponsors.table.hidden": {
+    "message": "Не показується"
+  },
+  "sponsors.table.changelog": {
+    "message": "Журнал змін"
   }
 }
