@@ -22,7 +22,7 @@ export function HomeSponsors(): JSX.Element | null {
         <div className={styles.large}>
           {large.sponsors.map((sponsor) => (
             <SponsorLink key={sponsor.id} sponsor={sponsor} className={styles.largeItem}>
-              <SponsorLogo sponsor={sponsor} size={64} />
+              <SponsorLogo sponsor={sponsor} size={46} />
               <span className={styles.text}>
                 <b>{text(sponsor.name)}</b>
                 <small>{text(sponsor.tagline)}</small>
@@ -36,7 +36,7 @@ export function HomeSponsors(): JSX.Element | null {
           <span className={styles.label}>{text(medium.name)}</span>
           {medium.sponsors.map((sponsor) => (
             <SponsorLink key={sponsor.id} sponsor={sponsor} className={styles.mediumItem}>
-              <SponsorLogo sponsor={sponsor} size={28} />
+              <SponsorLogo sponsor={sponsor} size={22} />
               {text(sponsor.name)}
             </SponsorLink>
           ))}
