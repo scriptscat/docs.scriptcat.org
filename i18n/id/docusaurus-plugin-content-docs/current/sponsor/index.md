@@ -26,8 +26,8 @@ Pendapatan sponsor terutama digunakan untuk:
 
 Ada tiga tingkat sponsor. Makin tinggi tingkatnya, makin banyak dan makin menonjol penempatannya:
 
-- **Emas**: tampil di semua tempat dalam tabel di bawah. Di log perubahan dan halaman pemasangan selesai, tampil sebagai kartu di layar pertama dengan perkenalan singkat.
-- **Perak**: logo dan nama di layar pertama log perubahan dan halaman pemasangan selesai, di bawah Emas. Di halaman Tentang pada ekstensi dan di halaman ini juga disertai perkenalan singkat.
+- **Emas**: tampil di semua tempat dalam tabel di bawah. Di beranda, log perubahan, dan halaman pemasangan selesai, tampil paling atas dengan logo terbesar dan perkenalan singkat.
+- **Perak**: logo dan nama di beranda, log perubahan, dan halaman pemasangan selesai, di bawah Emas. Di halaman Tentang pada ekstensi dan di halaman ini juga disertai perkenalan singkat.
 - **Perunggu**: logo dan nama di halaman Tentang pada ekstensi dan di halaman ini.
 
 <PlacementTable />

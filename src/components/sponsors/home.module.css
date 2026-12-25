@@ -1,44 +1,136 @@
-/* Sits inside the landing page hero and uses its --lp-* tokens. */
-.row {
+/* A landing page section; uses its --lp-* tokens. */
+.section {
   position: relative;
+  max-width: 1296px;
+  /* the hero already leaves 104px below its copy */
+  margin: -52px auto 0;
+  padding: 0 48px;
+}
+.head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 26px;
-  max-width: 1200px;
-  margin: 48px auto -40px;
-  padding-top: 20px;
-  border-top: 1px solid var(--lp-border);
-  font-size: 14px;
+  justify-content: center;
+  gap: 6px 12px;
+  text-align: center;
+}
+.head h2 {
+  margin: 0;
+  color: var(--lp-ink);
+  font-family: var(--lp-font-display);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.large {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+.largeItem {
+  display: flex;
+  flex: 0 1 400px;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  padding: 8px 32px;
+}
+.largeItem + .largeItem {
+  border-left: 1px solid var(--lp-border);
+}
+.text {
+  min-width: 0;
+}
+.text b {
+  display: block;
+  color: var(--lp-ink);
+  font-size: 20px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.text small {
+  display: block;
+  margin-top: 4px;
+  color: var(--lp-text);
+  font-size: 14.5px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.medium {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 32px;
+  margin-top: 32px;
 }
 .label {
   color: var(--lp-muted);
+  font-size: 14px;
 }
-.sponsor {
+.mediumItem {
   display: flex;
   align-items: center;
-  gap: 8px;
-  max-width: 100%;
+  gap: 10px;
+  min-width: 0;
   color: var(--lp-ink);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
 }
-.sponsor:hover {
+.largeItem:hover b,
+.mediumItem:hover {
   color: var(--lp-brand-deep);
 }
 .become {
-  margin-left: auto;
+  display: block;
+  width: fit-content;
+  margin: 26px auto 0;
   color: var(--lp-brand-deep);
+  font-size: 14.5px;
+  font-weight: 600;
 }
-@media (max-width: 720px) {
-  .row {
-    gap: 12px 18px;
+
+@media (max-width: 860px) {
+  .section {
+    margin-top: -32px;
+    padding: 0 20px;
+  }
+  .head h2 {
+    font-size: 21px;
+  }
+  .large {
+    flex-direction: column;
+    margin-top: 14px;
+  }
+  .largeItem {
+    flex: none;
+    gap: 16px;
+    padding: 16px 4px;
+  }
+  .largeItem + .largeItem {
+    border-top: 1px solid var(--lp-border);
+    border-left: 0;
+  }
+  .largeItem img {
+    width: 52px;
+    height: 52px;
+  }
+  .text b {
+    font-size: 18px;
+  }
+  .medium {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+    margin-top: 18px;
+    padding: 0 4px;
   }
   .label {
-    width: 100%;
+    grid-column: 1 / -1;
   }
-  .become {
-    width: 100%;
-    margin-left: 0;
+  .mediumItem {
+    font-size: 15px;
   }
 }

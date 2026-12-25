@@ -26,8 +26,8 @@ Sponsorship income mainly goes toward:
 
 There are three sponsor tiers. The higher the tier, the more placements it has and the more prominent they are:
 
-- **Gold**: appears in every placement listed below. On the changelog and installation complete pages it is shown as a card on the first screen, with a one-line introduction.
-- **Silver**: logo and name on the first screen of the changelog and installation complete pages, below Gold. The extension's About page and this page also show a one-line introduction.
+- **Gold**: appears in every placement listed below. On the homepage, changelog and installation complete pages it comes first, with the largest logo and a one-line introduction.
+- **Silver**: logo and name on the homepage, changelog and installation complete pages, below Gold. The extension's About page and this page also show a one-line introduction.
 - **Bronze**: logo and name on the extension's About page and on this page.
 
 <PlacementTable />

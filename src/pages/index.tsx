@@ -9,6 +9,7 @@ import { Features } from "../components/landing/Features";
 import { AI } from "../components/landing/AI";
 import { Developers } from "../components/landing/Developers";
 import { Community, FinalCTA } from "../components/landing/Closing";
+import { HomeSponsors } from "../components/sponsors/HomeSponsors";
 import { LandingNav } from "../components/landing/LandingNav";
 import { MotionProvider } from "../components/landing/motion";
 import styles from "../components/landing/landing.module.css";
@@ -44,6 +45,7 @@ export default function Home(): JSX.Element {
           <main className={styles.page} data-lp-motion={hydrated ? "" : undefined}>
             <LandingNav />
             <Hero />
+            <HomeSponsors />
             <Scenes />
             <Steps />
             <Features />

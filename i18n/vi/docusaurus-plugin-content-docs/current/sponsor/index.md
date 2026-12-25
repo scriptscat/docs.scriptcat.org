@@ -26,8 +26,8 @@ Thu nhập tài trợ chủ yếu dùng cho:
 
 Có ba hạng tài trợ. Hạng càng cao thì càng có nhiều vị trí hiển thị và càng nổi bật:
 
-- **Vàng**: xuất hiện ở mọi vị trí trong bảng dưới đây. Trên trang nhật ký thay đổi và trang cài đặt hoàn tất, hiển thị dạng thẻ ở màn hình đầu tiên kèm một câu giới thiệu.
-- **Bạc**: logo và tên ở màn hình đầu tiên của trang nhật ký thay đổi và trang cài đặt hoàn tất, bên dưới hạng Vàng. Ở trang Giới thiệu của tiện ích và trang này còn có một câu giới thiệu.
+- **Vàng**: xuất hiện ở mọi vị trí trong bảng dưới đây. Trên trang chủ, trang nhật ký thay đổi và trang cài đặt hoàn tất, được đặt đầu tiên với logo lớn nhất kèm một câu giới thiệu.
+- **Bạc**: logo và tên trên trang chủ, trang nhật ký thay đổi và trang cài đặt hoàn tất, bên dưới hạng Vàng. Ở trang Giới thiệu của tiện ích và trang này còn có một câu giới thiệu.
 - **Đồng**: logo và tên ở trang Giới thiệu của tiện ích và trang này.
 
 <PlacementTable />

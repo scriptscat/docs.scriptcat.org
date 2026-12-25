@@ -38,7 +38,7 @@ export function PlacementTable(): JSX.Element {
         <Row
           name={<Translate id="sponsors.table.home">首页</Translate>}
           hint={<Translate id="sponsors.table.homeHint">首屏下方</Translate>}
-          tiers={[true, false, false]}
+          tiers={[true, true, false]}
         />
         <Row
           name={<Translate id="sponsors.table.changelog">更新日志</Translate>}

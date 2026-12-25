@@ -26,8 +26,8 @@ Sponsorinkomsten gaan voornamelijk naar:
 
 Er zijn drie sponsorniveaus. Hoe hoger het niveau, hoe meer plaatsingen en hoe opvallender ze zijn:
 
-- **Goud**: verschijnt op alle plaatsen in de tabel hieronder. Op de wijzigingslog en de pagina Installatie voltooid als kaart met een korte introductie op het eerste scherm.
-- **Zilver**: logo en naam op het eerste scherm van de wijzigingslog en de pagina Installatie voltooid, onder Goud. Op de pagina Over van de extensie en op deze pagina ook met een korte introductie.
+- **Goud**: verschijnt op alle plaatsen in de tabel hieronder. Op de startpagina, de wijzigingslog en de pagina Installatie voltooid bovenaan, met het grootste logo en een korte introductie.
+- **Zilver**: logo en naam op de startpagina, de wijzigingslog en de pagina Installatie voltooid, onder Goud. Op de pagina Over van de extensie en op deze pagina ook met een korte introductie.
 - **Brons**: logo en naam op de pagina Over van de extensie en op deze pagina.
 
 <PlacementTable />

@@ -13,7 +13,6 @@ import { Icon } from "../Icon";
 import styles from "./landing.module.css";
 import h from "./hero.module.css";
 import { InstallButton, LINKS, Logo } from "./shared";
-import { HomeSponsors } from "../sponsors/HomeSponsors";
 import { CANCELLED, CountUp, EASE, sleep, waitWhile } from "./motion";
 
 export function Hero() {
@@ -120,7 +119,6 @@ export function Hero() {
           </m.div>
         </div>
       </div>
-      <HomeSponsors />
     </header>
   );
 }

@@ -26,8 +26,8 @@ Los ingresos de patrocinio van principalmente a:
 
 Hay tres niveles de patrocinio. Cuanto más alto es el nivel, más ubicaciones incluye y más visibles son:
 
-- **Oro**: aparece en todas las ubicaciones de la tabla. En el registro de cambios y en la página de instalación completada se muestra como tarjeta en la primera pantalla, con una breve presentación.
-- **Plata**: logo y nombre en la primera pantalla del registro de cambios y de la página de instalación completada, debajo de Oro. En la página Acerca de de la extensión y en esta página también incluye una breve presentación.
+- **Oro**: aparece en todas las ubicaciones de la tabla. En la página de inicio, el registro de cambios y la página de instalación completada ocupa el primer lugar, con el logo más grande y una breve presentación.
+- **Plata**: logo y nombre en la página de inicio, el registro de cambios y la página de instalación completada, debajo de Oro. En la página Acerca de de la extensión y en esta página también incluye una breve presentación.
 - **Bronce**: logo y nombre en la página Acerca de de la extensión y en esta página.
 
 <PlacementTable />
