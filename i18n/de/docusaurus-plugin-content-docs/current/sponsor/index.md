@@ -27,7 +27,7 @@ Spendeneinnahmen fließen hauptsächlich in:
 Es gibt drei Sponsorenstufen. Je höher die Stufe, desto mehr und desto auffälligere Platzierungen gehören dazu:
 
 - **Gold**: erscheint an allen unten aufgeführten Stellen. Auf der Startseite, im Änderungsprotokoll und auf der Seite „Installation abgeschlossen“ ganz oben, mit dem größten Logo und kurzer Vorstellung.
-- **Silber**: Logo und Name auf der Startseite, im Änderungsprotokoll und auf der Seite „Installation abgeschlossen“, unterhalb von Gold. Auf der Seite „Über“ der Erweiterung und auf dieser Seite zusätzlich mit kurzer Vorstellung.
+- **Silber**: Logo und Name auf der Startseite, im Änderungsprotokoll und auf der Seite „Installation abgeschlossen“, unterhalb von Gold. Auf der Startseite, auf der Seite „Über“ der Erweiterung und auf dieser Seite zusätzlich mit kurzer Vorstellung.
 - **Bronze**: Logo und Name auf der Seite „Über“ der Erweiterung und auf dieser Seite.
 
 <PlacementTable />

@@ -27,7 +27,7 @@ Le entrate delle donazioni vanno principalmente verso:
 Ci sono tre livelli di sponsorizzazione. Più alto è il livello, più numerose e visibili sono le posizioni:
 
 - **Oro**: compare in tutte le posizioni della tabella qui sotto. Nella pagina iniziale, nel registro delle modifiche e nella pagina di installazione completata è al primo posto, con il logo più grande e una breve presentazione.
-- **Argento**: logo e nome nella pagina iniziale, nel registro delle modifiche e nella pagina di installazione completata, sotto gli sponsor Oro. Nella pagina Informazioni dell'estensione e in questa pagina c'è anche una breve presentazione.
+- **Argento**: logo e nome nella pagina iniziale, nel registro delle modifiche e nella pagina di installazione completata, sotto gli sponsor Oro. Nella pagina iniziale, nella pagina Informazioni dell'estensione e in questa pagina c'è anche una breve presentazione.
 - **Bronzo**: logo e nome nella pagina Informazioni dell'estensione e in questa pagina.
 
 <PlacementTable />

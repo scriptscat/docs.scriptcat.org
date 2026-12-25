@@ -27,7 +27,7 @@ Sponsorluk geliri temel olarak şunlara harcanır:
 Üç sponsorluk seviyesi vardır. Seviye yükseldikçe yerleşim sayısı ve görünürlük artar:
 
 - **Altın**: aşağıdaki tablodaki tüm yerlerde görünür. Ana sayfada, değişiklik günlüğünde ve kurulum tamamlandı sayfasında en üstte, en büyük logo ve kısa bir tanıtımla gösterilir.
-- **Gümüş**: logo ve ad, ana sayfada, değişiklik günlüğünde ve kurulum tamamlandı sayfasında Altın sponsorların altında gösterilir. Uzantının Hakkında sayfasında ve bu sayfada kısa bir tanıtım da yer alır.
+- **Gümüş**: logo ve ad, ana sayfada, değişiklik günlüğünde ve kurulum tamamlandı sayfasında Altın sponsorların altında gösterilir. Ana sayfada, uzantının Hakkında sayfasında ve bu sayfada kısa bir tanıtım da yer alır.
 - **Bronz**: logo ve ad, uzantının Hakkında sayfasında ve bu sayfada gösterilir.
 
 <PlacementTable />

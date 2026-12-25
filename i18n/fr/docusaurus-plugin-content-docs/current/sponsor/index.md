@@ -27,7 +27,7 @@ Les revenus des dons servent principalement à :
 Il existe trois niveaux de sponsoring. Plus le niveau est élevé, plus les emplacements sont nombreux et visibles :
 
 - **Or** : présent à tous les emplacements du tableau ci-dessous. Sur la page d'accueil, le journal des modifications et la page de fin d'installation, il apparaît en premier, avec le plus grand logo et une courte présentation.
-- **Argent** : logo et nom sur la page d'accueil, le journal des modifications et la page de fin d'installation, sous les sponsors Or. La page À propos de l'extension et cette page affichent aussi une courte présentation.
+- **Argent** : logo et nom sur la page d'accueil, le journal des modifications et la page de fin d'installation, sous les sponsors Or. La page d'accueil, la page À propos de l'extension et cette page affichent aussi une courte présentation.
 - **Bronze** : logo et nom sur la page À propos de l'extension et sur cette page.
 
 <PlacementTable />

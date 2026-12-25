@@ -27,7 +27,7 @@ As receitas de patrocínio vão principalmente para:
 Há três níveis de patrocínio. Quanto mais alto o nível, mais locais de exibição e maior o destaque:
 
 - **Ouro**: aparece em todos os locais da tabela abaixo. Na página inicial, no registro de alterações e na página de instalação concluída, vem em primeiro lugar, com o maior logo e uma breve apresentação.
-- **Prata**: logo e nome na página inicial, no registro de alterações e na página de instalação concluída, abaixo do nível Ouro. Na página Sobre da extensão e nesta página, também com uma breve apresentação.
+- **Prata**: logo e nome na página inicial, no registro de alterações e na página de instalação concluída, abaixo do nível Ouro. Na página inicial, na página Sobre da extensão e nesta página, também com uma breve apresentação.
 - **Bronze**: logo e nome na página Sobre da extensão e nesta página.
 
 <PlacementTable />
