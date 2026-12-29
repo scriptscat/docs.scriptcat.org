@@ -17,22 +17,109 @@ import Spotlight from '@site/src/components/Spotlight';
 
 ## 1.6.0-beta (2026-12-29)
 
-本次预发布调整了页面脚本的运行方式，加强了网页与脚本的隔离，并降低了内存占用。正式版 1.5.3 及之前的更新也都包含在内，见[正式版更新日志](./index.md)。如果有脚本在这个版本上不能正常运行，欢迎[反馈](https://github.com/scriptscat/scriptcat/issues)。
+本次预发布调整了页面脚本的运行方式，加强了网页与脚本的隔离，并降低了内存占用。同时带来上个 Beta 之后正式版的全部更新：编辑器、导入和批量操作不再丢失内容或误操作，与 Tampermonkey、Violentmonkey 同时安装时也能打开安装页，检查更新会显示进度与失败原因，并修复了多个 `GM_xmlhttpRequest` 和 Firefox 上的问题。如果有脚本在这个版本上不能正常运行，欢迎[反馈](https://github.com/scriptscat/scriptcat/issues)。
 
 ### 🔒 安全性改进
 
 - 🔒 加强网页与脚本的隔离：页面脚本的 GM API 改在网页接触不到的环境中运行 (by @CodFrm)
+- 🔒 百度网盘预创建接口改用 https，避免 access_token 明文传输 ([#1855](https://github.com/scriptscat/scriptcat/pull/1855)) (by @CodFrm)
+
+### 🚀 主要新功能
+
+- ✨ 检查更新的进度与失败原因：脚本列表逐行显示检查状态，失败的脚本按原因分组列出并可重试 [#1872](https://github.com/scriptscat/scriptcat/issues/1872) ([#1884](https://github.com/scriptscat/scriptcat/pull/1884)) (by @joshazmy)
+- ✨ 安装完成页：从网页安装新脚本后会打开文档站的安装完成页，可以在通用设置里关闭 ([#1887](https://github.com/scriptscat/scriptcat/pull/1887), [#1890](https://github.com/scriptscat/scriptcat/pull/1890)) (by @CodFrm)
+- ✨ 手动备份到云端时会显示进度、可以取消，遇到临时故障最多自动重试 3 次 ([#1923](https://github.com/scriptscat/scriptcat/pull/1923)) (by @CodFrm)
+- ✨ 链接导入支持粘贴 Greasy Fork、ScriptCat、OpenUserJS 的脚本页面链接以及 GitHub 文件页、Gist 页面链接，自动转换为安装链接 [#1841](https://github.com/scriptscat/scriptcat/issues/1841) ([#1851](https://github.com/scriptscat/scriptcat/pull/1851)) (by @CodFrm)
+- ✨ 外部接入：支持通过 [sctl](https://github.com/scriptscat/sctl) 触发后台/定时脚本运行并读取脚本运行日志（需 sctl v0.4.0 及以上） ([#1825](https://github.com/scriptscat/scriptcat/pull/1825)) (by @CodFrm)
+- ✨ 外部接入：每个浏览器作为独立实例连接 sctl，支持命名与改名；连接被拒绝时停止重连并说明原因 ([#1821](https://github.com/scriptscat/scriptcat/pull/1821), [#1820](https://github.com/scriptscat/scriptcat/pull/1820)) (by @CodFrm)
+- ✨ 日志页支持复制日志行与导出日志 [#1810](https://github.com/scriptscat/scriptcat/issues/1810) ([#1813](https://github.com/scriptscat/scriptcat/pull/1813)) (by @CodFrm)
+
+### 🧩 GM API 变更
+
+- 🐛 修复同一网址并发 `GM_xmlhttpRequest` 时 Cookie 互相串用或丢失 [#1870](https://github.com/scriptscat/scriptcat/issues/1870) ([#1871](https://github.com/scriptscat/scriptcat/pull/1871)) (by @cyfung1031)
+- 🐛 修复 `GM_xmlhttpRequest` 接收较大的二进制响应时数据丢失 [#1914](https://github.com/scriptscat/scriptcat/issues/1914) ([#1915](https://github.com/scriptscat/scriptcat/pull/1915)) (by @cbingb666)
+- 🐛 修复 `GM_xmlhttpRequest` 遇到没有 Content-Type 的响应（如 204）时 `responseHeaders` 为空 [#1888](https://github.com/scriptscat/scriptcat/issues/1888) ([#1892](https://github.com/scriptscat/scriptcat/pull/1892)) (by @CodFrm)
+- 🐛 修复 `GM_cookie.set` 和 `GM.cookie.set` 忽略 `sameSite` 参数 [#1901](https://github.com/scriptscat/scriptcat/issues/1901) ([#1903](https://github.com/scriptscat/scriptcat/pull/1903)) (by @cyfung1031)
+- 🐛 `GM_registerMenuCommand` 的回调会收到 `MouseEvent` 或 `KeyboardEvent`，与 Tampermonkey 一致 [#1443](https://github.com/scriptscat/scriptcat/issues/1443) ([#1895](https://github.com/scriptscat/scriptcat/pull/1895)) (by @joshazmy)
+- 🐛 修复 `GM_notification` 的 `progress` 不生效 ([#1916](https://github.com/scriptscat/scriptcat/pull/1916)) (by @CodFrm)
+- 🐛 `@inject-into content` 脚本的 `GM_info.sandboxMode` 现在正确返回 `dom` [#1911](https://github.com/scriptscat/scriptcat/issues/1911) ([#1913](https://github.com/scriptscat/scriptcat/pull/1913)) (by @cyfung1031)
+- ✨ 兼容 `@support` 元数据，脚本列表新增独立的「反馈问题」入口 [#1811](https://github.com/scriptscat/scriptcat/issues/1811) ([#1830](https://github.com/scriptscat/scriptcat/pull/1830)) (by @CodFrm)
+- ✨ 支持 `@exclude-match` 元数据 [#1714](https://github.com/scriptscat/scriptcat/issues/1714) ([#1798](https://github.com/scriptscat/scriptcat/pull/1798)) (by @CodFrm)
+- ✨ `GM_info` 新增 `userLanguage`，暴露脚本猫当前的界面语言 [#1018](https://github.com/scriptscat/scriptcat/issues/1018) ([#1799](https://github.com/scriptscat/scriptcat/pull/1799)) (by @CodFrm)
+- 🐛 原生 `GM_download` 下载 `data:` URI 时不再误弹跨域权限确认 [#1635](https://github.com/scriptscat/scriptcat/issues/1635) ([#1797](https://github.com/scriptscat/scriptcat/pull/1797)) (by @CodFrm)
+- 🐛 标签页被浏览器丢弃后，`GM_getTab` 仍能读到 `GM_saveTab` 保存的数据 [#1791](https://github.com/scriptscat/scriptcat/issues/1791) ([#1796](https://github.com/scriptscat/scriptcat/pull/1796)) (by @CodFrm)
 
 ### ⚡️ 性能优化
 
 - ⚡️ 降低内存占用：后台不再把所有脚本的代码与资源都留在内存里 [#1867](https://github.com/scriptscat/scriptcat/issues/1867) ([#1917](https://github.com/scriptscat/scriptcat/pull/1917), [#1933](https://github.com/scriptscat/scriptcat/pull/1933)) (by @CodFrm)
 - ⚡️ GM 值分片保存：数据较多时，修改一个值不再重写全部数据。存储格式有变化，升级后请不要退回旧版本 ([#1925](https://github.com/scriptscat/scriptcat/pull/1925)) (by @CodFrm)
 - ⚡️ GM 值更新只发给正在运行该脚本的页面，不再发给所有标签页 [#1834](https://github.com/scriptscat/scriptcat/issues/1834) ([#1838](https://github.com/scriptscat/scriptcat/pull/1838), [#1928](https://github.com/scriptscat/scriptcat/pull/1928)) (by @CodFrm, @cyfung1031)
+- ⚡️ 后台检查更新时，同一版本的新代码只下载一次 ([#1929](https://github.com/scriptscat/scriptcat/pull/1929)) (by @CodFrm)
+
+### 🧑‍💻 编辑器
+
+- ✨ 编辑器增加保存按钮与保存状态，光标不在代码区时也能用快捷键保存 ([#1922](https://github.com/scriptscat/scriptcat/pull/1922)) (by @CodFrm)
+- ✨ 编辑器设置新增「自动换行」开关 [#941](https://github.com/scriptscat/scriptcat/issues/941) ([#1898](https://github.com/scriptscat/scriptcat/pull/1898)) (by @joshazmy)
+- 🐛 批量关闭标签页、批量编辑储存时不再丢失未保存的内容 ([#1921](https://github.com/scriptscat/scriptcat/pull/1921)) (by @CodFrm)
 
 ### 🐛 Bug 修复
 
 - 🐛 修复使用 `@include` 的脚本代码被注入到所有页面 [#1803](https://github.com/scriptscat/scriptcat/issues/1803) ([#1814](https://github.com/scriptscat/scriptcat/pull/1814)) (by @CodFrm)
 - 🐛 修复导入备份时，可能把其他脚本刚更新的共用资源改回旧内容 ([#1934](https://github.com/scriptscat/scriptcat/pull/1934)) (by @cyfung1031)
+- 🐛 修复 Firefox 上 `GM_xmlhttpRequest` 请求 `http://` 地址时直接触发 `onerror` [#1846](https://github.com/scriptscat/scriptcat/issues/1846) ([#1855](https://github.com/scriptscat/scriptcat/pull/1855)) (by @CodFrm)
+- 🐛 修复 Firefox 从 0.16 升级到 1.x 时 IndexedDB 数据不迁移导致脚本丢失 ([#1804](https://github.com/scriptscat/scriptcat/pull/1804)) (by @CodFrm)
+- 🐛 修复同时安装 Tampermonkey 或 Violentmonkey 时，脚本猫的安装页打不开 [#1738](https://github.com/scriptscat/scriptcat/issues/1738) [#1841](https://github.com/scriptscat/scriptcat/issues/1841) ([#1887](https://github.com/scriptscat/scriptcat/pull/1887), [#1890](https://github.com/scriptscat/scriptcat/pull/1890)) (by @CodFrm)
+- 🐛 批量操作不再影响已删除或被筛选隐藏的脚本，彻底删除前会列出脚本名称 ([#1921](https://github.com/scriptscat/scriptcat/pull/1921)) (by @CodFrm)
+- 🐛 导入前清空本地脚本会先确认，导入完成后列出失败的项目并可重试 ([#1921](https://github.com/scriptscat/scriptcat/pull/1921)) (by @CodFrm)
+- 🐛 修复 `@match`、`@include` 中 `*` 后的内容在网址里重复出现时不匹配 ([#1930](https://github.com/scriptscat/scriptcat/pull/1930)) (by @glime32)
+- 🐛 修复 `@run-at document-body` 的脚本要等页面加载完才运行 ([#1916](https://github.com/scriptscat/scriptcat/pull/1916)) (by @CodFrm)
+- 🐛 修复扩展后台刚启动时，运行后台脚本等操作偶尔失败 [#1667](https://github.com/scriptscat/scriptcat/issues/1667) ([#1918](https://github.com/scriptscat/scriptcat/pull/1918)) (by @Claniel)
+- 🐛 修复坚果云同步每次都重新上传未改动的脚本，并减少空闲时的下载 [#1863](https://github.com/scriptscat/scriptcat/issues/1863) [#1882](https://github.com/scriptscat/scriptcat/issues/1882) ([#1866](https://github.com/scriptscat/scriptcat/pull/1866)) (by @CodFrm)
+- 🐛 修复多个脚本有更新时重复打开批量更新页 [#1878](https://github.com/scriptscat/scriptcat/issues/1878) ([#1932](https://github.com/scriptscat/scriptcat/pull/1932)) (by @CodFrm)
+- 🐛 批量更新、网络规则、黑名单和 VSCode 连接的提示与实际结果一致，不再把检查失败显示为已是最新 ([#1923](https://github.com/scriptscat/scriptcat/pull/1923)) (by @CodFrm)
+- 🐛 修复资源下载失败后无法导出备份，以及导入备份不能恢复这些资源 [#1902](https://github.com/scriptscat/scriptcat/issues/1902) [#1150](https://github.com/scriptscat/scriptcat/issues/1150) ([#1908](https://github.com/scriptscat/scriptcat/pull/1908), [#1896](https://github.com/scriptscat/scriptcat/pull/1896)) (by @CodFrm, @joshazmy)
+- 🐛 安装脚本后，批量更新页不再列出已过期的更新 [#1777](https://github.com/scriptscat/scriptcat/issues/1777) ([#1894](https://github.com/scriptscat/scriptcat/pull/1894)) (by @joshazmy)
+- 🐛 脚本列表恢复打开脚本发布页的入口 [#1869](https://github.com/scriptscat/scriptcat/issues/1869) ([#1883](https://github.com/scriptscat/scriptcat/pull/1883)) (by @CodFrm)
+- 🐛 日志搜索默认按文字匹配，删除前会确认条数；自动刷新时不再丢失滚动位置与展开的条目 ([#1921](https://github.com/scriptscat/scriptcat/pull/1921), [#1922](https://github.com/scriptscat/scriptcat/pull/1922)) (by @CodFrm)
+- 🐛 用户配置会一次保存所有改过的分组，脚本列表刷新时不再丢失正在填写的内容 ([#1921](https://github.com/scriptscat/scriptcat/pull/1921)) (by @CodFrm)
+- 🐛 弹窗会提示浏览器收回了脚本猫在当前网站的访问权限 [#1873](https://github.com/scriptscat/scriptcat/issues/1873) ([#1885](https://github.com/scriptscat/scriptcat/pull/1885)) (by @joshazmy)
+- 🐛 修复弹窗内容很短时「更多」菜单显示不全 [#1881](https://github.com/scriptscat/scriptcat/issues/1881) ([#1893](https://github.com/scriptscat/scriptcat/pull/1893)) (by @CodFrm)
+- 🐛 弹窗没有公告时不再显示铃铛按钮 [#1625](https://github.com/scriptscat/scriptcat/issues/1625) ([#1897](https://github.com/scriptscat/scriptcat/pull/1897)) (by @joshazmy)
+- 🐛 修复回收站关闭时，删除脚本仍可能提示可以撤销 [#1621](https://github.com/scriptscat/scriptcat/issues/1621) ([#1905](https://github.com/scriptscat/scriptcat/pull/1905)) (by @joshazmy)
+- 🐛 百度网盘下载失败时会报错，不再把错误页当作文件内容 ([#1916](https://github.com/scriptscat/scriptcat/pull/1916)) (by @CodFrm)
+- 🐛 检查脚本更新会记录开始与结果，便于排查问题 [#1899](https://github.com/scriptscat/scriptcat/issues/1899) ([#1906](https://github.com/scriptscat/scriptcat/pull/1906)) (by @joshazmy)
+- 🐛 修复 Firefox 下弹窗宽度只有 304px、右侧内容被裁切 [#1849](https://github.com/scriptscat/scriptcat/issues/1849) ([#1850](https://github.com/scriptscat/scriptcat/pull/1850)) (by @Hawaiipotato)
+- 🐛 修复 Firefox 下脚本列表的筛选菜单点击后不展开；批量操作栏按钮改为更易辨认的实底样式，批量检查更新会提示进度与结果 [#1839](https://github.com/scriptscat/scriptcat/issues/1839) ([#1843](https://github.com/scriptscat/scriptcat/pull/1843)) (by @CodFrm)
+- 🐛 修复未声明 `@updateURL` 的脚本在推算出的 meta.js 不存在时，检查更新误报「已是最新版本」 [#1840](https://github.com/scriptscat/scriptcat/issues/1840) ([#1845](https://github.com/scriptscat/scriptcat/pull/1845)) (by @CodFrm)
+- 🐛 修复弹窗通知读过后红点又重新出现 ([#1853](https://github.com/scriptscat/scriptcat/pull/1853)) (by @CodFrm)
+- 🐛 修复导入页超长版本号溢出 [#1858](https://github.com/scriptscat/scriptcat/issues/1858) ([#1859](https://github.com/scriptscat/scriptcat/pull/1859)) (by @CodFrm)
+- 🐛 修复 360 X 浏览器从网页新开标签安装脚本时安装页加载失败 [#1816](https://github.com/scriptscat/scriptcat/issues/1816) ([#1818](https://github.com/scriptscat/scriptcat/pull/1818)) (by @CodFrm)
+- 🐛 外部接入：隐身窗口进程不再连接 sctl，避免与普通进程每 2 秒互相顶替 ([#1819](https://github.com/scriptscat/scriptcat/pull/1819)) (by @CodFrm)
+- 🐛 修复弹窗不显示仅匹配 iframe 的未启用脚本 [#1808](https://github.com/scriptscat/scriptcat/issues/1808) ([#1837](https://github.com/scriptscat/scriptcat/pull/1837)) (by @CodFrm)
+- 🐛 修复弹窗展开分组再收起后底部留下大块空白 ([#1829](https://github.com/scriptscat/scriptcat/pull/1829)) (by @CodFrm)
+- 🐛 修复导入或从 WebDAV 备份恢复后，脚本设置页把更新地址回显为 `meta.js`，导致下载地址被改写 [#1793](https://github.com/scriptscat/scriptcat/issues/1793) ([#1795](https://github.com/scriptscat/scriptcat/pull/1795)) (by @CodFrm)
+- 🐛 修复弹窗宽度塌缩成细条，页眉页脚被挤出可视区 [#1800](https://github.com/scriptscat/scriptcat/issues/1800) ([#1801](https://github.com/scriptscat/scriptcat/pull/1801)) (by @CodFrm)
+- 🐛 Agent 压缩对话时，如果摘要被截断、为空或被拒绝，会保留原有的会话历史 [#1926](https://github.com/scriptscat/scriptcat/issues/1926) ([#1931](https://github.com/scriptscat/scriptcat/pull/1931)) (by @BalderSKY)
+- 🐛 模型接口返回密钥无效、参数错误等无法恢复的错误时，Agent 不再反复重试 ([#1916](https://github.com/scriptscat/scriptcat/pull/1916)) (by @CodFrm)
+
+### 🎨 UI 改进
+
+- 💄 弹窗中点击脚本所在的整行即可展开操作项 ([#1924](https://github.com/scriptscat/scriptcat/pull/1924)) (by @CodFrm)
+- 💄 改善窄窗口、手机授权页的布局与键盘操作 ([#1922](https://github.com/scriptscat/scriptcat/pull/1922)) (by @CodFrm)
+- 💄 优化安装页、日志页、批量更新、脚本列表、网络规则等 8 处窄屏布局与提示文案 ([#1844](https://github.com/scriptscat/scriptcat/pull/1844)) (by @CodFrm)
+- 💄 优化更新页「权限变化」的展示，修复安装页滚动到底回弹时底部露出空白 ([#1847](https://github.com/scriptscat/scriptcat/pull/1847)) (by @CodFrm)
+- 💄 安装页桌面端主操作移入身份卡，滚出可视区后吸底；「本会话允许」收进下拉菜单 ([#1817](https://github.com/scriptscat/scriptcat/pull/1817)) (by @CodFrm)
+- 💄 优化选项页：搜索框清除按钮、提示样式、空状态，回收站内删除无需二次确认等 ([#1831](https://github.com/scriptscat/scriptcat/pull/1831)) (by @CodFrm)
+
+### 🌐 国际化
+
+- 🌐 新增阿拉伯语 ([#1879](https://github.com/scriptscat/scriptcat/pull/1879)) (by @moamen-ui)
+- 🌐 新增意大利语 ([#1861](https://github.com/scriptscat/scriptcat/pull/1861), [#1864](https://github.com/scriptscat/scriptcat/pull/1864)) (by @Hanamichi27)
+- 🌐 修正德语中运行环境选项的名称 ([#1877](https://github.com/scriptscat/scriptcat/pull/1877)) (by @nl-code-max)
+
+### 其它
+
+- 📝 新增 scriptcat-userscript Skill，指导 AI 编码代理编写页面/后台/定时脚本并通过 sctl 安装与验证，可用 `npx skills add scriptscat/scriptcat -g` 安装 ([#1824](https://github.com/scriptscat/scriptcat/pull/1824), [#1827](https://github.com/scriptscat/scriptcat/pull/1827)) (by @CodFrm)
 
 <a name="1.5.0-beta.5"></a>
 

@@ -16,22 +16,109 @@ import BetaTheme from '@site/src/components/BetaTheme';
 
 ## 1.6.0-beta (2026-12-29)
 
-This pre-release changes how page scripts run, which isolates them better from web pages, and uses less memory. It also includes everything up to stable version 1.5.3; see the [stable changelog](./index.md). If a script does not work properly in this version, please [let us know](https://github.com/scriptscat/scriptcat/issues).
+This pre-release changes how page scripts run, which isolates them better from web pages, and uses less memory. It also brings everything released in the stable versions since the last beta: the editor, imports and bulk actions no longer lose your work or change the wrong scripts, the install page opens alongside Tampermonkey and Violentmonkey, update checks show their progress and why they failed, and several `GM_xmlhttpRequest` and Firefox problems are fixed. If a script does not work properly in this version, please [let us know](https://github.com/scriptscat/scriptcat/issues).
 
 ### 🔒 Security Improvements
 
 - 🔒 Stronger isolation from web pages: the GM APIs of page scripts now run in an environment that web pages cannot reach (by @CodFrm)
+- 🔒 The Baidu Netdisk precreate request now uses https so the access_token is no longer sent in plain text ([#1855](https://github.com/scriptscat/scriptcat/pull/1855)) (by @CodFrm)
+
+### 🚀 Major New Features
+
+- ✨ Update check progress and errors: the script list shows the status of each script, groups the failed ones by reason, and lets you retry them [#1872](https://github.com/scriptscat/scriptcat/issues/1872) ([#1884](https://github.com/scriptscat/scriptcat/pull/1884)) (by @joshazmy)
+- ✨ Installation complete page: after you install a new script from a web page, a page on the docs site confirms it. You can turn this off in the general settings ([#1887](https://github.com/scriptscat/scriptcat/pull/1887), [#1890](https://github.com/scriptscat/scriptcat/pull/1890)) (by @CodFrm)
+- ✨ Manual cloud backup now shows its progress, can be cancelled, and retries up to 3 times after a temporary failure ([#1923](https://github.com/scriptscat/scriptcat/pull/1923)) (by @CodFrm)
+- ✨ Link import accepts Greasy Fork, ScriptCat and OpenUserJS script page links as well as GitHub file pages and Gist pages, converting them to install links automatically [#1841](https://github.com/scriptscat/scriptcat/issues/1841) ([#1851](https://github.com/scriptscat/scriptcat/pull/1851)) (by @CodFrm)
+- ✨ External Access: trigger background/scheduled scripts and read script run logs through [sctl](https://github.com/scriptscat/sctl) (requires sctl v0.4.0 or later) ([#1825](https://github.com/scriptscat/scriptcat/pull/1825)) (by @CodFrm)
+- ✨ External Access: each browser connects to sctl as its own named, renamable instance; when a connection is rejected, ScriptCat stops reconnecting and explains why ([#1821](https://github.com/scriptscat/scriptcat/pull/1821), [#1820](https://github.com/scriptscat/scriptcat/pull/1820)) (by @CodFrm)
+- ✨ The log page can copy log lines and export logs [#1810](https://github.com/scriptscat/scriptcat/issues/1810) ([#1813](https://github.com/scriptscat/scriptcat/pull/1813)) (by @CodFrm)
+
+### 🧩 GM API Changes
+
+- 🐛 Fixed cookies being mixed up or lost between concurrent `GM_xmlhttpRequest` calls to the same URL [#1870](https://github.com/scriptscat/scriptcat/issues/1870) ([#1871](https://github.com/scriptscat/scriptcat/pull/1871)) (by @cyfung1031)
+- 🐛 Fixed `GM_xmlhttpRequest` losing data in large binary responses [#1914](https://github.com/scriptscat/scriptcat/issues/1914) ([#1915](https://github.com/scriptscat/scriptcat/pull/1915)) (by @cbingb666)
+- 🐛 Fixed `GM_xmlhttpRequest` returning empty `responseHeaders` for responses without a Content-Type, such as 204 [#1888](https://github.com/scriptscat/scriptcat/issues/1888) ([#1892](https://github.com/scriptscat/scriptcat/pull/1892)) (by @CodFrm)
+- 🐛 Fixed `GM_cookie.set` and `GM.cookie.set` ignoring the `sameSite` option [#1901](https://github.com/scriptscat/scriptcat/issues/1901) ([#1903](https://github.com/scriptscat/scriptcat/pull/1903)) (by @cyfung1031)
+- 🐛 `GM_registerMenuCommand` callbacks now receive a `MouseEvent` or `KeyboardEvent`, as in Tampermonkey [#1443](https://github.com/scriptscat/scriptcat/issues/1443) ([#1895](https://github.com/scriptscat/scriptcat/pull/1895)) (by @joshazmy)
+- 🐛 Fixed the `progress` option of `GM_notification` having no effect ([#1916](https://github.com/scriptscat/scriptcat/pull/1916)) (by @CodFrm)
+- 🐛 `GM_info.sandboxMode` now correctly returns `dom` for `@inject-into content` scripts [#1911](https://github.com/scriptscat/scriptcat/issues/1911) ([#1913](https://github.com/scriptscat/scriptcat/pull/1913)) (by @cyfung1031)
+- ✨ Support the `@support` metadata key; the script list gets a separate "Report an issue" entry [#1811](https://github.com/scriptscat/scriptcat/issues/1811) ([#1830](https://github.com/scriptscat/scriptcat/pull/1830)) (by @CodFrm)
+- ✨ Support the `@exclude-match` metadata key [#1714](https://github.com/scriptscat/scriptcat/issues/1714) ([#1798](https://github.com/scriptscat/scriptcat/pull/1798)) (by @CodFrm)
+- ✨ `GM_info.userLanguage` exposes ScriptCat's current interface language [#1018](https://github.com/scriptscat/scriptcat/issues/1018) ([#1799](https://github.com/scriptscat/scriptcat/pull/1799)) (by @CodFrm)
+- 🐛 Native `GM_download` no longer asks for cross-origin permission when downloading a `data:` URI [#1635](https://github.com/scriptscat/scriptcat/issues/1635) ([#1797](https://github.com/scriptscat/scriptcat/pull/1797)) (by @CodFrm)
+- 🐛 `GM_getTab` still returns data saved with `GM_saveTab` after the browser discards the tab [#1791](https://github.com/scriptscat/scriptcat/issues/1791) ([#1796](https://github.com/scriptscat/scriptcat/pull/1796)) (by @CodFrm)
 
 ### ⚡️ Performance Improvements
 
 - ⚡️ Lower memory usage: the background no longer keeps the code and resources of every script in memory [#1867](https://github.com/scriptscat/scriptcat/issues/1867) ([#1917](https://github.com/scriptscat/scriptcat/pull/1917), [#1933](https://github.com/scriptscat/scriptcat/pull/1933)) (by @CodFrm)
 - ⚡️ GM values saved in parts: changing one value no longer rewrites everything when a script stores a lot of data. The storage format has changed, so do not go back to an older version after upgrading ([#1925](https://github.com/scriptscat/scriptcat/pull/1925)) (by @CodFrm)
 - ⚡️ GM value updates are sent only to pages running the script instead of to every tab [#1834](https://github.com/scriptscat/scriptcat/issues/1834) ([#1838](https://github.com/scriptscat/scriptcat/pull/1838), [#1928](https://github.com/scriptscat/scriptcat/pull/1928)) (by @CodFrm, @cyfung1031)
+- ⚡️ Background update checks now download the new code of the same version only once ([#1929](https://github.com/scriptscat/scriptcat/pull/1929)) (by @CodFrm)
+
+### 🧑‍💻 Editor
+
+- ✨ The editor now has a save button and shows whether changes are saved. The save shortcut also works when the cursor is outside the code area ([#1922](https://github.com/scriptscat/scriptcat/pull/1922)) (by @CodFrm)
+- ✨ Added a word wrap option to the editor settings [#941](https://github.com/scriptscat/scriptcat/issues/941) ([#1898](https://github.com/scriptscat/scriptcat/pull/1898)) (by @joshazmy)
+- 🐛 Unsaved changes are no longer lost when you close several tabs at once or bulk edit storage ([#1921](https://github.com/scriptscat/scriptcat/pull/1921)) (by @CodFrm)
 
 ### 🐛 Bug Fixes
 
 - 🐛 Fixed the code of scripts that use `@include` being injected into every page [#1803](https://github.com/scriptscat/scriptcat/issues/1803) ([#1814](https://github.com/scriptscat/scriptcat/pull/1814)) (by @CodFrm)
 - 🐛 Fixed a backup import sometimes reverting a shared resource that another script had just updated ([#1934](https://github.com/scriptscat/scriptcat/pull/1934)) (by @cyfung1031)
+- 🐛 Fix `GM_xmlhttpRequest` firing `onerror` immediately for `http://` URLs on Firefox [#1846](https://github.com/scriptscat/scriptcat/issues/1846) ([#1855](https://github.com/scriptscat/scriptcat/pull/1855)) (by @CodFrm)
+- 🐛 Fix scripts being lost when Firefox upgrades from 0.16 to 1.x because IndexedDB data was not migrated ([#1804](https://github.com/scriptscat/scriptcat/pull/1804)) (by @CodFrm)
+- 🐛 Fixed the ScriptCat install page not opening when Tampermonkey or Violentmonkey is also installed [#1738](https://github.com/scriptscat/scriptcat/issues/1738) [#1841](https://github.com/scriptscat/scriptcat/issues/1841) ([#1887](https://github.com/scriptscat/scriptcat/pull/1887), [#1890](https://github.com/scriptscat/scriptcat/pull/1890)) (by @CodFrm)
+- 🐛 Bulk actions no longer affect deleted scripts or scripts hidden by a filter, and permanent deletion lists the script names first ([#1921](https://github.com/scriptscat/scriptcat/pull/1921)) (by @CodFrm)
+- 🐛 Clearing local scripts before an import now asks for confirmation, and failed items are listed afterwards so you can retry them ([#1921](https://github.com/scriptscat/scriptcat/pull/1921)) (by @CodFrm)
+- 🐛 Fixed `@match` and `@include` not matching when the text after `*` appears more than once in the URL ([#1930](https://github.com/scriptscat/scriptcat/pull/1930)) (by @glime32)
+- 🐛 Fixed `@run-at document-body` scripts not running until the page had loaded ([#1916](https://github.com/scriptscat/scriptcat/pull/1916)) (by @CodFrm)
+- 🐛 Fixed running a background script, and similar actions, sometimes failing right after the extension background starts [#1667](https://github.com/scriptscat/scriptcat/issues/1667) ([#1918](https://github.com/scriptscat/scriptcat/pull/1918)) (by @Claniel)
+- 🐛 Fixed Jianguoyun (Nutstore) sync uploading unchanged scripts every time, and reduced downloads while idle [#1863](https://github.com/scriptscat/scriptcat/issues/1863) [#1882](https://github.com/scriptscat/scriptcat/issues/1882) ([#1866](https://github.com/scriptscat/scriptcat/pull/1866)) (by @CodFrm)
+- 🐛 Fixed several batch update pages opening when more than one script has an update [#1878](https://github.com/scriptscat/scriptcat/issues/1878) ([#1932](https://github.com/scriptscat/scriptcat/pull/1932)) (by @CodFrm)
+- 🐛 Messages for batch updates, network rules, the blacklist and the VSCode connection now match what actually happened. A failed check is no longer reported as up to date ([#1923](https://github.com/scriptscat/scriptcat/pull/1923)) (by @CodFrm)
+- 🐛 Fixed backup export failing after a resource failed to download, and importing a backup not restoring that resource [#1902](https://github.com/scriptscat/scriptcat/issues/1902) [#1150](https://github.com/scriptscat/scriptcat/issues/1150) ([#1908](https://github.com/scriptscat/scriptcat/pull/1908), [#1896](https://github.com/scriptscat/scriptcat/pull/1896)) (by @CodFrm, @joshazmy)
+- 🐛 The batch update page no longer lists outdated updates after a script is installed [#1777](https://github.com/scriptscat/scriptcat/issues/1777) ([#1894](https://github.com/scriptscat/scriptcat/pull/1894)) (by @joshazmy)
+- 🐛 Restored the link from the script list to the page where a script is published [#1869](https://github.com/scriptscat/scriptcat/issues/1869) ([#1883](https://github.com/scriptscat/scriptcat/pull/1883)) (by @CodFrm)
+- 🐛 Log search now matches plain text by default, and deleting logs asks for confirmation with the number of entries. Auto refresh keeps the scroll position and expanded entries ([#1921](https://github.com/scriptscat/scriptcat/pull/1921), [#1922](https://github.com/scriptscat/scriptcat/pull/1922)) (by @CodFrm)
+- 🐛 User config now saves all changed groups at once, and refreshing the script list no longer discards what you are typing ([#1921](https://github.com/scriptscat/scriptcat/pull/1921)) (by @CodFrm)
+- 🐛 The popup now tells you when the browser has revoked access to the current site [#1873](https://github.com/scriptscat/scriptcat/issues/1873) ([#1885](https://github.com/scriptscat/scriptcat/pull/1885)) (by @joshazmy)
+- 🐛 Fixed the More menu being cut off when the popup has little content [#1881](https://github.com/scriptscat/scriptcat/issues/1881) ([#1893](https://github.com/scriptscat/scriptcat/pull/1893)) (by @CodFrm)
+- 🐛 The popup no longer shows the bell button when there are no announcements [#1625](https://github.com/scriptscat/scriptcat/issues/1625) ([#1897](https://github.com/scriptscat/scriptcat/pull/1897)) (by @joshazmy)
+- 🐛 Fixed deleting a script sometimes offering to undo even though the trash is turned off [#1621](https://github.com/scriptscat/scriptcat/issues/1621) ([#1905](https://github.com/scriptscat/scriptcat/pull/1905)) (by @joshazmy)
+- 🐛 Failed Baidu Netdisk downloads now report an error instead of saving the error page as the file ([#1916](https://github.com/scriptscat/scriptcat/pull/1916)) (by @CodFrm)
+- 🐛 Script update checks now log when they start and what they found, which makes problems easier to track down [#1899](https://github.com/scriptscat/scriptcat/issues/1899) ([#1906](https://github.com/scriptscat/scriptcat/pull/1906)) (by @joshazmy)
+- 🐛 Fix the Firefox popup being only 304px wide with its right side cut off [#1849](https://github.com/scriptscat/scriptcat/issues/1849) ([#1850](https://github.com/scriptscat/scriptcat/pull/1850)) (by @Hawaiipotato)
+- 🐛 Fix script list filter menus not opening on Firefox; the batch action bar uses clearer solid buttons, and batch update checks report progress and results [#1839](https://github.com/scriptscat/scriptcat/issues/1839) ([#1843](https://github.com/scriptscat/scriptcat/pull/1843)) (by @CodFrm)
+- 🐛 Fix update checks wrongly reporting "already up to date" for scripts without `@updateURL` when the derived meta.js does not exist [#1840](https://github.com/scriptscat/scriptcat/issues/1840) ([#1845](https://github.com/scriptscat/scriptcat/pull/1845)) (by @CodFrm)
+- 🐛 Fix the popup notification dot reappearing after the notice has been read ([#1853](https://github.com/scriptscat/scriptcat/pull/1853)) (by @CodFrm)
+- 🐛 Fix long version numbers overflowing on the import page [#1858](https://github.com/scriptscat/scriptcat/issues/1858) ([#1859](https://github.com/scriptscat/scriptcat/pull/1859)) (by @CodFrm)
+- 🐛 Fix the install page failing to load in 360 X when a script is installed from a web page in a new tab [#1816](https://github.com/scriptscat/scriptcat/issues/1816) ([#1818](https://github.com/scriptscat/scriptcat/pull/1818)) (by @CodFrm)
+- 🐛 External Access: the incognito (split) process no longer connects to sctl, so it stops displacing the normal process every 2 seconds ([#1819](https://github.com/scriptscat/scriptcat/pull/1819)) (by @CodFrm)
+- 🐛 Fix the popup not showing disabled scripts that only match iframes [#1808](https://github.com/scriptscat/scriptcat/issues/1808) ([#1837](https://github.com/scriptscat/scriptcat/pull/1837)) (by @CodFrm)
+- 🐛 Fix a large blank area at the bottom of the popup after expanding and collapsing a group ([#1829](https://github.com/scriptscat/scriptcat/pull/1829)) (by @CodFrm)
+- 🐛 Fix the script settings page showing the update URL as `meta.js` after an import or WebDAV restore, which rewrote the download URL [#1793](https://github.com/scriptscat/scriptcat/issues/1793) ([#1795](https://github.com/scriptscat/scriptcat/pull/1795)) (by @CodFrm)
+- 🐛 Fixed the popup collapsing into a thin strip and pushing its header and footer out of view [#1800](https://github.com/scriptscat/scriptcat/issues/1800) ([#1801](https://github.com/scriptscat/scriptcat/pull/1801)) (by @CodFrm)
+- 🐛 When the Agent compacts a conversation and the summary is truncated, empty or refused, the existing history is now kept [#1926](https://github.com/scriptscat/scriptcat/issues/1926) ([#1931](https://github.com/scriptscat/scriptcat/pull/1931)) (by @BalderSKY)
+- 🐛 The Agent no longer keeps retrying errors that cannot succeed, such as an invalid API key or bad parameters ([#1916](https://github.com/scriptscat/scriptcat/pull/1916)) (by @CodFrm)
+
+### 🎨 UI Improvements
+
+- 💄 Click anywhere on a script row in the popup to show its actions ([#1924](https://github.com/scriptscat/scriptcat/pull/1924)) (by @CodFrm)
+- 💄 Improved layouts for narrow windows and the mobile permission page, as well as keyboard navigation ([#1922](https://github.com/scriptscat/scriptcat/pull/1922)) (by @CodFrm)
+- 💄 Polish 8 narrow-screen layouts and messages across the install page, log page, batch update, script list and network rules ([#1844](https://github.com/scriptscat/scriptcat/pull/1844)) (by @CodFrm)
+- 💄 Clearer "Permission changes" display on the update page; fix a blank strip showing at the bottom of the install page when overscrolling ([#1847](https://github.com/scriptscat/scriptcat/pull/1847)) (by @CodFrm)
+- 💄 On desktop, the install page's primary actions move into the identity card and stick to the bottom once scrolled out of view; "Allow for this session" moves into a dropdown ([#1817](https://github.com/scriptscat/scriptcat/pull/1817)) (by @CodFrm)
+- 💄 Options page polish: a clear button in search boxes, toast styling, empty states, and no extra confirmation when deleting from the recycle bin ([#1831](https://github.com/scriptscat/scriptcat/pull/1831)) (by @CodFrm)
+
+### 🌐 Internationalization
+
+- 🌐 Added Arabic ([#1879](https://github.com/scriptscat/scriptcat/pull/1879)) (by @moamen-ui)
+- 🌐 Added Italian ([#1861](https://github.com/scriptscat/scriptcat/pull/1861), [#1864](https://github.com/scriptscat/scriptcat/pull/1864)) (by @Hanamichi27)
+- 🌐 Corrected the names of the run environment options in German ([#1877](https://github.com/scriptscat/scriptcat/pull/1877)) (by @nl-code-max)
+
+### Others
+
+- 📝 New scriptcat-userscript Skill that guides AI coding agents to write page/background/scheduled scripts and install and verify them through sctl; install it with `npx skills add scriptscat/scriptcat -g` ([#1824](https://github.com/scriptscat/scriptcat/pull/1824), [#1827](https://github.com/scriptscat/scriptcat/pull/1827)) (by @CodFrm)
 
 <a name="1.5.0-beta.5"></a>
 
