@@ -15,6 +15,25 @@ import Spotlight from '@site/src/components/Spotlight';
 
 <GithubStar variant="bar" scene="beta-changelog" />
 
+## 1.6.0-beta (2026-12-29)
+
+本次预发布调整了页面脚本的运行方式，加强了网页与脚本的隔离，并降低了内存占用。正式版 1.5.3 及之前的更新也都包含在内，见[正式版更新日志](./index.md)。如果有脚本在这个版本上不能正常运行，欢迎[反馈](https://github.com/scriptscat/scriptcat/issues)。
+
+### 🔒 安全性改进
+
+- 🔒 加强网页与脚本的隔离：页面脚本的 GM API 改在网页接触不到的环境中运行 (by @CodFrm)
+
+### ⚡️ 性能优化
+
+- ⚡️ 降低内存占用：后台不再把所有脚本的代码与资源都留在内存里 [#1867](https://github.com/scriptscat/scriptcat/issues/1867) ([#1917](https://github.com/scriptscat/scriptcat/pull/1917), [#1933](https://github.com/scriptscat/scriptcat/pull/1933)) (by @CodFrm)
+- ⚡️ GM 值分片保存：数据较多时，修改一个值不再重写全部数据。存储格式有变化，升级后请不要退回旧版本 ([#1925](https://github.com/scriptscat/scriptcat/pull/1925)) (by @CodFrm)
+- ⚡️ GM 值更新只发给正在运行该脚本的页面，不再发给所有标签页 [#1834](https://github.com/scriptscat/scriptcat/issues/1834) ([#1838](https://github.com/scriptscat/scriptcat/pull/1838), [#1928](https://github.com/scriptscat/scriptcat/pull/1928)) (by @CodFrm, @cyfung1031)
+
+### 🐛 Bug 修复
+
+- 🐛 修复使用 `@include` 的脚本代码被注入到所有页面 [#1803](https://github.com/scriptscat/scriptcat/issues/1803) ([#1814](https://github.com/scriptscat/scriptcat/pull/1814)) (by @CodFrm)
+- 🐛 修复导入备份时，可能把其他脚本刚更新的共用资源改回旧内容 ([#1934](https://github.com/scriptscat/scriptcat/pull/1934)) (by @cyfung1031)
+
 <a name="1.5.0-beta.5"></a>
 
 ## 1.5.0-beta.5 (2026-10-15)

@@ -14,6 +14,25 @@ import BetaTheme from '@site/src/components/BetaTheme';
 
 <GithubStar variant="bar" scene="beta-changelog" />
 
+## 1.6.0-beta (2026-12-29)
+
+This pre-release changes how page scripts run, which isolates them better from web pages, and uses less memory. It also includes everything up to stable version 1.5.3; see the [stable changelog](./index.md). If a script does not work properly in this version, please [let us know](https://github.com/scriptscat/scriptcat/issues).
+
+### 🔒 Security Improvements
+
+- 🔒 Stronger isolation from web pages: the GM APIs of page scripts now run in an environment that web pages cannot reach (by @CodFrm)
+
+### ⚡️ Performance Improvements
+
+- ⚡️ Lower memory usage: the background no longer keeps the code and resources of every script in memory [#1867](https://github.com/scriptscat/scriptcat/issues/1867) ([#1917](https://github.com/scriptscat/scriptcat/pull/1917), [#1933](https://github.com/scriptscat/scriptcat/pull/1933)) (by @CodFrm)
+- ⚡️ GM values saved in parts: changing one value no longer rewrites everything when a script stores a lot of data. The storage format has changed, so do not go back to an older version after upgrading ([#1925](https://github.com/scriptscat/scriptcat/pull/1925)) (by @CodFrm)
+- ⚡️ GM value updates are sent only to pages running the script instead of to every tab [#1834](https://github.com/scriptscat/scriptcat/issues/1834) ([#1838](https://github.com/scriptscat/scriptcat/pull/1838), [#1928](https://github.com/scriptscat/scriptcat/pull/1928)) (by @CodFrm, @cyfung1031)
+
+### 🐛 Bug Fixes
+
+- 🐛 Fixed the code of scripts that use `@include` being injected into every page [#1803](https://github.com/scriptscat/scriptcat/issues/1803) ([#1814](https://github.com/scriptscat/scriptcat/pull/1814)) (by @CodFrm)
+- 🐛 Fixed a backup import sometimes reverting a shared resource that another script had just updated ([#1934](https://github.com/scriptscat/scriptcat/pull/1934)) (by @cyfung1031)
+
 <a name="1.5.0-beta.5"></a>
 
 ## 1.5.0-beta.5 (2026-10-15)
